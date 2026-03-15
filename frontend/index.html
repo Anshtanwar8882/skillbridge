@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillBridge – Agniveer Career Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="dot"></div>
+    SKILLBRIDGE
+  </div>
+  <div class="nav-tabs" id="nav-tabs">
+    <button class="nav-tab" id="ntab-home" onclick="showScreen('home')">Home</button>
+    <button class="nav-tab" id="ntab-register" onclick="showScreen('register')">Register</button>
+    <button class="nav-tab" id="ntab-dashboard" onclick="showScreen('dashboard')">Dashboard</button>
+    <button class="nav-tab" id="ntab-recruiter" onclick="tryRecruiterAccess()">Recruiter</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div id="nav-user-info" style="display:none;font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:1px"></div>
+    <button id="btn-logout" onclick="doLogout()" style="display:none;background:transparent;border:1px solid rgba(244,63,94,0.4);color:var(--rose);font-family:'Syne',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;padding:5px 14px;border-radius:8px;cursor:pointer;text-transform:uppercase;transition:all 0.2s" onmouseover="this.style.background='rgba(244,63,94,0.12)'" onmouseout="this.style.background='transparent'">⏏ Logout</button>
+    <div class="nav-badge" id="nav-badge"></div>
+  </div>
+</nav>
+
+<!-- ========== SCREEN: LOGIN ========== -->
+<div class="screen active" id="screen-login" style="align-items:center;justify-content:center;min-height:100vh;background:var(--dark)">
+  <div style="width:100%;max-width:520px;padding:40px 20px;position:relative;z-index:1">
+
+    <!-- Logo -->
+    <div style="text-align:center;margin-bottom:36px">
+      <div style="font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:var(--gold);letter-spacing:3px;margin-bottom:6px">⭐ SKILLBRIDGE</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text);letter-spacing:3px;text-transform:uppercase">Agniveer Career Transition Platform</div>
+    </div>
+
+    <!-- Role Toggle -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px" id="role-cards">
+      <div class="login-role-card selected" id="rcard-candidate" onclick="selectLoginRole('candidate')">
+        <div style="font-size:28px;margin-bottom:6px">🪖</div>
+        <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--white)">AGNIVEER</div>
+        <div style="font-size:11px;color:var(--text);margin-top:3px">Candidate / Job Seeker</div>
+      </div>
+      <div class="login-role-card" id="rcard-recruiter" onclick="selectLoginRole('recruiter')">
+        <div style="font-size:28px;margin-bottom:6px">🏢</div>
+        <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--white)">RECRUITER</div>
+        <div style="font-size:11px;color:var(--text);margin-top:3px">Employer / HR Manager</div>
+      </div>
+    </div>
+
+    <!-- ── AGNIVEER PANEL ── -->
+    <div id="panel-candidate">
+      <!-- Login / Register Sub-tabs -->
+      <div style="display:flex;gap:0;margin-bottom:20px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:4px">
+        <button id="ctab-login" onclick="switchAuthTab('candidate','login')" style="flex:1;padding:9px;border-radius:7px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;background:var(--gold);color:#08090e;transition:all 0.2s">Sign In</button>
+        <button id="ctab-register" onclick="switchAuthTab('candidate','register')" style="flex:1;padding:9px;border-radius:7px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;background:transparent;color:var(--text);transition:all 0.2s">New Account</button>
+      </div>
+
+      <!-- Candidate Login Form -->
+      <div id="cform-login" style="background:var(--bg2);border:1px solid rgba(245,200,66,0.2);border-radius:12px;padding:28px">
+        
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="login-email" placeholder="Enter your email" style="width:100%" onkeydown="if(event.key==='Enter')doLogin()">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-pass" placeholder="Enter password" style="width:100%" onkeydown="if(event.key==='Enter')doLogin()">
+          </div>
+          <div id="login-error" style="display:none;color:var(--rose);font-size:12px;padding:8px 12px;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:8px;font-family:'DM Mono',monospace"></div>
+        </div>
+        <button class="btn-primary" style="width:100%;padding:14px" onclick="doLogin()">Sign In →</button>
+        <div style="text-align:right;margin-top:10px">
+          <span style="font-size:12px;color:var(--text);cursor:pointer;font-family:'DM Mono',monospace" onclick="openForgotPassword('candidate')">Forgot password?</span>
+        </div>
+      </div>
+
+      <!-- Candidate Register Form -->
+      <div id="cform-register" style="display:none;background:var(--bg2);border:1px solid rgba(245,200,66,0.2);border-radius:12px;padding:28px">
+        <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--white);margin-bottom:6px">Create Account</div>
+        <div style="font-size:13px;color:var(--text);margin-bottom:20px">Quick signup — set your email & password, then complete your full Agniveer profile.</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="quick-name" placeholder="e.g. Arjun Sharma" style="width:100%">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="quick-email" placeholder="Enter your email" style="width:100%">
+          </div>
+          <div class="form-group">
+            <label>Set Password</label>
+            <input type="password" id="quick-pass" placeholder="Min 6 characters" style="width:100%">
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="quick-pass2" placeholder="Repeat password" style="width:100%" onkeydown="if(event.key==='Enter')doQuickRegister('candidate')">
+          </div>
+          <div id="quick-reg-error" style="display:none;color:var(--rose);font-size:12px;padding:8px 12px;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:8px;font-family:'DM Mono',monospace"></div>
+        </div>
+        <button class="btn-primary" style="width:100%;padding:14px" onclick="doQuickRegister('candidate')">Create Account & Continue →</button>
+        <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--text)">Already have an account? <span style="color:var(--gold);cursor:pointer" onclick="switchAuthTab('candidate','login')">Sign In</span></div>
+      </div>
+    </div>
+
+    <!-- ── RECRUITER PANEL ── -->
+    <div id="panel-recruiter" style="display:none">
+      <!-- Login / Register Sub-tabs -->
+      <div style="display:flex;gap:0;margin-bottom:20px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:4px">
+        <button id="rtab-login" onclick="switchAuthTab('recruiter','login')" style="flex:1;padding:9px;border-radius:7px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;background:var(--teal);color:#08090e;transition:all 0.2s">Sign In</button>
+        <button id="rtab-register" onclick="switchAuthTab('recruiter','register')" style="flex:1;padding:9px;border-radius:7px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;background:transparent;color:var(--text);transition:all 0.2s">New Account</button>
+      </div>
+
+      <!-- Recruiter Login Form -->
+      <div id="rform-login" style="background:var(--bg2);border:1px solid rgba(45,212,191,0.25);border-radius:12px;padding:28px">
+        
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px">
+          <div class="form-group">
+            <label>Recruiter Email</label>
+            <input type="email" id="r-login-email" placeholder="recruiter@company.com" style="width:100%" onkeydown="if(event.key==='Enter')doRecruiterLogin()">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="r-login-pass" placeholder="Enter password" style="width:100%" onkeydown="if(event.key==='Enter')doRecruiterLogin()">
+          </div>
+          <div id="r-login-error" style="display:none;color:var(--rose);font-size:12px;padding:8px 12px;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:8px;font-family:'DM Mono',monospace"></div>
+        </div>
+        <button style="width:100%;padding:14px;border:none;border-radius:10px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;background:linear-gradient(135deg,var(--teal),#0ea5e9);color:#08090e;transition:all 0.2s" onclick="doRecruiterLogin()">Sign In to Portal →</button>
+        <div style="text-align:right;margin-top:10px">
+          <span style="font-size:12px;color:var(--text);cursor:pointer;font-family:'DM Mono',monospace" onclick="openForgotPassword('recruiter')">Forgot password?</span>
+        </div>
+      </div>
+
+      <!-- Recruiter Register Form -->
+      <div id="rform-register" style="display:none;background:var(--bg2);border:1px solid rgba(45,212,191,0.25);border-radius:12px;padding:28px">
+        <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--white);margin-bottom:6px">Recruiter Registration</div>
+        <div style="font-size:13px;color:var(--text);margin-bottom:20px">Create your employer account to access Agniveer talent.</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="rec-name" placeholder="e.g. Priya Mehta" style="width:100%">
+          </div>
+          <div class="form-group">
+            <label>Company Name</label>
+            <input type="text" id="rec-company" placeholder="e.g. Tata Consultancy Services" style="width:100%">
+          </div>
+          <div class="form-group">
+            <label>Designation</label>
+            <input type="text" id="rec-designation" placeholder="e.g. HR Manager, Talent Acquisition" style="width:100%">
+          </div>
+          <div class="form-group">
+            <label>Work Email</label>
+            <input type="email" id="rec-email" placeholder="yourname@company.com" style="width:100%">
+          </div>
+          <div class="form-group">
+            <label>Set Password</label>
+            <input type="password" id="rec-pass" placeholder="Min 6 characters" style="width:100%">
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="rec-pass2" placeholder="Repeat password" style="width:100%" onkeydown="if(event.key==='Enter')doQuickRegister('recruiter')">
+          </div>
+          <div id="rec-reg-error" style="display:none;color:var(--rose);font-size:12px;padding:8px 12px;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:8px;font-family:'DM Mono',monospace"></div>
+        </div>
+        <button style="width:100%;padding:14px;border:none;border-radius:10px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;background:linear-gradient(135deg,var(--teal),#0ea5e9);color:#08090e;transition:all 0.2s" onclick="doQuickRegister('recruiter')">Create Recruiter Account →</button>
+        <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--text)">Already registered? <span style="color:var(--teal);cursor:pointer" onclick="switchAuthTab('recruiter','login')">Sign In</span></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:24px;font-family:'DM Mono',monospace;font-size:10px;color:rgba(200,196,184,0.4);letter-spacing:1px">
+      Made by Ansh Tanwar
+    </div>
+  </div>
+</div>
+
+<!-- LOGOUT CONFIRM MODAL -->
+<div class="modal-overlay" id="logout-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box" style="max-width:400px">
+    <div class="modal-inner" style="text-align:center">
+      <div style="font-size:44px;margin-bottom:16px">⏏</div>
+      <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--white);margin-bottom:8px">Confirm Logout</div>
+      <div style="font-size:14px;color:var(--text);margin-bottom:28px;line-height:1.6" id="logout-msg">Are you sure you want to logout? You will be returned to the login screen.</div>
+      <div style="display:flex;gap:12px;justify-content:center">
+        <button class="btn-primary" style="background:var(--rose)" onclick="confirmLogout()">Yes, Logout</button>
+        <button class="btn-outline" onclick="document.getElementById('logout-modal').classList.remove('open')">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profile-modal" onclick="closeModalOnOverlay(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-inner">
+      <div class="modal-header">
+        <div class="modal-avatar" id="m-avatar">🪖</div>
+        <div>
+          <div class="modal-id">AGNIVEER · VERIFIED PROFILE</div>
+          <div class="modal-name" id="m-name">—</div>
+          <div class="modal-role-badge" id="m-role">—</div>
+        </div>
+      </div>
+      <div class="modal-verified">
+        <span class="verified-stamp">✓ MoD VERIFIED</span>
+        Defence credentials authenticated by Ministry of Defence records.
+      </div>
+      <div class="modal-grid">
+        <div class="modal-section">
+          <h5>Civilian Skills</h5>
+          <div id="m-skills"></div>
+        </div>
+        <div class="modal-section">
+          <h5>Service Details</h5>
+          <div id="m-details"></div>
+        </div>
+      </div>
+      <div class="modal-section" style="margin-bottom:20px">
+        <h5>Career Fit</h5>
+        <div id="m-careers"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="m-hire-btn">Send Job Offer</button>
+        <button class="btn-outline" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ACCESS DENIED MODAL (for candidates trying recruiter) -->
+<div class="modal-overlay" id="access-denied-modal" onclick="document.getElementById('access-denied-modal').classList.remove('open')">
+  <div class="modal-box" style="max-width:420px">
+    <button class="modal-close" onclick="document.getElementById('access-denied-modal').classList.remove('open')">✕</button>
+    <div class="modal-inner" style="text-align:center">
+      <div style="font-size:52px;margin-bottom:16px">🔒</div>
+      <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--rose);margin-bottom:10px">Access Restricted</div>
+      <div style="font-size:15px;color:var(--text);margin-bottom:24px;line-height:1.6">You are registered as an <strong style="color:var(--white)">Agniveer Candidate</strong>. The Recruiter Portal is exclusively for verified employers.<br><br>Your profile is visible to recruiters and they will reach out to you directly.</div>
+      <button class="btn-primary" onclick="document.getElementById('access-denied-modal').classList.remove('open');showScreen('dashboard')">Go to My Dashboard</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- FORGOT PASSWORD MODAL -->
+<div class="modal-overlay" id="forgot-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box" style="max-width:440px">
+    <button class="modal-close" onclick="document.getElementById('forgot-modal').classList.remove('open')">✕</button>
+    <div class="modal-inner">
+
+      <!-- Step 1: Email -->
+      <div id="forgot-step1">
+        <div style="font-size:44px;text-align:center;margin-bottom:16px">🔑</div>
+        <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--white);margin-bottom:8px;text-align:center">Forgot Password?</div>
+        <div style="font-size:13px;color:var(--text);margin-bottom:24px;text-align:center;line-height:1.7">Enter your registered email and we'll send a 6-digit reset code.</div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label>Email Address</label>
+          <input type="email" id="fp-email" placeholder="Enter your email" style="width:100%" onkeydown="if(event.key==='Enter')submitForgotEmail()">
+        </div>
+        <div id="fp-error" style="display:none;color:var(--rose);font-size:12px;padding:8px 12px;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:8px;font-family:'DM Mono',monospace;margin-bottom:14px"></div>
+        <button class="btn-primary" style="width:100%;padding:13px" onclick="submitForgotEmail()">Send Reset Code →</button>
+      </div>
+
+      <!-- Step 2: OTP -->
+      <div id="forgot-step2" style="display:none">
+        <div style="font-size:44px;text-align:center;margin-bottom:16px">📨</div>
+        <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--white);margin-bottom:8px;text-align:center">Check Your Email</div>
+        <div style="font-size:13px;color:var(--text);margin-bottom:6px;text-align:center;line-height:1.6">A 6-digit code was sent to</div>
+        <div id="fp-email-display" style="font-family:'DM Mono',monospace;font-size:13px;color:var(--gold);text-align:center;margin-bottom:20px"></div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label>Enter Reset Code</label>
+          <input type="text" id="fp-otp" placeholder="e.g. 847291" maxlength="6" style="width:100%;letter-spacing:8px;font-size:22px;text-align:center;font-family:'DM Mono',monospace" onkeydown="if(event.key==='Enter')verifyOTP()">
+        </div>
+        <div id="fp-otp-error" style="display:none;color:var(--rose);font-size:12px;padding:8px 12px;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:8px;font-family:'DM Mono',monospace;margin-bottom:14px"></div>
+        <button class="btn-primary" style="width:100%;padding:13px;margin-bottom:10px" onclick="verifyOTP()">Verify Code →</button>
+        <div style="text-align:center"><span style="font-size:12px;color:var(--text);cursor:pointer;font-family:'DM Mono',monospace" onclick="submitForgotEmail()">↩ Resend code</span></div>
+      </div>
+
+      <!-- Step 3: New Password -->
+      <div id="forgot-step3" style="display:none">
+        <div style="font-size:44px;text-align:center;margin-bottom:16px">🔐</div>
+        <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--white);margin-bottom:8px;text-align:center">Set New Password</div>
+        <div style="font-size:13px;color:var(--text);margin-bottom:22px;text-align:center">Choose a strong new password.</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:14px">
+          <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="fp-newpass" placeholder="Min 6 characters" style="width:100%">
+          </div>
+          <div class="form-group">
+            <label>Confirm New Password</label>
+            <input type="password" id="fp-newpass2" placeholder="Repeat password" style="width:100%" onkeydown="if(event.key==='Enter')submitNewPassword()">
+          </div>
+        </div>
+        <div id="fp-pass-error" style="display:none;color:var(--rose);font-size:12px;padding:8px 12px;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:8px;font-family:'DM Mono',monospace;margin-bottom:14px"></div>
+        <button class="btn-primary" style="width:100%;padding:13px" onclick="submitNewPassword()">Update Password →</button>
+      </div>
+
+      <!-- Step 4: Success -->
+      <div id="forgot-step4" style="display:none;text-align:center">
+        <div style="font-size:60px;margin-bottom:16px">✅</div>
+        <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--green);margin-bottom:10px">Password Updated!</div>
+        <div style="font-size:14px;color:var(--text);margin-bottom:28px;line-height:1.7">Your password has been changed. You can now sign in with your new password.</div>
+        <button class="btn-primary" style="padding:13px 36px" onclick="document.getElementById('forgot-modal').classList.remove('open')">Back to Login</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toast-title">Success</div>
+  <div id="toast-msg">Profile created successfully.</div>
+</div>
+
+<!-- ========== SCREEN: HOME ========== -->
+<div class="screen" id="screen-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-tag">Agniveer Transition Platform</div>
+    <h1>
+      <span class="line1">YOUR SERVICE</span>
+      <span class="line2">YOUR CAREER</span>
+      <span class="line3">Bridging Military to Civilian Excellence</span>
+    </h1>
+    <p class="hero-desc">SkillBridge translates your military expertise into civilian career opportunities — with AI-powered skill mapping, government exam eligibility, and a verified digital portfolio.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showScreen('register')">Register as Agniveer</button>
+      <button class="btn-outline" onclick="showScreen('recruiter')">Recruiter Portal →</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">46,000+</div>
+        <div class="stat-label">Agniveers per year</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">120+</div>
+        <div class="stat-label">Career pathways</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">95%</div>
+        <div class="stat-label">Placement rate</div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-inner">
+        <div class="badge-star">⭐</div>
+        <div class="badge-text">VERIFIED<br>DEFENCE<br>PROFILE</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="section-label">Platform capabilities</div>
+    <div class="section-title">Everything You Need to Transition</div>
+    <div class="feature-grid">
+      <div class="feature-card" onclick="showScreen('dashboard');showDashSection('skills')">
+        <div class="feature-icon">⚙️</div>
+        <h3>AI Skill Translator</h3>
+        <p>Military skills automatically mapped to civilian industry equivalents using intelligent role-based extraction.</p>
+      </div>
+      <div class="feature-card" onclick="showScreen('dashboard');showDashSection('careers')">
+        <div class="feature-icon">🎯</div>
+        <h3>Career Recommender</h3>
+        <p>Personalized government and private sector job recommendations based on your defence specialization.</p>
+      </div>
+      <div class="feature-card" onclick="showScreen('dashboard');showDashSection('exams')">
+        <div class="feature-icon">📋</div>
+        <h3>Exam Eligibility</h3>
+        <p>Instant eligibility check across UPSC CAPF, state police, PSU exams and disaster management recruitment.</p>
+      </div>
+      <div class="feature-card" onclick="showScreen('dashboard');showDashSection('roadmap')">
+        <div class="feature-icon">🗺️</div>
+        <h3>Career Roadmap</h3>
+        <p>Step-by-step preparation timeline with certifications, exams, and physical training milestones.</p>
+      </div>
+      <div class="feature-card" onclick="showScreen('dashboard');showDashSection('portfolio')">
+        <div class="feature-icon">🪖</div>
+        <h3>Digital Portfolio</h3>
+        <p>A verified defence profile that acts as your civilian-ready resume — trusted by top employers.</p>
+      </div>
+      <div class="feature-card" onclick="showScreen('recruiter')">
+        <div class="feature-icon">🤝</div>
+        <h3>Recruiter Dashboard</h3>
+        <p>Employers search and filter verified Agniveers by role, skill, and location for direct hiring.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SCREEN: REGISTER ========== -->
+<div class="screen" id="screen-register">
+  <div class="page-header">
+    <div class="breadcrumb" style="display:flex;align-items:center;gap:12px">
+      <span style="cursor:pointer;color:var(--gold);font-size:12px" onclick="document.getElementById('screen-register').classList.remove('active');document.getElementById('screen-login').classList.add('active')">← Back to Login</span>
+      <span style="opacity:0.3">·</span>
+      SkillBridge / Register
+    </div>
+    <h2>Create Your <span>Agniveer Profile</span></h2>
+  </div>
+  <div class="form-container">
+    <div class="register-note">
+      <strong>Secure Registration</strong> — Your Defence ID is verified against MoD records. All data is encrypted and used only for career matching.
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="reg-progress" style="width:0%"></div></div>
+    <div class="form-grid" id="reg-form">
+
+      <!-- Row 1: Name + Email -->
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="f-name" placeholder="Raj Singh" oninput="updateProgress()">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="f-email" placeholder="raj@example.com" oninput="updateProgress()">
+      </div>
+
+      <!-- Row 2: Phone + DOB -->
+      <div class="form-group">
+        <label>Phone Number <span style="color:var(--text);font-size:11px;font-family:'DM Mono',monospace">(10 digits, no country code)</span></label>
+        <input type="tel" id="f-phone" placeholder="9876543210" maxlength="10" oninput="validatePhone(this); updateProgress()">
+        <div id="phone-error" style="display:none;color:var(--rose);font-size:12px;margin-top:4px;font-family:'DM Mono',monospace"></div>
+      </div>
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" id="f-dob" max="" oninput="validateDOB(this); updateProgress()" style="color-scheme:dark">
+        <div id="dob-error" style="display:none;color:var(--rose);font-size:12px;margin-top:4px;font-family:'DM Mono',monospace"></div>
+      </div>
+
+      <!-- Row 3: Service ID + State -->
+      <div class="form-group">
+        <label>Defence / Service ID</label>
+        <input type="text" id="f-sid" placeholder="AGN-2023-XXXXX" oninput="updateProgress()">
+      </div>
+      <div class="form-group">
+        <label>State</label>
+        <select id="f-state" onchange="updateProgress()">
+          <option value="">Select State</option>
+          <option>Uttar Pradesh</option><option>Punjab</option><option>Rajasthan</option>
+          <option>Haryana</option><option>Bihar</option><option>Maharashtra</option>
+          <option>Tamil Nadu</option><option>Gujarat</option><option>Delhi</option>
+          <option>Andhra Pradesh</option><option>Karnataka</option><option>Madhya Pradesh</option>
+          <option>Himachal Pradesh</option><option>Uttarakhand</option><option>Jharkhand</option>
+        </select>
+      </div>
+
+      <!-- Row 4: Education + Years of Service -->
+      <div class="form-group">
+        <label>Highest Education Qualification</label>
+        <select id="f-edu" onchange="updateDocLabel(); updateProgress()">
+          <option value="">Select</option>
+          <option value="Class 10 (Matriculation)">Class 10 (Matriculation)</option>
+          <option value="Class 12 (Intermediate)">Class 12 (Intermediate)</option>
+          <option value="Diploma">Diploma</option>
+          <option value="Graduate (B.A / B.Sc)">Graduate (B.A / B.Sc)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Years of Service</label>
+        <select id="f-years" onchange="updateProgress()">
+          <option value="">Select</option>
+          <option>1 year</option><option>2 years</option><option>3 years</option><option>4 years</option>
+        </select>
+      </div>
+
+      <!-- SERVICE BRANCH — full width cards -->
+      <div class="form-group full">
+        <label style="display:flex;align-items:center;gap:8px">
+          <span style="background:var(--gold);color:var(--bg);font-family:'DM Mono',monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px">STEP 1</span>
+          Select Your Service Branch
+        </label>
+        <div style="font-size:13px;color:var(--text);margin:6px 0 12px;font-family:'DM Mono',monospace">Which branch of the Indian Armed Forces did you serve in?</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px" id="branch-cards">
+          <div class="branch-card" id="bcard-Army" onclick="selectBranch('Army')">
+            <div class="branch-emoji">🪖</div>
+            <div class="branch-name">INDIAN ARMY</div>
+            <div class="branch-sub">Ground Forces</div>
+          </div>
+          <div class="branch-card" id="bcard-Navy" onclick="selectBranch('Navy')">
+            <div class="branch-emoji">⚓</div>
+            <div class="branch-name">INDIAN NAVY</div>
+            <div class="branch-sub">Naval Forces</div>
+          </div>
+          <div class="branch-card" id="bcard-AirForce" onclick="selectBranch('AirForce')">
+            <div class="branch-emoji">✈️</div>
+            <div class="branch-name">INDIAN AIR FORCE</div>
+            <div class="branch-sub">Air Defence</div>
+          </div>
+        </div>
+        <input type="hidden" id="f-branch" value="">
+        <div id="branch-error" style="display:none;color:var(--rose);font-size:12px;margin-top:8px;font-family:'DM Mono',monospace">⚠ Please select a service branch above</div>
+      </div>
+
+      <!-- DEFENCE ROLE — dynamic based on branch -->
+      <div class="form-group full" id="role-section" style="display:none">
+        <label id="role-label" style="display:flex;align-items:center;gap:8px">
+          <span style="background:var(--gold);color:var(--bg);font-family:'DM Mono',monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px">STEP 2</span>
+          Your Trade / Role
+        </label>
+        <div style="font-size:13px;color:var(--text);margin:6px 0 10px;font-family:'DM Mono',monospace" id="role-sublabel">Select your specific trade or role within the branch</div>
+        <select id="f-role" onchange="roleSelected(); updateProgress()">
+          <option value="">Select your role / trade</option>
+        </select>
+      </div>
+
+      <!-- DOCUMENT UPLOAD -->
+      <div class="form-group full" id="doc-upload-section">
+        <label id="doc-upload-label">Upload Qualification Document <span style="color:var(--text);font-size:11px;font-family:'DM Mono',monospace">(Select education first)</span></label>
+        <div class="upload-box" id="upload-box" onclick="document.getElementById('f-doc').click()" ondragover="uploadDragOver(event)" ondragleave="uploadDragLeave(event)" ondrop="uploadDrop(event)">
+          <div class="upload-icon">📄</div>
+          <div class="upload-main-text" id="upload-main-text">Click to upload or drag & drop</div>
+          <div class="upload-sub-text" id="upload-sub-text">PDF, JPG, PNG — Max 5MB</div>
+          <input type="file" id="f-doc" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="handleDocUpload(this)">
+        </div>
+        <div id="upload-preview" style="display:none;margin-top:12px"></div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="form-group full" id="skills-section" style="display:none">
+        <label style="display:flex;align-items:center;gap:8px">
+          <span style="background:var(--gold);color:var(--bg);font-family:'DM Mono',monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px">STEP 3</span>
+          Your Skills <span style="font-size:12px;color:var(--text);font-weight:400">(tap to deselect any that don't apply)</span>
+        </label>
+        <div class="skills-grid" id="skills-chips"></div>
+      </div>
+
+    </div>
+    <div id="form-submit-error" style="display:none;color:var(--rose);font-size:13px;padding:12px 16px;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.25);border-radius:8px;margin-bottom:20px;font-family:'DM Mono',monospace"></div>
+    <button class="btn-primary" onclick="submitRegistration()">Create My Profile →</button>
+  </div>
+</div>
+
+<!-- ========== SCREEN: DASHBOARD ========== -->
+<div class="screen" id="screen-dashboard">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="profile-block">
+        <div class="profile-avatar">🪖</div>
+        <div class="profile-name" id="dash-name">Raj Singh</div>
+        <div class="profile-role" id="dash-role">Infantry · 4 Years</div>
+        <div class="profile-meta" id="dash-meta">UP · Intermediate</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-item active" onclick="showDashSection('skills');setActive(this)">
+          <span class="icon">⚙️</span> Skill Mapping
+        </div>
+        <div class="sidebar-item" onclick="showDashSection('careers');setActive(this)">
+          <span class="icon">🎯</span> Career Paths
+        </div>
+        <div class="sidebar-item" onclick="showDashSection('exams');setActive(this)">
+          <span class="icon">📋</span> Exam Eligibility
+        </div>
+        <div class="sidebar-item" onclick="showDashSection('roadmap');setActive(this)">
+          <span class="icon">🗺️</span> Roadmap
+        </div>
+        <div class="sidebar-item" onclick="showDashSection('portfolio');setActive(this)">
+          <span class="icon">🪖</span> My Portfolio
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-item" onclick="showDashSection('certs');setActive(this)">
+          <span class="icon">📚</span> Certifications
+        </div>
+        <div class="sidebar-item" onclick="showScreen('home')">
+          <span class="icon">←</span> Back to Home
+        </div>
+      </nav>
+    </aside>
+    <main class="main-content">
+
+      <!-- SKILLS -->
+      <div class="content-section active" id="sec-skills">
+        <div class="skills-header">
+          <h3>AI Skill Translation</h3>
+          <p>Your military training — mapped to civilian career language</p>
+        </div>
+        <div class="skills-mapping" id="skill-mapping-view">
+          <div class="skills-col military">
+            <h4>Military Skills</h4>
+            <div id="mil-skills-list"></div>
+          </div>
+          <div class="arrow-col">→</div>
+          <div class="skills-col civilian">
+            <h4>Civilian Equivalents</h4>
+            <div id="civ-skills-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAREERS -->
+      <div class="content-section" id="sec-careers">
+        <div class="skills-header">
+          <h3>Career Recommendations</h3>
+          <p>Government, PSU, and private sector opportunities matched to your profile</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px" id="career-filter-tabs">
+          <button class="career-filter-btn active" onclick="filterCareers('all',this)">All Opportunities</button>
+          <button class="career-filter-btn" onclick="filterCareers('govt',this)">🏛 Government</button>
+          <button class="career-filter-btn" onclick="filterCareers('psu',this)">🏭 PSU / Public</button>
+          <button class="career-filter-btn" onclick="filterCareers('private',this)">🏢 Private Sector</button>
+        </div>
+        <div class="career-grid" id="career-grid"></div>
+      </div>
+
+      <!-- EXAMS -->
+      <div class="content-section" id="sec-exams">
+        <div class="skills-header">
+          <h3>Exam Eligibility</h3>
+          <p>Government exams you can apply for right now</p>
+        </div>
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th>Exam / Recruitment</th>
+              <th>Conducting Body</th>
+              <th>Post</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="exam-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- ROADMAP -->
+      <div class="content-section" id="sec-roadmap">
+        <div class="skills-header">
+          <h3>Career Roadmap</h3>
+          <p>Your step-by-step preparation plan</p>
+        </div>
+        <div class="roadmap" id="roadmap-view"></div>
+      </div>
+
+      <!-- PORTFOLIO -->
+      <div class="content-section" id="sec-portfolio">
+        <div class="skills-header">
+          <h3>Digital Defence Portfolio</h3>
+          <p>Your verified career identity card</p>
+        </div>
+        <div class="portfolio-card" id="portfolio-card">
+          <div class="portfolio-header">
+            <div class="portfolio-avatar">🪖</div>
+            <div>
+              <div class="portfolio-id">AGNIVEER · VERIFIED PROFILE</div>
+              <div class="portfolio-name" id="p-name">Raj Singh</div>
+              <div class="portfolio-role-badge" id="p-role">Infantry</div>
+            </div>
+          </div>
+          <div class="portfolio-sections">
+            <div class="portfolio-section">
+              <h5>Core Skills</h5>
+              <div id="p-skills"></div>
+            </div>
+            <div class="portfolio-section">
+              <h5>Service Details</h5>
+              <div id="p-details"></div>
+            </div>
+          </div>
+          <div class="portfolio-verified">
+            <div class="verified-stamp">✓ MoD VERIFIED</div>
+            <span>Defence credentials authenticated by Ministry of Defence records.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CERTS -->
+      <div class="content-section" id="sec-certs">
+        <div class="skills-header">
+          <h3>Recommended Certifications</h3>
+          <p>Boost your employability with these courses</p>
+        </div>
+        <div class="career-grid" id="cert-grid"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ========== SCREEN: RECRUITER ========== -->
+<div class="screen" id="screen-recruiter">
+  <div class="page-header">
+    <div class="breadcrumb">SkillBridge / Recruiter Portal</div>
+    <h2>Find <span>Verified Candidates</span></h2>
+  </div>
+  <div style="padding:40px 48px;">
+    <div class="recruiter-filters">
+      <select class="filter-select" id="r-role">
+        <option value="">All Roles</option>
+        <option>Infantry</option>
+        <option>Signals</option>
+        <option>Logistics</option>
+        <option>Medical Support</option>
+      </select>
+      <select class="filter-select" id="r-skill">
+        <option value="">All Skills</option>
+        <option>Leadership</option>
+        <option>Networking</option>
+        <option>Supply Chain</option>
+        <option>Emergency Response</option>
+        <option>Project Management</option>
+      </select>
+      <select class="filter-select" id="r-location">
+        <option value="">All States</option>
+        <option>Delhi</option>
+        <option>Punjab</option>
+        <option>Uttar Pradesh</option>
+        <option>Rajasthan</option>
+      </select>
+      <button class="btn-search" onclick="searchCandidates()">Search Candidates</button>
+    </div>
+    <div class="candidate-list" id="candidate-list"></div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
