@@ -193,21 +193,17 @@
 </div>
 
 <!-- PROFILE MODAL -->
-<div class="modal-overlay" id="profile-modal" onclick="closeModalOnOverlay(event)">
+<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="m-name" id="profile-modal" onclick="closeModalOnOverlay(event)">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-inner">
       <div class="modal-header">
         <div class="modal-avatar" id="m-avatar">🪖</div>
         <div>
-          <div class="modal-id">AGNIVEER · VERIFIED PROFILE</div>
+          <div class="modal-id">CANDIDATE PROFILE</div>
           <div class="modal-name" id="m-name">—</div>
           <div class="modal-role-badge" id="m-role">—</div>
         </div>
-      </div>
-      <div class="modal-verified">
-        <span class="verified-stamp">✓ MoD VERIFIED</span>
-        Defence credentials authenticated by Ministry of Defence records.
       </div>
       <div class="modal-grid">
         <div class="modal-section">
@@ -220,8 +216,8 @@
         </div>
       </div>
       <div class="modal-section" style="margin-bottom:20px">
-        <h5>Career Fit</h5>
-        <div id="m-careers"></div>
+        <h5>Offer message</h5>
+        <textarea id="offer-message" aria-label="Offer message" maxlength="1000" rows="4" placeholder="Describe the role, location and next steps."></textarea><p id="offer-status" role="status"></p>
       </div>
       <div class="modal-actions">
         <button class="btn-primary" id="m-hire-btn">Send Job Offer</button>
@@ -312,7 +308,7 @@
 </div>
 
 <!-- TOAST -->
-<div class="toast" id="toast">
+<div class="toast" role="status" id="toast">
   <div class="toast-title" id="toast-title">Success</div>
   <div id="toast-msg">Profile created successfully.</div>
 </div>
@@ -386,7 +382,7 @@
       <div class="feature-card" onclick="showScreen('recruiter')">
         <div class="feature-icon">🤝</div>
         <h3>Recruiter Dashboard</h3>
-        <p>Employers search and filter verified Agniveers by role, skill, and location for direct hiring.</p>
+        <p>Employers search and filter Agniveers by role, skill, and location for direct hiring.</p>
       </div>
     </div>
   </div>
@@ -643,7 +639,7 @@
           <div class="portfolio-header">
             <div class="portfolio-avatar">🪖</div>
             <div>
-              <div class="portfolio-id">AGNIVEER · VERIFIED PROFILE</div>
+              <div class="portfolio-id">CANDIDATE PROFILE</div>
               <div class="portfolio-name" id="p-name">Raj Singh</div>
               <div class="portfolio-role-badge" id="p-role">Infantry</div>
             </div>
@@ -682,39 +678,29 @@
 <div class="screen" id="screen-recruiter">
   <div class="page-header">
     <div class="breadcrumb">SkillBridge / Recruiter Portal</div>
-    <h2>Find <span>Verified Candidates</span></h2>
+    <h2>Candidate <span>directory</span></h2>
   </div>
-  <div style="padding:40px 48px;">
-    <div class="recruiter-filters">
-      <select class="filter-select" id="r-role">
-        <option value="">All Roles</option>
-        <option>Infantry</option>
-        <option>Signals</option>
-        <option>Logistics</option>
-        <option>Medical Support</option>
-      </select>
-      <select class="filter-select" id="r-skill">
-        <option value="">All Skills</option>
-        <option>Leadership</option>
-        <option>Networking</option>
-        <option>Supply Chain</option>
-        <option>Emergency Response</option>
-        <option>Project Management</option>
-      </select>
-      <select class="filter-select" id="r-location">
-        <option value="">All States</option>
-        <option>Delhi</option>
-        <option>Punjab</option>
-        <option>Uttar Pradesh</option>
-        <option>Rajasthan</option>
-      </select>
-      <button class="btn-search" onclick="searchCandidates()">Search Candidates</button>
+  <main class="directory">
+    <form id="directory-search">
+      <label>Name or role<input type="search" name="search" placeholder="e.g. Logistics" maxlength="120"></label>
+      <label>Skill<input name="skill" placeholder="e.g. Networking" maxlength="120"></label>
+      <label>State<input name="state" placeholder="e.g. Punjab" maxlength="120"></label>
+      <button class="btn-search">Search</button>
+      <button type="reset" class="btn-small btn-small-outline">Clear</button>
+    </form>
+    <div class="directory-row">
+      <button id="saved-only" aria-pressed="false" class="btn-small btn-small-outline">Shortlist only</button>
+      <span id="result-count" role="status"></span>
     </div>
     <div class="candidate-list" id="candidate-list"></div>
-  </div>
+    <div class="directory-row" id="pager" hidden>
+      <button id="previous" class="btn-small btn-small-outline">Previous</button>
+      <span id="page-number"></span>
+      <button id="next" class="btn-small btn-small-outline">Next</button>
+    </div>
+  </main>
 </div>
-
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
 <script src="app.js"></script>
+<script src="directory.js"></script>
 </body>
 </html>

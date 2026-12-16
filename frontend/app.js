@@ -1082,7 +1082,7 @@ function selectLoginRole(role) {
 }
 
 // ======= API CONFIG =======
-const API_BASE = 'http://localhost:5000';
+const API_BASE = window.SKILLBRIDGE_API ?? (location.protocol === 'file:' || ['3000','5500'].includes(location.port) ? 'http://localhost:5000' : '');
 let authToken = null;
 let authRefreshToken = null;
 
@@ -1178,6 +1178,7 @@ async function confirmLogout() {
     if(authRefreshToken) await apiCall('/api/auth/logout', 'POST', { refreshToken: authRefreshToken }, false);
   } catch(e) {}
   // Reset all state
+  resetDirectory();
   authToken = null;
   authRefreshToken = null;
   currentProfile = {name:'',role:'',state:'',edu:'',years:'',sid:'',phone:'',docName:''};
@@ -1194,6 +1195,8 @@ async function confirmLogout() {
   document.getElementById('nav-badge').style.background = 'var(--rose)';
   document.getElementById('ntab-recruiter').classList.remove('locked');
   // Reset login form
+  document.getElementById("r-login-email").value = "";
+  document.getElementById("r-login-pass").value = "";
   document.getElementById('login-email').value = '';
   document.getElementById('login-pass').value = '';
   document.getElementById('login-error').style.display = 'none';
@@ -1208,6 +1211,7 @@ async function confirmLogout() {
 
 // ======= NAVIGATION =======
 function showScreen(id) {
+  if (id === 'recruiter' && !isRecruiter) return tryRecruiterAccess();
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('screen-'+id).classList.add('active');
@@ -1220,7 +1224,7 @@ function showScreen(id) {
 
 function tryRecruiterAccess() {
   if(!isCandidate && !isRecruiter) {
-    document.getElementById('recruiter-login-modal').classList.add('open');
+    showScreen('login'); selectLoginRole('recruiter');
     return;
   }
   if(isCandidate && !isRecruiter) {
@@ -1245,7 +1249,6 @@ async function doRecruiterLogin() {
     authToken = data.accessToken;
     authRefreshToken = data.refreshToken;
     isRecruiter = true;
-    document.getElementById('recruiter-login-modal').classList.remove('open');
     afterLogin('recruiter', data.user.name);
     showToast('Welcome!', 'Logged in as ' + data.user.name);
   } catch(err) {
@@ -1254,10 +1257,6 @@ async function doRecruiterLogin() {
   }
 }
 
-function closeRecruiterLoginOnOverlay(e) {
-  if(e.target === document.getElementById('recruiter-login-modal'))
-    document.getElementById('recruiter-login-modal').classList.remove('open');
-}
 
 function setActive(el) {
   document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.remove('active'));
@@ -1572,167 +1571,11 @@ function renderDashboard() {
 }
 
 // ======= RECRUITER =======
-const baseCandidates = [
-  {name:'Suresh Kumar',role:'Infantry',state:'Punjab',years:'4 years',sid:'AGN-2022-00341',edu:'Class 12 (Intermediate)',skills:['Leadership','Operations','Crisis Response'],emoji:'🪖',docName:'class12_marksheet.pdf'},
-  {name:'Manpreet Singh',role:'Signals',state:'Delhi',years:'3 years',sid:'AGN-2022-00198',edu:'Graduate (B.A / B.Sc)',skills:['Networking','Telecom','IT Support'],emoji:'📡',docName:'bsc_degree_certificate.pdf'},
-  {name:'Vijay Sharma',role:'Logistics',state:'Rajasthan',years:'4 years',sid:'AGN-2021-00512',edu:'Class 12 (Intermediate)',skills:['Supply Chain','Warehouse','Fleet Mgmt'],emoji:'📦',docName:'intermediate_board_certificate.pdf'},
-  {name:'Ankit Rao',role:'Infantry',state:'Uttar Pradesh',years:'2 years',sid:'AGN-2023-00774',edu:'Class 10 (Matriculation)',skills:['Security','Leadership','Physical Training'],emoji:'🪖',docName:'class10_marksheet.pdf'},
-  {name:'Ravi Teja',role:'Medical',state:'Andhra Pradesh',years:'4 years',sid:'AGN-2021-00093',edu:'Graduate (B.A / B.Sc)',skills:['Emergency Response','First Aid','Triage'],emoji:'🏥',docName:'bsc_nursing_degree.pdf'},
-];
-
-async function getCandidateList() {
-  try {
-    const data = await apiCall('/api/recruiters/candidates');
-    return data.candidates || [];
-  } catch(err) {
-    console.warn('Could not load candidates from API:', err.message);
-    return baseCandidates;
-  }
-}
-
-async function renderRecruiter(listOrNull) {
-  const cl = document.getElementById('candidate-list');
-  cl.innerHTML = '<div style="color:var(--text);padding:40px;text-align:center">Loading candidates...</div>';
-  let items;
-  if(listOrNull && Array.isArray(listOrNull)) {
-    items = listOrNull;
-  } else {
-    items = await getCandidateList();
-  }
-  if(!items.length) {
-    cl.innerHTML = '<div style="color:var(--text);padding:40px;text-align:center">No candidates found.</div>';
-    return;
-  }
-  cl.innerHTML = items.map(c => {
-    const skillArr = c.skills || [];
-    const emoji = c.branch==='Navy'?'⚓':c.branch==='AirForce'?'✈️':'🪖';
-    const isNew = c.is_verified && c.userId === (currentProfile.userId);
-    return `
-    <div class="candidate-card">
-      <div class="candidate-avatar">${emoji}</div>
-      <div class="candidate-info">
-        <div class="candidate-name">${c.name}</div>
-        <div class="candidate-meta">${c.trade_role||c.role||'Candidate'} · ${c.years_service||c.years||4} yrs · ${c.state||''}</div>
-        <div class="candidate-skills">${skillArr.slice(0,3).map(s=>`<span class="candidate-skill">${s}</span>`).join('')}</div>
-      </div>
-      <div class="candidate-actions">
-        <button class="btn-small btn-small-outline" onclick='openCandidateProfileById(${c.id})'>View Profile</button>
-        <button class="btn-small btn-small-primary" onclick="sendOfferById(${c.id},'${(c.name||'').replace(/'/g,'')}')">Hire</button>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-async function searchCandidatesAPI() {
-  const search = document.getElementById('r-role') ? document.getElementById('r-role').value : '';
-  const state  = document.getElementById('r-location') ? document.getElementById('r-location').value : '';
-  try {
-    let url = '/api/recruiters/candidates?';
-    if(search) url += 'search=' + encodeURIComponent(search) + '&';
-    if(state) url += 'search=' + encodeURIComponent(state);
-    const data = await apiCall(url);
-    renderRecruiter(data.candidates || []);
-    showToast('Search Done', 'Found ' + (data.candidates||[]).length + ' candidates');
-  } catch(err) {
-    showToast('Search Error', err.message);
-  }
-}
-
-function sendOffer(name) {
-  showToast('Offer Sent! 🎉','Job offer sent to '+name+'. Awaiting their response.');
-}
-
-async function sendOfferById(candidateId, name) {
-  try {
-    await apiCall('/api/recruiters/offer/' + candidateId, 'POST', { message: 'We would love to have you on our team!' });
-    showToast('Offer Sent! 🎉', 'Job offer sent to ' + name + '. Awaiting their response.');
-  } catch(err) {
-    showToast('Error', err.message);
-  }
-}
-
-async function openCandidateProfileById(candidateId) {
-  try {
-    const data = await apiCall('/api/recruiters/candidates/' + candidateId);
-    const c = data.user;
-    const p = data.profile || {};
-    const skills = data.skills || [];
-    const roleKey = p.role_data_key || 'Infantry';
-    const apiData = roleData[roleKey] || roleData.Infantry;
-    const emoji = p.branch==='Navy'?'⚓':p.branch==='AirForce'?'✈️':'🪖';
-    document.getElementById('m-avatar').textContent = emoji;
-    document.getElementById('m-name').textContent = c.name;
-    document.getElementById('m-role').textContent = p.trade_role || roleKey;
-    document.getElementById('m-skills').innerHTML = skills.slice(0,5).map(s=>`<div class="modal-item">${s.skill_name}</div>`).join('') || apiData.civilian.slice(0,4).map(s=>`<div class="modal-item">${s}</div>`).join('');
-    document.getElementById('m-details').innerHTML = [
-      'Service ID: '+(p.defence_id||'N/A'),
-      'Years: '+(p.years_service||4),
-      'State: '+(p.state||'N/A'),
-      'Education: '+(p.education||'N/A'),
-      'Branch: '+(p.branch||'Army')
-    ].map(d=>`<div class="modal-item">${d}</div>`).join('');
-    document.getElementById('m-careers').innerHTML = apiData.careers.slice(0,2).map(career=>`
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px">
-        <div style="flex:1">
-          <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--white)">${career.title}</div>
-          <div style="font-size:13px;color:var(--text)">${career.sector}</div>
-        </div>
-        <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--gold)">${career.match}%</div>
-      </div>`).join('');
-    document.getElementById('m-hire-btn').onclick = ()=>{ sendOfferById(candidateId, c.name); closeModal(); };
-    document.getElementById('profile-modal').classList.add('open');
-  } catch(err) {
-    showToast('Error', err.message);
-  }
-}
-
-function openCandidateProfile(c) {
-  const data = roleData[c.role] || roleData.Infantry;
-  document.getElementById('m-avatar').textContent = c.emoji;
-  document.getElementById('m-name').textContent = c.name;
-  document.getElementById('m-role').textContent = c.role;
-  document.getElementById('m-skills').innerHTML = (data.civilian||c.skills).slice(0,5).map(s=>`<div class="modal-item">${s}</div>`).join('');
-  const docLine = c.docName
-    ? `<div class="modal-item" style="color:#64c878">📄 ${c.docName} <span style="font-size:11px;font-family:'DM Mono',monospace;color:#64c878;margin-left:4px">VERIFIED</span></div>`
-    : `<div class="modal-item" style="color:var(--rose)">📄 No document uploaded</div>`;
-  document.getElementById('m-details').innerHTML = [
-    'Service ID: '+(c.sid||'AGN-XXXXXXX'),
-    'Years of Service: '+c.years,
-    'State: '+c.state,
-    'Education: '+(c.edu||'Intermediate')
-  ].map(d=>`<div class="modal-item">${d}</div>`).join('') + docLine;
-  document.getElementById('m-careers').innerHTML = (data.careers||[]).slice(0,2).map(career=>`
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px">
-      <div style="flex:1">
-        <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--white)">${career.title}</div>
-        <div style="font-size:13px;color:var(--text)">${career.sector}</div>
-      </div>
-      <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--gold)">${career.match}%</div>
-    </div>`).join('');
-  document.getElementById('m-hire-btn').onclick = ()=>{ sendOffer(c.name); closeModal(); }
-  document.getElementById('m-details').innerHTML = [
-    'Service ID: '+(c.sid||'AGN-XXXXXXX'),
-    'Years of Service: '+c.years,
-    'State: '+c.state,
-    'Education: '+(c.edu||'Intermediate')
-  ].map(d=>`<div class="modal-item">${d}</div>`).join('');
-  document.getElementById('m-careers').innerHTML = (data.careers||[]).slice(0,2).map(career=>`
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px">
-      <div style="flex:1">
-        <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--white)">${career.title}</div>
-        <div style="font-size:13px;color:var(--text)">${career.sector}</div>
-      </div>
-      <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--gold)">${career.match}%</div>
-    </div>`).join('');
-  document.getElementById('m-hire-btn').onclick = ()=>{ sendOffer(c.name); closeModal(); };
-  document.getElementById('profile-modal').classList.add('open');
-}
 
 function closeModal() { document.getElementById('profile-modal').classList.remove('open'); }
 function closeModalOnOverlay(e) { if(e.target===document.getElementById('profile-modal')) closeModal(); }
-function closeRecruiterLoginOnOverlay(e) { if(e.target===this) this.classList.remove('open'); }
 
-function searchCandidates() { searchCandidatesAPI(); }
+
 
 // ======= FORGOT PASSWORD =======
 let fpEmail = '';

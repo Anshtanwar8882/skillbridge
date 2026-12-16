@@ -44,8 +44,14 @@ npm run dev       # starts at http://localhost:5000
 ```
 
 ### 2. Open the Frontend
-Open `frontend/index.html` in your browser  
-(or use VS Code Live Server)
+Visit http://localhost:5000 after starting Express. It serves both the UI and API.
+For a separate frontend host, set `window.SKILLBRIDGE_API` before loading app.js and allow that origin in the backend.
+
+### Recruiter walkthrough
+Sign in as a recruiter. Search by name or role, skill and state together. Save profiles, toggle **Shortlist only**, and open a profile to write an offer. Sending records the offer in the database. No email is sent.
+Clear resets the filters and shortlist view without deleting bookmarks.
+
+Run `node --test backend/test/directory.test.js` from the repository root with Node 24. Tests use an isolated in-memory SQLite database.
 
 ---
 
