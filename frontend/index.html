@@ -6,6 +6,7 @@
 <title>SkillBridge – Agniveer Career Platform</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="interface.css">
 </head>
 <body>
 <!-- NAV -->
@@ -16,7 +17,7 @@
   </div>
   <div class="nav-tabs" id="nav-tabs">
     <button class="nav-tab" id="ntab-home" onclick="showScreen('home')">Home</button>
-    <button class="nav-tab" id="ntab-register" onclick="showScreen('register')">Register</button>
+    <button class="nav-tab" id="ntab-register" onclick="goToRegister()">Register</button>
     <button class="nav-tab" id="ntab-dashboard" onclick="showScreen('dashboard')">Dashboard</button>
     <button class="nav-tab" id="ntab-recruiter" onclick="tryRecruiterAccess()">Recruiter</button>
   </div>
@@ -29,25 +30,26 @@
 
 <!-- ========== SCREEN: LOGIN ========== -->
 <div class="screen active" id="screen-login" style="align-items:center;justify-content:center;min-height:100vh;background:var(--dark)">
-  <div style="width:100%;max-width:520px;padding:40px 20px;position:relative;z-index:1">
-
-    <!-- Logo -->
-    <div style="text-align:center;margin-bottom:36px">
-      <div style="font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:var(--gold);letter-spacing:3px;margin-bottom:6px">⭐ SKILLBRIDGE</div>
-      <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text);letter-spacing:3px;text-transform:uppercase">Agniveer Career Transition Platform</div>
+  <section class="welcome">
+    <div class="wordmark"><svg width="40" height="32" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 24h38M8 30V3m24 0v27M0 18L8 8Q20 29 32 8l8 10"/></svg>SkillBridge</div>
+    <div class="intro">
+      <p class="eyebrow">AGNIVEER CAREERS</p>
+      <h1 id="welcome-title">Your next chapter<br><em>after service.</em></h1>
+      <p id="welcome-copy">See how your military experience translates into civilian skills and explore careers that use them.</p>
     </div>
-
+  </section>
+  <main class="signin">
+    <h2 id="auth-title">Welcome back</h2>
+    <p>Choose how you want to use SkillBridge.</p>
     <!-- Role Toggle -->
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px" id="role-cards">
       <div class="login-role-card selected" id="rcard-candidate" onclick="selectLoginRole('candidate')">
-        <div style="font-size:28px;margin-bottom:6px">🪖</div>
-        <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--white)">AGNIVEER</div>
-        <div style="font-size:11px;color:var(--text);margin-top:3px">Candidate / Job Seeker</div>
+        <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--white)">Agniveer</div>
+        <div style="font-size:11px;color:var(--text);margin-top:3px">Explore careers</div>
       </div>
       <div class="login-role-card" id="rcard-recruiter" onclick="selectLoginRole('recruiter')">
-        <div style="font-size:28px;margin-bottom:6px">🏢</div>
-        <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--white)">RECRUITER</div>
-        <div style="font-size:11px;color:var(--text);margin-top:3px">Employer / HR Manager</div>
+        <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--white)">Recruiter</div>
+        <div style="font-size:11px;color:var(--text);margin-top:3px">Find candidates</div>
       </div>
     </div>
 
@@ -94,7 +96,7 @@
           </div>
           <div class="form-group">
             <label>Set Password</label>
-            <input type="password" id="quick-pass" placeholder="Min 6 characters" style="width:100%">
+            <input type="password" id="quick-pass" placeholder="Min 8 characters" style="width:100%">
           </div>
           <div class="form-group">
             <label>Confirm Password</label>
@@ -158,7 +160,7 @@
           </div>
           <div class="form-group">
             <label>Set Password</label>
-            <input type="password" id="rec-pass" placeholder="Min 6 characters" style="width:100%">
+            <input type="password" id="rec-pass" placeholder="Min 8 characters" style="width:100%">
           </div>
           <div class="form-group">
             <label>Confirm Password</label>
@@ -174,7 +176,7 @@
     <div style="text-align:center;margin-top:24px;font-family:'DM Mono',monospace;font-size:10px;color:rgba(200,196,184,0.4);letter-spacing:1px">
       Made by Ansh Tanwar
     </div>
-  </div>
+  </main>
 </div>
 
 <!-- LOGOUT CONFIRM MODAL -->
@@ -200,18 +202,15 @@
       <div class="modal-header">
         <div class="modal-avatar" id="m-avatar">🪖</div>
         <div>
-          <div class="modal-id">AGNIVEER · VERIFIED PROFILE</div>
+          <div class="modal-id">AGNIVEER · CAREER PROFILE</div>
           <div class="modal-name" id="m-name">—</div>
           <div class="modal-role-badge" id="m-role">—</div>
         </div>
       </div>
-      <div class="modal-verified">
-        <span class="verified-stamp">✓ MoD VERIFIED</span>
-        Defence credentials authenticated by Ministry of Defence records.
-      </div>
+
       <div class="modal-grid">
         <div class="modal-section">
-          <h5>Civilian Skills</h5>
+          <h5>Candidate skills</h5>
           <div id="m-skills"></div>
         </div>
         <div class="modal-section">
@@ -239,7 +238,7 @@
     <div class="modal-inner" style="text-align:center">
       <div style="font-size:52px;margin-bottom:16px">🔒</div>
       <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--rose);margin-bottom:10px">Access Restricted</div>
-      <div style="font-size:15px;color:var(--text);margin-bottom:24px;line-height:1.6">You are registered as an <strong style="color:var(--white)">Agniveer Candidate</strong>. The Recruiter Portal is exclusively for verified employers.<br><br>Your profile is visible to recruiters and they will reach out to you directly.</div>
+      <div style="font-size:15px;color:var(--text);margin-bottom:24px;line-height:1.6">You are registered as an <strong style="color:var(--white)">Agniveer Candidate</strong>. The Recruiter Portal is exclusively for employers.<br><br>Your profile is visible to recruiters and they will reach out to you directly.</div>
       <button class="btn-primary" onclick="document.getElementById('access-denied-modal').classList.remove('open');showScreen('dashboard')">Go to My Dashboard</button>
     </div>
   </div>
@@ -288,7 +287,7 @@
         <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:14px">
           <div class="form-group">
             <label>New Password</label>
-            <input type="password" id="fp-newpass" placeholder="Min 6 characters" style="width:100%">
+            <input type="password" id="fp-newpass" placeholder="Min 8 characters" style="width:100%">
           </div>
           <div class="form-group">
             <label>Confirm New Password</label>
@@ -312,7 +311,7 @@
 </div>
 
 <!-- TOAST -->
-<div class="toast" id="toast">
+<div class="toast" id="toast" role="status">
   <div class="toast-title" id="toast-title">Success</div>
   <div id="toast-msg">Profile created successfully.</div>
 </div>
@@ -327,30 +326,10 @@
       <span class="line2">YOUR CAREER</span>
       <span class="line3">Bridging Military to Civilian Excellence</span>
     </h1>
-    <p class="hero-desc">SkillBridge translates your military expertise into civilian career opportunities — with AI-powered skill mapping, government exam eligibility, and a verified digital portfolio.</p>
+    <p class="hero-desc">Discover civilian roles, compare career paths and plan your next steps.</p>
     <div class="hero-cta">
-      <button class="btn-primary" onclick="showScreen('register')">Register as Agniveer</button>
-      <button class="btn-outline" onclick="showScreen('recruiter')">Recruiter Portal →</button>
-    </div>
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-num">46,000+</div>
-        <div class="stat-label">Agniveers per year</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">120+</div>
-        <div class="stat-label">Career pathways</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">95%</div>
-        <div class="stat-label">Placement rate</div>
-      </div>
-    </div>
-    <div class="hero-badge">
-      <div class="badge-inner">
-        <div class="badge-star">⭐</div>
-        <div class="badge-text">VERIFIED<br>DEFENCE<br>PROFILE</div>
-      </div>
+      <button class="btn-primary" onclick="showScreen('dashboard');showDashSection('skills')">Explore my skills →</button>
+      <button class="btn-outline" onclick="showScreen('dashboard');showDashSection('careers')">Browse careers</button>
     </div>
   </div>
 
@@ -360,7 +339,7 @@
     <div class="feature-grid">
       <div class="feature-card" onclick="showScreen('dashboard');showDashSection('skills')">
         <div class="feature-icon">⚙️</div>
-        <h3>AI Skill Translator</h3>
+        <h3>Skill Translator</h3>
         <p>Military skills automatically mapped to civilian industry equivalents using intelligent role-based extraction.</p>
       </div>
       <div class="feature-card" onclick="showScreen('dashboard');showDashSection('careers')">
@@ -381,12 +360,12 @@
       <div class="feature-card" onclick="showScreen('dashboard');showDashSection('portfolio')">
         <div class="feature-icon">🪖</div>
         <h3>Digital Portfolio</h3>
-        <p>A verified defence profile that acts as your civilian-ready resume — trusted by top employers.</p>
+        <p>Keep your service experience and transferable skills in one profile.</p>
       </div>
-      <div class="feature-card" onclick="showScreen('recruiter')">
+      <div class="feature-card" onclick="tryRecruiterAccess()">
         <div class="feature-icon">🤝</div>
         <h3>Recruiter Dashboard</h3>
-        <p>Employers search and filter verified Agniveers by role, skill, and location for direct hiring.</p>
+        <p>Employers search and filter Agniveers by role, skill, and location for direct hiring.</p>
       </div>
     </div>
   </div>
@@ -396,7 +375,7 @@
 <div class="screen" id="screen-register">
   <div class="page-header">
     <div class="breadcrumb" style="display:flex;align-items:center;gap:12px">
-      <span style="cursor:pointer;color:var(--gold);font-size:12px" onclick="document.getElementById('screen-register').classList.remove('active');document.getElementById('screen-login').classList.add('active')">← Back to Login</span>
+      <span style="cursor:pointer;color:var(--gold);font-size:12px" onclick="confirmLogout()">← Back to Login</span>
       <span style="opacity:0.3">·</span>
       SkillBridge / Register
     </div>
@@ -404,7 +383,7 @@
   </div>
   <div class="form-container">
     <div class="register-note">
-      <strong>Secure Registration</strong> — Your Defence ID is verified against MoD records. All data is encrypted and used only for career matching.
+      <strong>Secure Registration</strong> — Recruiters can see your name, skills and service background. Your document, phone and service ID stay private.
     </div>
     <div class="progress-bar"><div class="progress-fill" id="reg-progress" style="width:0%"></div></div>
     <div class="form-grid" id="reg-form">
@@ -416,7 +395,7 @@
       </div>
       <div class="form-group">
         <label>Email Address</label>
-        <input type="email" id="f-email" placeholder="raj@example.com" oninput="updateProgress()">
+        <input type="email" id="f-email" readonly placeholder="raj@example.com" oninput="updateProgress()">
       </div>
 
       <!-- Row 2: Phone + DOB -->
@@ -523,7 +502,7 @@
       <div class="form-group full" id="skills-section" style="display:none">
         <label style="display:flex;align-items:center;gap:8px">
           <span style="background:var(--gold);color:var(--bg);font-family:'DM Mono',monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px">STEP 3</span>
-          Your Skills <span style="font-size:12px;color:var(--text);font-weight:400">(tap to deselect any that don't apply)</span>
+          Your Skills <span style="font-size:12px;color:var(--text);font-weight:400">(select the skills you have)</span>
         </label>
         <div class="skills-grid" id="skills-chips"></div>
       </div>
@@ -560,6 +539,9 @@
         <div class="sidebar-item" onclick="showDashSection('portfolio');setActive(this)">
           <span class="icon">🪖</span> My Portfolio
         </div>
+        <div class="sidebar-item" onclick="showDashSection('resume');setActive(this)">
+          <span class="icon">▤</span> AI Resume
+        </div>
         <div class="sidebar-divider"></div>
         <div class="sidebar-item" onclick="showDashSection('certs');setActive(this)">
           <span class="icon">📚</span> Certifications
@@ -571,20 +553,43 @@
     </aside>
     <main class="main-content">
 
+      <section class="content-section" id="sec-resume">
+        <div class="skills-header"><h3>AI Resume Builder</h3><p>Turn your service experience into a civilian resume. Drafts are processed locally and cleared on reload.</p></div>
+        <div class="resume-layout">
+          <aside class="resume-tools">
+            <label for="resume-target">Target job</label>
+            <input id="resume-target" maxlength="120" list="resume-jobs" placeholder="e.g. Operations supervisor">
+            <datalist id="resume-jobs"></datalist>
+            <label for="resume-duties">What did you do?</label>
+            <textarea id="resume-duties" maxlength="2000" rows="6" placeholder="Coordinated shift schedules for a team of 12."></textarea>
+            <small>Add one duty or achievement per line. Leave out confidential details. Local AI prioritises your skills and experience for the job.</small>
+            <button type="button" class="btn-primary" id="resume-build">Generate AI draft</button>
+            <p id="resume-info" role="status"></p>
+            <div id="resume-export" hidden>
+              <label><input type="checkbox" id="resume-review"> I’ve checked that every claim is accurate.</label>
+              <button class="btn-outline" id="resume-download" disabled>Download PDF ↓</button>
+            </div>
+          </aside>
+          <div id="resume-empty"><strong>Your resume preview</strong><p>Choose a target role and generate a draft, then edit the wording directly on the page.</p></div>
+          <article id="resume-page" hidden aria-label="Editable resume"></article>
+        </div>
+      </section>
       <!-- SKILLS -->
       <div class="content-section active" id="sec-skills">
         <div class="skills-header">
-          <h3>AI Skill Translation</h3>
-          <p>Your military training — mapped to civilian career language</p>
+          <h3>Your skill profile</h3>
+          <p>Review your saved skills and see which ones count towards career matches.</p>
+          <div class="fit-actions"><button class="btn-outline" onclick="editFit()">Update skills & education</button>
+          <button class="btn-primary" onclick="showDashSection('careers')">See career matches →</button></div>
         </div>
         <div class="skills-mapping" id="skill-mapping-view">
           <div class="skills-col military">
-            <h4>Military Skills</h4>
+            <h4>Saved skills</h4>
             <div id="mil-skills-list"></div>
           </div>
           <div class="arrow-col">→</div>
           <div class="skills-col civilian">
-            <h4>Civilian Equivalents</h4>
+            <h4>Recognised competencies</h4>
             <div id="civ-skills-list"></div>
           </div>
         </div>
@@ -594,14 +599,20 @@
       <div class="content-section" id="sec-careers">
         <div class="skills-header">
           <h3>Career Recommendations</h3>
-          <p>Government, PSU, and private sector opportunities matched to your profile</p>
+          <p>Compare the skills and education in your profile with career planning benchmarks.</p>
         </div>
+        <section class="fit-panel">
+          <div><strong id="fit-summary"></strong><p id="fit-note"></p></div>
+          <button class="btn-outline" onclick="editFit()">Update skills & education</button>
+          <details><summary>How scores work</summary>Each of four matching skills adds 20 points. Meeting the suggested education target adds 20. Unlisted skills count as gaps. A degree and a technical diploma are separate pathways. These are planning estimates, not eligibility decisions or hiring probabilities.</details>
+        </section>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px" id="career-filter-tabs">
           <button class="career-filter-btn active" onclick="filterCareers('all',this)">All Opportunities</button>
           <button class="career-filter-btn" onclick="filterCareers('govt',this)">🏛 Government</button>
           <button class="career-filter-btn" onclick="filterCareers('psu',this)">🏭 PSU / Public</button>
           <button class="career-filter-btn" onclick="filterCareers('private',this)">🏢 Private Sector</button>
         </div>
+        <div class="finder"><input id="career-query" type="search" placeholder="Search careers or skills" aria-label="Search careers or skills"><button class="btn-outline" id="shortlist" aria-pressed="false">Saved (0)</button></div>
         <div class="career-grid" id="career-grid"></div>
       </div>
 
@@ -637,13 +648,13 @@
       <div class="content-section" id="sec-portfolio">
         <div class="skills-header">
           <h3>Digital Defence Portfolio</h3>
-          <p>Your verified career identity card</p>
+          <p>Your skills and experience</p>
         </div>
         <div class="portfolio-card" id="portfolio-card">
           <div class="portfolio-header">
             <div class="portfolio-avatar">🪖</div>
             <div>
-              <div class="portfolio-id">AGNIVEER · VERIFIED PROFILE</div>
+              <div class="portfolio-id">AGNIVEER · CAREER PROFILE</div>
               <div class="portfolio-name" id="p-name">Raj Singh</div>
               <div class="portfolio-role-badge" id="p-role">Infantry</div>
             </div>
@@ -658,9 +669,12 @@
               <div id="p-details"></div>
             </div>
           </div>
+          <button class="btn-primary" onclick="showDashSection('resume')">Build my resume →</button>
           <div class="portfolio-verified">
-            <div class="verified-stamp">✓ MoD VERIFIED</div>
-            <span>Defence credentials authenticated by Ministry of Defence records.</span>
+            <button id="download-doc" class="btn-outline" onclick="downloadDocument()">Download my document</button>
+            <button class="btn-outline" onclick="document.getElementById('replace-doc').click()">Upload new document</button>
+            <input hidden id="replace-doc" type="file" accept=".pdf,.jpg,.jpeg,.png">
+            <span id="doc-status"></span>
           </div>
         </div>
       </div>
@@ -671,6 +685,7 @@
           <h3>Recommended Certifications</h3>
           <p>Boost your employability with these courses</p>
         </div>
+        <div class="finder"><input id="career-query" type="search" placeholder="Search careers or skills" aria-label="Search careers or skills"><button class="btn-outline" id="shortlist" aria-pressed="false">Saved (0)</button></div>
         <div class="career-grid" id="cert-grid"></div>
       </div>
 
@@ -682,7 +697,7 @@
 <div class="screen" id="screen-recruiter">
   <div class="page-header">
     <div class="breadcrumb">SkillBridge / Recruiter Portal</div>
-    <h2>Find <span>Verified Candidates</span></h2>
+    <h2>Find <span>Candidates</span></h2>
   </div>
   <div style="padding:40px 48px;">
     <div class="recruiter-filters">
@@ -714,7 +729,22 @@
   </div>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+<dialog id="fit-editor" aria-labelledby="edit-label">
+  <form id="fit-form">
+    <h2 id="edit-label">Your matching profile</h2>
+    <label for="fit-edu">Education</label><select id="fit-edu"></select>
+    <label for="fit-skill">Skills you already have</label>
+    <p>Remove a skill by clicking it. Add only skills you can demonstrate.</p>
+    <div id="fit-chips"></div>
+    <div class="finder"><input id="fit-skill" list="skill-options" placeholder="Search or enter a skill" maxlength="100"><datalist id="skill-options"></datalist>
+    <button type="button" id="fit-add">Add</button></div>
+    <p id="fit-preview" aria-live="polite"></p>
+    <div class="fit-actions"><button class="btn-outline" type="button" onclick="document.getElementById('fit-editor').close()">Cancel</button>
+    <button class="btn-primary" id="fit-save">Save & recalculate</button></div>
+  </form>
+</dialog>
+<script src="matching.js"></script>
 <script src="app.js"></script>
+<script src="resume.js"></script>
 </body>
 </html>

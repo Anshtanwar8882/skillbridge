@@ -35,19 +35,21 @@ SkillBridge/
 
 ## Quick Start
 
-### 1. Start the Backend
-```bash
-cd backend
-npm install
-npm run seed      # loads demo data
-npm run dev       # starts at http://localhost:5000
-```
+Use Node.js 20 or later. In `backend`, install dependencies with `npm ci`. Create a private `.env` containing a random `JWT_SECRET` of at least 32 characters. Generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Never commit this file.
 
-### 2. Open the Frontend
-Open `frontend/index.html` in your browser  
-(or use VS Code Live Server)
+On Windows, run **Start SkillBridge Preview.cmd** and open http://localhost:5501. This serves the frontend and API together on loopback. The launcher creates a separate demo database on first use. Use fictional documents only. Uploads are stored on disk and may sync if the project folder is in OneDrive.
+
+For password recovery, configure `RESEND_API_KEY` and `RESET_FROM` with a verified sender in the backend environment, then restart. Without these settings, password recovery is disabled. The development server keeps pending codes and request limits in memory.
+
+Run `npm test` from the backend directory for isolated integration checks. These mock email delivery.
 
 ---
+
+## Local AI resume builder
+
+On Windows, from the project root, run `npm ci --prefix resume` and then `node resume/setup.cjs` before launching the preview. Setup downloads the quantized Xenova/all-MiniLM-L6-v2 model (~23 MB). Inference runs locally with remote model loading disabled.
+
+Sign in as a candidate and open Dashboard → AI Resume. Choose a target job, enter your duties, generate the draft and edit each section. The model ranks skills and duties by similarity to the target. Curated phrases suggest civilian wording. Confirm every statement before exporting. Service IDs, dates of birth and uploaded files are excluded from automatic inputs. Drafts are temporary. The PDF uses an embedded Latin font for English resumes.
 
 ## Tech Stack
 

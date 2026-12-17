@@ -5,14 +5,14 @@ const roleData = {
     military: ['Tactical Planning','Weapons Handling','Leadership','Team Command','Physical Training','Crisis Response'],
     civilian: ['Project Management','Safety Officer','Leadership Trainer','Operations Manager','Physical Trainer','Disaster Management'],
     careers: [
-      {type:'govt',title:'CAPF Officer',sector:'Government · UPSC',match:92,desc:'Central Armed Police Forces — ideal match for infantry background. CISF, BSF, CRPF, SSB, ITBP recruitment.'},
-      {type:'govt',title:'State Police SI / ASI',sector:'Government · State PSC',match:88,desc:'Sub-Inspector or ASI via state police boards. Direct lateral entry for ex-defence in many states.'},
-      {type:'psu',title:'NDRF Rescue Team',sector:'Public Sector · MHA',match:90,desc:'National Disaster Response Force — direct skills alignment with crisis response and fieldwork.'},
-      {type:'govt',title:'Forest / Wildlife Guard',sector:'Government · State',match:78,desc:'Forest Department armed guard and ranger roles valuing physical fitness and discipline.'},
-      {type:'private',title:'Corporate Security Head',sector:'Private · BFSI / IT',match:86,desc:'Banks, IT parks, malls and hospitality chains hire ex-infantry as security managers. ₹4–8 LPA.'},
-      {type:'private',title:'G4S / Securitas Guard Supervisor',sector:'Private · Security Firms',match:84,desc:'Top private security agencies like G4S, SIS, Securitas offer leadership roles. ₹3–5 LPA.'},
-      {type:'private',title:'Bodyguard / Executive Protection',sector:'Private · VIP Security',match:82,desc:'High-net-worth individuals and celebrities hire trained infantry personnel. ₹6–15 LPA.'},
-      {type:'private',title:'Physical Training Instructor',sector:'Private · Schools / Gyms',match:80,desc:'Schools, colleges and fitness chains hire ex-infantry as PTI. Good work-life balance.'},
+      {type:'govt',title:'CAPF Officer',sector:'Government · UPSC',track:'command',desc:'Central Armed Police Forces — ideal match for infantry background. CISF, BSF, CRPF, SSB, ITBP recruitment.'},
+      {type:'govt',title:'State Police SI / ASI',sector:'Government · State PSC',track:'command',desc:'Sub-Inspector or ASI via state police boards. Direct lateral entry for ex-defence in many states.'},
+      {type:'psu',title:'NDRF Rescue Team',sector:'Public Sector · MHA',track:'rescue',desc:'National Disaster Response Force — direct skills alignment with crisis response and fieldwork.'},
+      {type:'govt',title:'Forest / Wildlife Guard',sector:'Government · State',track:'patrol',desc:'Forest Department armed guard and ranger roles valuing physical fitness and discipline.'},
+      {type:'private',title:'Corporate Security Head',sector:'Private · BFSI / IT',track:'securityLead',desc:'Banks, IT parks, malls and hospitality chains hire ex-infantry as security managers. ₹4–8 LPA.'},
+      {type:'private',title:'G4S / Securitas Guard Supervisor',sector:'Private · Security Firms',track:'security',desc:'Top private security agencies like G4S, SIS, Securitas offer leadership roles. ₹3–5 LPA.'},
+      {type:'private',title:'Bodyguard / Executive Protection',sector:'Private · VIP Security',track:'protection',desc:'High-net-worth individuals and celebrities hire trained infantry personnel. ₹6–15 LPA.'},
+      {type:'private',title:'Physical Training Instructor',sector:'Private · Schools / Gyms',track:'fitness',desc:'Schools, colleges and fitness chains hire ex-infantry as PTI. Good work-life balance.'},
     ],
     exams: [
       {name:'UPSC CAPF AC',body:'UPSC',post:'Assistant Commandant',status:'eligible'},
@@ -37,14 +37,14 @@ const roleData = {
     military: ['Communication Systems','Radio Operation','Network Setup','Signals Intelligence','Electronic Warfare','Code Protocols'],
     civilian: ['Telecom Technician','Network Engineer','IT Support','Cybersecurity Analyst','System Administrator','Data Communications'],
     careers: [
-      {type:'psu',title:'BSNL / BPCL JTO',sector:'Public Sector · PSU',match:93,desc:'Junior Telecom Officer at BSNL or technical roles at BPCL — direct skills alignment.'},
-      {type:'govt',title:'ISRO Technical Support',sector:'Government · ISRO/DRDO',match:82,desc:'Technical support and communication roles at ISRO, DRDO, and NTRO centres.'},
-      {type:'private',title:'Network Engineer – Jio / Airtel',sector:'Private · Telecom',match:91,desc:'Jio, Airtel, TATA Comm hire ex-signals for field network engineers. ₹5–10 LPA.'},
-      {type:'private',title:'Cybersecurity Analyst',sector:'Private · IT / Defence',match:87,desc:'KPMG, Deloitte, HCL, TCS hire signals veterans for SOC analyst and cyber roles. ₹6–12 LPA.'},
-      {type:'private',title:'IT Field Support Engineer',sector:'Private · Tech Companies',match:84,desc:'On-site IT support at MNCs and tech parks. Strong demand for disciplined field technicians.'},
-      {type:'private',title:'Drone / UAV Operator',sector:'Private · AgriTech / Defence',match:85,desc:'Emerging drone sector (ideaForge, Garuda) values signals expertise for UAV ops. ₹5–9 LPA.'},
-      {type:'private',title:'Telecom Tower Technician',sector:'Private · Indus / ATC',match:80,desc:'Telecom tower companies hire for installation and maintenance. Field-ready candidates preferred.'},
-      {type:'private',title:'Data Center Operations',sector:'Private · AWS / Infosys',match:78,desc:'AWS, Infosys, HCL data center operations teams value disciplined technical staff.'},
+      {type:'psu',title:'BSNL / BPCL JTO',sector:'Public Sector · PSU',track:'telecom',desc:'Junior Telecom Officer at BSNL or technical roles at BPCL — direct skills alignment.'},
+      {type:'govt',title:'ISRO Technical Support',sector:'Government · ISRO/DRDO',track:'electronics',desc:'Technical support and communication roles at ISRO, DRDO, and NTRO centres.'},
+      {type:'private',title:'Network Engineer – Jio / Airtel',sector:'Private · Telecom',track:'routing',desc:'Jio, Airtel, TATA Comm hire ex-signals for field network engineers. ₹5–10 LPA.'},
+      {type:'private',title:'Cybersecurity Analyst',sector:'Private · IT / Defence',track:'cyber',desc:'KPMG, Deloitte, HCL, TCS hire signals veterans for SOC analyst and cyber roles. ₹6–12 LPA.'},
+      {type:'private',title:'IT Field Support Engineer',sector:'Private · Tech Companies',track:'network',desc:'On-site IT support at MNCs and tech parks. Strong demand for disciplined field technicians.'},
+      {type:'private',title:'Drone / UAV Operator',sector:'Private · AgriTech / Defence',track:'flight',desc:'Emerging drone sector (ideaForge, Garuda) values signals expertise for UAV ops. ₹5–9 LPA.'},
+      {type:'private',title:'Telecom Tower Technician',sector:'Private · Indus / ATC',track:'telecom',desc:'Telecom tower companies hire for installation and maintenance. Field-ready candidates preferred.'},
+      {type:'private',title:'Data Center Operations',sector:'Private · AWS / Infosys',track:'datacenter',desc:'AWS, Infosys, HCL data center operations teams value disciplined technical staff.'},
     ],
     exams: [
       {name:'BSNL JTO Recruitment',body:'BSNL',post:'Junior Telecom Officer',status:'eligible'},
@@ -69,14 +69,14 @@ const roleData = {
     military: ['Supply Chain Management','Inventory Control','Transport Coordination','Field Operations','Resource Allocation','Documentation'],
     civilian: ['Supply Chain Manager','Warehouse Manager','Logistics Coordinator','Operations Manager','Fleet Manager','Procurement Officer'],
     careers: [
-      {type:'psu',title:'FCI / CWC Officer',sector:'Public Sector · PSU',match:88,desc:'Food Corporation of India and Central Warehousing Corporation — strong fit for supply chain.'},
-      {type:'govt',title:'Supply Officer (Govt)',sector:'Government · State',match:80,desc:'State government supply and civil provisions departments. Steady career with good benefits.'},
-      {type:'private',title:'Amazon / Flipkart Operations',sector:'Private · E-Commerce',match:94,desc:'Operations manager and logistics coordinator at Amazon, Flipkart, Meesho. ₹5–10 LPA.'},
-      {type:'private',title:'Delhivery / BlueDart Manager',sector:'Private · Logistics',match:91,desc:'Last-mile delivery and hub operations management. High growth, structured hierarchy. ₹4–8 LPA.'},
-      {type:'private',title:'Warehouse / 3PL Manager',sector:'Private · FMCG / Retail',match:89,desc:'DTDC, Gati, DHL, DB Schenker hire experienced supply chain professionals. ₹5–9 LPA.'},
-      {type:'private',title:'Fleet Operations Manager',sector:'Private · Transport / Auto',match:85,desc:'Tata Motors, Ashok Leyland, and transport cos hire veterans for fleet management. ₹5–8 LPA.'},
-      {type:'private',title:'Procurement Executive',sector:'Private · Manufacturing',match:82,desc:'Manufacturing firms (L&T, BHEL, Mahindra) hire for procurement and vendor management.'},
-      {type:'private',title:'Retail Store / Distribution Mgr',sector:'Private · Retail',match:78,desc:'Big Bazaar, DMart, Reliance Retail hire logistics veterans for store operations management.'},
+      {type:'psu',title:'FCI / CWC Officer',sector:'Public Sector · PSU',track:'warehouse',desc:'Food Corporation of India and Central Warehousing Corporation — strong fit for supply chain.'},
+      {type:'govt',title:'Supply Officer (Govt)',sector:'Government · State',track:'purchasing',desc:'State government supply and civil provisions departments. Steady career with good benefits.'},
+      {type:'private',title:'Amazon / Flipkart Operations',sector:'Private · E-Commerce',track:'operations',desc:'Operations manager and logistics coordinator at Amazon, Flipkart, Meesho. ₹5–10 LPA.'},
+      {type:'private',title:'Delhivery / BlueDart Manager',sector:'Private · Logistics',track:'fleet',desc:'Last-mile delivery and hub operations management. High growth, structured hierarchy. ₹4–8 LPA.'},
+      {type:'private',title:'Warehouse / 3PL Manager',sector:'Private · FMCG / Retail',track:'warehouseLead',desc:'DTDC, Gati, DHL, DB Schenker hire experienced supply chain professionals. ₹5–9 LPA.'},
+      {type:'private',title:'Fleet Operations Manager',sector:'Private · Transport / Auto',track:'fleet',desc:'Tata Motors, Ashok Leyland, and transport cos hire veterans for fleet management. ₹5–8 LPA.'},
+      {type:'private',title:'Procurement Executive',sector:'Private · Manufacturing',track:'purchasing',desc:'Manufacturing firms (L&T, BHEL, Mahindra) hire for procurement and vendor management.'},
+      {type:'private',title:'Retail Store / Distribution Mgr',sector:'Private · Retail',track:'operations',desc:'Big Bazaar, DMart, Reliance Retail hire logistics veterans for store operations management.'},
     ],
     exams: [
       {name:'FCI Management Trainee',body:'FCI',post:'MT (Logistics)',status:'eligible'},
@@ -100,14 +100,14 @@ const roleData = {
     military: ['Emergency Response','First Aid & Triage','Patient Care','Medical Records','Paramedic Skills','Health Monitoring','Field Surgery Assist','Evacuation Planning'],
     civilian: ['Emergency Medical Technician','Healthcare Coordinator','Hospital Admin','Disaster Relief Officer','Ambulance Technician','Public Health Worker','Pharmacy Assistant','Nursing Assistant'],
     careers: [
-      {type:'govt',title:'AIIMS / CGHS Health Worker',sector:'Government · Health Min',match:91,desc:'Central government hospitals and health centres recruit trained medical support staff.'},
-      {type:'psu',title:'ESI / ESIC Medical Staff',sector:'Public Sector · ESIC',match:88,desc:'Employees State Insurance Corporation hospitals hire medical support staff with field experience.'},
-      {type:'private',title:'Apollo / Fortis EMT',sector:'Private · Hospitals',match:93,desc:'Apollo, Fortis, Max, Manipal hospitals hire trained EMTs and healthcare coordinators. ₹3–6 LPA.'},
-      {type:'private',title:'Ambulance Technician – GVK EMRI',sector:'Private · Emergency Services',match:90,desc:'GVK EMRI (108 ambulance) and Ziqitza hire trained paramedics and EMTs. ₹2.5–4.5 LPA.'},
-      {type:'private',title:'Pharma Company Medical Rep',sector:'Private · Pharma',match:82,desc:'Sun Pharma, Cipla, Dr. Reddy\'s hire medically trained candidates for MR roles. ₹3–7 LPA.'},
-      {type:'private',title:'Corporate Health & Safety Officer',sector:'Private · Manufacturing / IT',match:85,desc:'Large factories and IT parks hire health officers. High demand post-COVID. ₹4–7 LPA.'},
-      {type:'private',title:'NGO Disaster Relief Coordinator',sector:'Private · NGO / UN',match:80,desc:'Red Cross, Doctors Without Borders, UNICEF India hire experienced field medical staff.'},
-      {type:'private',title:'Gym / Rehabilitation Trainer',sector:'Private · Wellness',match:75,desc:'Physiotherapy clinics and fitness centers hire trained medical support staff.'},
+      {type:'govt',title:'AIIMS / CGHS Health Worker',sector:'Government · Health Min',track:'care',desc:'Central government hospitals and health centres recruit trained medical support staff.'},
+      {type:'psu',title:'ESI / ESIC Medical Staff',sector:'Public Sector · ESIC',track:'care',desc:'Employees State Insurance Corporation hospitals hire medical support staff with field experience.'},
+      {type:'private',title:'Apollo / Fortis EMT',sector:'Private · Hospitals',track:'emergency',desc:'Apollo, Fortis, Max, Manipal hospitals hire trained EMTs and healthcare coordinators. ₹3–6 LPA.'},
+      {type:'private',title:'Ambulance Technician – GVK EMRI',sector:'Private · Emergency Services',track:'emergency',desc:'GVK EMRI (108 ambulance) and Ziqitza hire trained paramedics and EMTs. ₹2.5–4.5 LPA.'},
+      {type:'private',title:'Pharma Company Medical Rep',sector:'Private · Pharma',track:'sales',desc:'Sun Pharma, Cipla, Dr. Reddy\'s hire medically trained candidates for MR roles. ₹3–7 LPA.'},
+      {type:'private',title:'Corporate Health & Safety Officer',sector:'Private · Manufacturing / IT',track:'healthSafety',desc:'Large factories and IT parks hire health officers. High demand post-COVID. ₹4–7 LPA.'},
+      {type:'private',title:'NGO Disaster Relief Coordinator',sector:'Private · NGO / UN',track:'rescue',desc:'Red Cross, Doctors Without Borders, UNICEF India hire experienced field medical staff.'},
+      {type:'private',title:'Gym / Rehabilitation Trainer',sector:'Private · Wellness',track:'care',desc:'Physiotherapy clinics and fitness centers hire trained medical support staff.'},
     ],
     exams: [
       {name:'ESIC Staff Nurse / MTS',body:'ESIC',post:'MTS / Staff Nurse',status:'eligible'},
@@ -132,14 +132,14 @@ const roleData = {
     military: ['Construction Management','Equipment Operation','Technical Drawing','Site Supervision','Electrical Systems','Civil Works','Safety Compliance','Maintenance Planning'],
     civilian: ['Site Engineer','Electrical Technician','Construction Supervisor','Equipment Operator','Safety Officer','Maintenance Manager','Civil Estimator','Project Coordinator'],
     careers: [
-      {type:'govt',title:'PWD / CPWD Engineer',sector:'Government · PWD',match:89,desc:'Public Works Department and CPWD hire construction-experienced personnel for site supervision.'},
-      {type:'psu',title:'ONGC / NTPC Field Engineer',sector:'Public Sector · PSU',match:86,desc:'ONGC, NTPC, NHPC, SAIL hire engineering support and site operation staff with field experience.'},
-      {type:'private',title:'L&T Construction Manager',sector:'Private · Construction',match:93,desc:'Larsen & Toubro, NCC, Shapoorji Pallonji hire experienced site supervisors. ₹5–12 LPA.'},
-      {type:'private',title:'Safety Officer – NEBOSH',sector:'Private · All Industries',match:91,desc:'Health & Safety Officers are in high demand across construction, oil, mining. ₹5–10 LPA.'},
-      {type:'private',title:'Electrical Maintenance Engineer',sector:'Private · Manufacturing',match:87,desc:'Siemens, ABB, Schneider Electric hire trained electrical maintenance staff. ₹4–8 LPA.'},
-      {type:'private',title:'Heavy Equipment Operator',sector:'Private · Mining / Infra',match:85,desc:'Coal India, Vedanta, JSW hire for JCB, crane, bulldozer operation at mine sites. ₹4–7 LPA.'},
-      {type:'private',title:'Project Coordinator – Real Estate',sector:'Private · Real Estate',match:82,desc:'DLF, Prestige, Godrej Properties hire for on-site project management and execution.'},
-      {type:'private',title:'Oil & Gas Maintenance Tech',sector:'Private · Oil / Energy',match:84,desc:'Reliance, HPCL, IOCL hire mechanical/electrical technicians for plant maintenance. ₹5–9 LPA.'},
+      {type:'govt',title:'PWD / CPWD Engineer',sector:'Government · PWD',track:'construction',desc:'Public Works Department and CPWD hire construction-experienced personnel for site supervision.'},
+      {type:'psu',title:'ONGC / NTPC Field Engineer',sector:'Public Sector · PSU',track:'maintenance',desc:'ONGC, NTPC, NHPC, SAIL hire engineering support and site operation staff with field experience.'},
+      {type:'private',title:'L&T Construction Manager',sector:'Private · Construction',track:'construction',desc:'Larsen & Toubro, NCC, Shapoorji Pallonji hire experienced site supervisors. ₹5–12 LPA.'},
+      {type:'private',title:'Safety Officer – NEBOSH',sector:'Private · All Industries',track:'safety',desc:'Health & Safety Officers are in high demand across construction, oil, mining. ₹5–10 LPA.'},
+      {type:'private',title:'Electrical Maintenance Engineer',sector:'Private · Manufacturing',track:'maintenance',desc:'Siemens, ABB, Schneider Electric hire trained electrical maintenance staff. ₹4–8 LPA.'},
+      {type:'private',title:'Heavy Equipment Operator',sector:'Private · Mining / Infra',track:'equipment',desc:'Coal India, Vedanta, JSW hire for JCB, crane, bulldozer operation at mine sites. ₹4–7 LPA.'},
+      {type:'private',title:'Project Coordinator – Real Estate',sector:'Private · Real Estate',track:'project',desc:'DLF, Prestige, Godrej Properties hire for on-site project management and execution.'},
+      {type:'private',title:'Oil & Gas Maintenance Tech',sector:'Private · Oil / Energy',track:'maintenance',desc:'Reliance, HPCL, IOCL hire mechanical/electrical technicians for plant maintenance. ₹5–9 LPA.'},
     ],
     exams: [
       {name:'CPWD Junior Engineer',body:'SSC',post:'Junior Engineer (Civil)',status:'eligible'},
@@ -165,14 +165,14 @@ const roleData = {
     military:['Communication Systems','Radio Operation','Network Setup','Signals Intelligence','Code Protocols','Electronic Maintenance','Field Communication','Encryption Basics'],
     civilian:['Telecom Technician','Network Engineer','IT Support Engineer','Cybersecurity Analyst','System Administrator','Radio Frequency Engineer','Data Communications','NOC Analyst'],
     careers:[
-      {type:'psu',title:'BSNL Junior Telecom Officer',sector:'Public Sector · BSNL',match:93,desc:'Direct skills match — telecom infrastructure operation and maintenance. Stable career with pension.'},
-      {type:'govt',title:'DRDO Technical Assistant',sector:'Government · DRDO',match:87,desc:'Defence Research labs value signals and electronics background for technical support roles.'},
-      {type:'govt',title:'ISRO Communication Support',sector:'Government · ISRO',match:82,desc:'ISRO ground station and satellite communication support roles — high demand for radio operators.'},
-      {type:'private',title:'Network Engineer – Jio / Airtel',sector:'Private · Telecom',match:91,desc:'Jio, Airtel, TATA Comm hire for field network engineers and NOC analysts. ₹5–10 LPA.'},
-      {type:'private',title:'Cybersecurity Analyst',sector:'Private · IT / Fintech',match:86,desc:'Banks, IT companies, KPMG, Deloitte hire signals veterans for SOC and cyber roles. ₹6–12 LPA.'},
-      {type:'private',title:'Drone / UAV Operator',sector:'Private · Defence / AgriTech',match:84,desc:'Drone companies (ideaForge, Garuda Aerospace) value signals/electronics expertise. ₹5–9 LPA.'},
-      {type:'private',title:'Data Center Ops Engineer',sector:'Private · AWS / Infosys',match:78,desc:'AWS, Infosys, HCL data center operations teams value disciplined technical staff.'},
-      {type:'private',title:'Tower Technician – Indus/ATC',sector:'Private · Telecom Infra',match:80,desc:'Telecom tower maintenance and installation. Strong field-ready demand. ₹3–6 LPA.'},
+      {type:'psu',title:'BSNL Junior Telecom Officer',sector:'Public Sector · BSNL',track:'telecom',desc:'Direct skills match — telecom infrastructure operation and maintenance. Stable career with pension.'},
+      {type:'govt',title:'DRDO Technical Assistant',sector:'Government · DRDO',track:'electronics',desc:'Defence Research labs value signals and electronics background for technical support roles.'},
+      {type:'govt',title:'ISRO Communication Support',sector:'Government · ISRO',track:'satellite',desc:'ISRO ground station and satellite communication support roles — high demand for radio operators.'},
+      {type:'private',title:'Network Engineer – Jio / Airtel',sector:'Private · Telecom',track:'routing',desc:'Jio, Airtel, TATA Comm hire for field network engineers and NOC analysts. ₹5–10 LPA.'},
+      {type:'private',title:'Cybersecurity Analyst',sector:'Private · IT / Fintech',track:'cyber',desc:'Banks, IT companies, KPMG, Deloitte hire signals veterans for SOC and cyber roles. ₹6–12 LPA.'},
+      {type:'private',title:'Drone / UAV Operator',sector:'Private · Defence / AgriTech',track:'flight',desc:'Drone companies (ideaForge, Garuda Aerospace) value signals/electronics expertise. ₹5–9 LPA.'},
+      {type:'private',title:'Data Center Ops Engineer',sector:'Private · AWS / Infosys',track:'infrastructure',desc:'AWS, Infosys, HCL data center operations teams value disciplined technical staff.'},
+      {type:'private',title:'Tower Technician – Indus/ATC',sector:'Private · Telecom Infra',track:'telecom',desc:'Telecom tower maintenance and installation. Strong field-ready demand. ₹3–6 LPA.'},
     ],
     exams:[
       {name:'BSNL JTO Recruitment',body:'BSNL',post:'Junior Telecom Officer',status:'eligible'},
@@ -198,14 +198,14 @@ const roleData = {
     military:['Construction Management','Field Engineering','Equipment Operation','Demolition Safety','Site Supervision','Technical Drawing','Bridge Construction','Combat Engineering'],
     civilian:['Site Engineer','Construction Supervisor','Project Coordinator','Safety Officer','Equipment Operator','Civil Estimator','Structural Assistant','Facility Manager'],
     careers:[
-      {type:'govt',title:'CPWD / PWD Junior Engineer',sector:'Government · PWD/CPWD',match:90,desc:'Central and state PWD hire construction-experienced Army Engineers for site supervision roles.'},
-      {type:'psu',title:'ONGC / NTPC Field Technician',sector:'Public Sector · PSU',match:86,desc:'ONGC, NTPC, NHPC, SAIL hire field engineering support with strong safety compliance background.'},
-      {type:'private',title:'L&T / Tata Projects Site Engineer',sector:'Private · Construction',match:94,desc:'Larsen & Toubro, Tata Projects, NCC hire Army Engineers as site supervisors. ₹5–12 LPA.'},
-      {type:'private',title:'NEBOSH Safety Officer',sector:'Private · All Industries',match:92,desc:'Health & Safety Officers in high demand post-NEBOSH certification. ₹5–10 LPA across all sectors.'},
-      {type:'private',title:'Heavy Equipment Operator',sector:'Private · Mining / Infra',match:85,desc:'Coal India, Vedanta, JSW hire for JCB, crane, bulldozer ops at mine sites. ₹4–7 LPA.'},
-      {type:'private',title:'Oil & Gas Field Technician',sector:'Private · Energy',match:83,desc:'Reliance, HPCL, IOCL, and EPC companies hire Army Engineers for plant maintenance.'},
-      {type:'private',title:'Real Estate Project Manager',sector:'Private · Real Estate',match:80,desc:'DLF, Prestige, Godrej Properties hire for on-site project management roles.'},
-      {type:'private',title:'Facility Management Executive',sector:'Private · FM Companies',match:78,desc:'Sodexo, JLL, CBRE hire trained facility ops managers for large commercial properties.'},
+      {type:'govt',title:'CPWD / PWD Junior Engineer',sector:'Government · PWD/CPWD',track:'construction',desc:'Central and state PWD hire construction-experienced Army Engineers for site supervision roles.'},
+      {type:'psu',title:'ONGC / NTPC Field Technician',sector:'Public Sector · PSU',track:'maintenance',desc:'ONGC, NTPC, NHPC, SAIL hire field engineering support with strong safety compliance background.'},
+      {type:'private',title:'L&T / Tata Projects Site Engineer',sector:'Private · Construction',track:'construction',desc:'Larsen & Toubro, Tata Projects, NCC hire Army Engineers as site supervisors. ₹5–12 LPA.'},
+      {type:'private',title:'NEBOSH Safety Officer',sector:'Private · All Industries',track:'safety',desc:'Health & Safety Officers in high demand post-NEBOSH certification. ₹5–10 LPA across all sectors.'},
+      {type:'private',title:'Heavy Equipment Operator',sector:'Private · Mining / Infra',track:'equipment',desc:'Coal India, Vedanta, JSW hire for JCB, crane, bulldozer ops at mine sites. ₹4–7 LPA.'},
+      {type:'private',title:'Oil & Gas Field Technician',sector:'Private · Energy',track:'maintenance',desc:'Reliance, HPCL, IOCL, and EPC companies hire Army Engineers for plant maintenance.'},
+      {type:'private',title:'Real Estate Project Manager',sector:'Private · Real Estate',track:'project',desc:'DLF, Prestige, Godrej Properties hire for on-site project management roles.'},
+      {type:'private',title:'Facility Management Executive',sector:'Private · FM Companies',track:'maintenance',desc:'Sodexo, JLL, CBRE hire trained facility ops managers for large commercial properties.'},
     ],
     exams:[
       {name:'CPWD Junior Engineer',body:'SSC',post:'JE (Civil/Electrical)',status:'eligible'},
@@ -231,14 +231,14 @@ const roleData = {
     military:['Emergency Response','First Aid & Triage','Patient Care','Medical Records','Field Surgery Assist','Evacuation Planning','Combat Casualty Care','Health Monitoring'],
     civilian:['Emergency Medical Technician','Healthcare Coordinator','Hospital Administrator','Paramedic','Ambulance Technician','Public Health Worker','Pharmacy Assistant','Nursing Assistant'],
     careers:[
-      {type:'govt',title:'AIIMS / CGHS Health Worker',sector:'Government · Health Ministry',match:91,desc:'Central government hospitals recruit trained medical support staff with defence backgrounds.'},
-      {type:'psu',title:'ESIC Medical Staff',sector:'Public Sector · ESIC',match:88,desc:'Employees State Insurance Corporation hospitals hire experienced medical support staff.'},
-      {type:'private',title:'Apollo / Fortis EMT',sector:'Private · Hospitals',match:93,desc:'Apollo, Fortis, Max, Manipal hospitals hire EMTs and healthcare coordinators. ₹3–6 LPA.'},
-      {type:'private',title:'GVK EMRI Ambulance Technician',sector:'Private · Emergency Services',match:90,desc:'GVK EMRI (108 ambulance) and Ziqitza hire trained paramedics and EMTs. ₹2.5–4.5 LPA.'},
-      {type:'private',title:'Corporate Health & Safety Officer',sector:'Private · Manufacturing / IT',match:85,desc:'Large factories and IT parks hire health officers. High demand post-COVID. ₹4–7 LPA.'},
-      {type:'private',title:'Pharma Medical Representative',sector:'Private · Pharma',match:81,desc:'Sun Pharma, Cipla, Dr. Reddy\'s hire medically trained MR candidates. ₹3–7 LPA.'},
-      {type:'private',title:'NGO Disaster Relief Coordinator',sector:'Private · NGO / UN Agencies',match:80,desc:'Red Cross, Doctors Without Borders, UNICEF India hire experienced field medical staff.'},
-      {type:'private',title:'Physiotherapy / Rehab Assistant',sector:'Private · Wellness',match:75,desc:'Clinics and wellness chains hire trained medical support staff for rehabilitation assistance.'},
+      {type:'govt',title:'AIIMS / CGHS Health Worker',sector:'Government · Health Ministry',track:'care',desc:'Central government hospitals recruit trained medical support staff with defence backgrounds.'},
+      {type:'psu',title:'ESIC Medical Staff',sector:'Public Sector · ESIC',track:'care',desc:'Employees State Insurance Corporation hospitals hire experienced medical support staff.'},
+      {type:'private',title:'Apollo / Fortis EMT',sector:'Private · Hospitals',track:'emergency',desc:'Apollo, Fortis, Max, Manipal hospitals hire EMTs and healthcare coordinators. ₹3–6 LPA.'},
+      {type:'private',title:'GVK EMRI Ambulance Technician',sector:'Private · Emergency Services',track:'emergency',desc:'GVK EMRI (108 ambulance) and Ziqitza hire trained paramedics and EMTs. ₹2.5–4.5 LPA.'},
+      {type:'private',title:'Corporate Health & Safety Officer',sector:'Private · Manufacturing / IT',track:'healthSafety',desc:'Large factories and IT parks hire health officers. High demand post-COVID. ₹4–7 LPA.'},
+      {type:'private',title:'Pharma Medical Representative',sector:'Private · Pharma',track:'sales',desc:'Sun Pharma, Cipla, Dr. Reddy\'s hire medically trained MR candidates. ₹3–7 LPA.'},
+      {type:'private',title:'NGO Disaster Relief Coordinator',sector:'Private · NGO / UN Agencies',track:'rescue',desc:'Red Cross, Doctors Without Borders, UNICEF India hire experienced field medical staff.'},
+      {type:'private',title:'Physiotherapy / Rehab Assistant',sector:'Private · Wellness',track:'care',desc:'Clinics and wellness chains hire trained medical support staff for rehabilitation assistance.'},
     ],
     exams:[
       {name:'ESIC Staff Nurse / MTS',body:'ESIC',post:'MTS / Healthcare Support',status:'eligible'},
@@ -264,14 +264,14 @@ const roleData = {
     military:['Supply Chain Management','Inventory Control','Transport Coordination','Resource Allocation','Documentation','Procurement','Field Operations','Stores Management'],
     civilian:['Supply Chain Manager','Warehouse Manager','Logistics Coordinator','Operations Manager','Fleet Manager','Procurement Officer','Inventory Analyst','Distribution Manager'],
     careers:[
-      {type:'psu',title:'FCI / CWC Officer',sector:'Public Sector · FCI/CWC',match:89,desc:'Food Corporation of India and Central Warehousing Corporation — strong supply chain alignment.'},
-      {type:'govt',title:'Government Supply Officer',sector:'Government · State Dept',match:80,desc:'State government supply and civil provisions departments. Stable career with good benefits.'},
-      {type:'private',title:'Amazon / Flipkart Operations Mgr',sector:'Private · E-Commerce',match:95,desc:'Amazon, Flipkart, Meesho hire operations and logistics managers. High growth. ₹5–10 LPA.'},
-      {type:'private',title:'Delhivery / BlueDart Hub Manager',sector:'Private · Logistics',match:91,desc:'Last-mile delivery and hub operations at Delhivery, BlueDart, DTDC. ₹4–8 LPA.'},
-      {type:'private',title:'Warehouse / 3PL Manager',sector:'Private · FMCG / Cold Chain',match:88,desc:'DHL, DB Schenker, Gati hire supply chain professionals for warehouse operations. ₹5–9 LPA.'},
-      {type:'private',title:'Fleet Operations Manager',sector:'Private · Transport',match:84,desc:'Tata Motors, Ashok Leyland, transport cos hire veterans for fleet management. ₹5–8 LPA.'},
-      {type:'private',title:'Procurement Executive',sector:'Private · Manufacturing',match:82,desc:'L&T, BHEL, Mahindra hire for procurement and vendor management roles.'},
-      {type:'private',title:'Retail Distribution Manager',sector:'Private · Retail',match:78,desc:'BigBazaar, DMart, Reliance Retail hire logistics veterans for store ops management.'},
+      {type:'psu',title:'FCI / CWC Officer',sector:'Public Sector · FCI/CWC',track:'warehouse',desc:'Food Corporation of India and Central Warehousing Corporation — strong supply chain alignment.'},
+      {type:'govt',title:'Government Supply Officer',sector:'Government · State Dept',track:'purchasing',desc:'State government supply and civil provisions departments. Stable career with good benefits.'},
+      {type:'private',title:'Amazon / Flipkart Operations Mgr',sector:'Private · E-Commerce',track:'operations',desc:'Amazon, Flipkart, Meesho hire operations and logistics managers. High growth. ₹5–10 LPA.'},
+      {type:'private',title:'Delhivery / BlueDart Hub Manager',sector:'Private · Logistics',track:'fleet',desc:'Last-mile delivery and hub operations at Delhivery, BlueDart, DTDC. ₹4–8 LPA.'},
+      {type:'private',title:'Warehouse / 3PL Manager',sector:'Private · FMCG / Cold Chain',track:'warehouseLead',desc:'DHL, DB Schenker, Gati hire supply chain professionals for warehouse operations. ₹5–9 LPA.'},
+      {type:'private',title:'Fleet Operations Manager',sector:'Private · Transport',track:'fleet',desc:'Tata Motors, Ashok Leyland, transport cos hire veterans for fleet management. ₹5–8 LPA.'},
+      {type:'private',title:'Procurement Executive',sector:'Private · Manufacturing',track:'purchasing',desc:'L&T, BHEL, Mahindra hire for procurement and vendor management roles.'},
+      {type:'private',title:'Retail Distribution Manager',sector:'Private · Retail',track:'operations',desc:'BigBazaar, DMart, Reliance Retail hire logistics veterans for store ops management.'},
     ],
     exams:[
       {name:'FCI Management Trainee',body:'FCI',post:'MT (Logistics)',status:'eligible'},
@@ -297,14 +297,14 @@ const roleData = {
     military:['Intelligence Analysis','Surveillance','Threat Assessment','Report Writing','Strategic Planning','Investigation','Counter-Intelligence','Human Intelligence (HUMINT)'],
     civilian:['Intelligence Analyst','Risk Analyst','Corporate Investigator','Fraud Investigator','Security Consultant','Compliance Officer','Research Analyst','Threat Intelligence'],
     careers:[
-      {type:'govt',title:'IB / RAW Support Staff',sector:'Government · Intelligence',match:88,desc:'Intelligence Bureau and related agencies hire defence intelligence veterans for analysis roles.'},
-      {type:'govt',title:'CBI / ED Investigation Officer',sector:'Government · Law Enforcement',match:85,desc:'CBI, ED, NCB hire ex-intelligence personnel for investigation and surveillance roles.'},
-      {type:'private',title:'Corporate Intelligence Analyst',sector:'Private · Consulting',match:90,desc:'Deloitte, KPMG, Control Risks hire for corporate intelligence and due diligence. ₹7–15 LPA.'},
-      {type:'private',title:'Fraud Investigation Specialist',sector:'Private · BFSI',match:87,desc:'Banks, insurance companies hire fraud investigators with military intelligence background. ₹6–12 LPA.'},
-      {type:'private',title:'Cybersecurity Threat Analyst',sector:'Private · Cybersecurity',match:84,desc:'Threat intelligence firms value HUMINT and strategic assessment skills from Army Intelligence.'},
-      {type:'private',title:'Risk Management Consultant',sector:'Private · Consulting',match:82,desc:'EY, PWC, Accenture hire risk analysts with structured reporting and analytical skills.'},
-      {type:'psu',title:'DRDO Intelligence Support',sector:'Public Sector · DRDO',match:80,desc:'DRDO research labs hire technical intelligence support staff for sensitive defence projects.'},
-      {type:'private',title:'Due Diligence Researcher',sector:'Private · Legal / Finance',match:78,desc:'Law firms and PE firms hire structured report writers for background and entity verification.'},
+      {type:'govt',title:'IB / RAW Support Staff',sector:'Government · Intelligence',track:'risk',desc:'Intelligence Bureau and related agencies hire defence intelligence veterans for analysis roles.'},
+      {type:'govt',title:'CBI / ED Investigation Officer',sector:'Government · Law Enforcement',track:'investigation',desc:'CBI, ED, NCB hire ex-intelligence personnel for investigation and surveillance roles.'},
+      {type:'private',title:'Corporate Intelligence Analyst',sector:'Private · Consulting',track:'risk',desc:'Deloitte, KPMG, Control Risks hire for corporate intelligence and due diligence. ₹7–15 LPA.'},
+      {type:'private',title:'Fraud Investigation Specialist',sector:'Private · BFSI',track:'investigation',desc:'Banks, insurance companies hire fraud investigators with military intelligence background. ₹6–12 LPA.'},
+      {type:'private',title:'Cybersecurity Threat Analyst',sector:'Private · Cybersecurity',track:'cyber',desc:'Threat intelligence firms value HUMINT and strategic assessment skills from Army Intelligence.'},
+      {type:'private',title:'Risk Management Consultant',sector:'Private · Consulting',track:'risk',desc:'EY, PWC, Accenture hire risk analysts with structured reporting and analytical skills.'},
+      {type:'psu',title:'DRDO Intelligence Support',sector:'Public Sector · DRDO',track:'risk',desc:'DRDO research labs hire technical intelligence support staff for sensitive defence projects.'},
+      {type:'private',title:'Due Diligence Researcher',sector:'Private · Legal / Finance',track:'risk',desc:'Law firms and PE firms hire structured report writers for background and entity verification.'},
     ],
     exams:[
       {name:'SSC CGL (Inspector)',body:'SSC',post:'Income Tax Inspector / CBI',status:'eligible'},
@@ -330,14 +330,14 @@ const roleData = {
     military:['Security Operations','Law Enforcement','Investigation','Crowd Control','Escort Duty','Security Protocols','Crime Scene Management','Witness Handling'],
     civilian:['Security Supervisor','Corporate Security Manager','Bodyguard / Executive Protection','Loss Prevention Officer','Event Security Head','Prison Officer','Traffic Marshal','Security Trainer'],
     careers:[
-      {type:'govt',title:'CAPF / CISF Officer',sector:'Government · MHA',match:92,desc:'CISF, CRPF, BSF, SSB, ITBP — ideal for military police background with law enforcement skills.'},
-      {type:'govt',title:'State Police Sub-Inspector',sector:'Government · State Police',match:89,desc:'Direct lateral entry for ex-defence in many states. SI / ASI via state police boards.'},
-      {type:'psu',title:'NDRF Rescue Team',sector:'Public Sector · MHA',match:87,desc:'National Disaster Response Force values crisis management and command experience.'},
-      {type:'private',title:'Corporate Security Head',sector:'Private · BFSI / IT Parks',match:86,desc:'Banks, IT parks, malls hire ex-Army security as security managers. ₹4–8 LPA.'},
-      {type:'private',title:'Bodyguard / VIP Protection',sector:'Private · HNI / Celebrities',match:85,desc:'High-net-worth individuals and celebrities hire trained Army Security personnel. ₹6–15 LPA.'},
-      {type:'private',title:'G4S / SIS / Securitas Supervisor',sector:'Private · Security Agencies',match:83,desc:'Leading private security agencies offer leadership roles. Immediate hiring. ₹3–5 LPA.'},
-      {type:'private',title:'Loss Prevention Manager',sector:'Private · Retail',match:79,desc:'Reliance Retail, DMart, Walmart India hire loss prevention officers for store security.'},
-      {type:'private',title:'Airport / Metro Security',sector:'Private · Transport Security',match:82,desc:'CISF-contracted private firms and airport security agencies hire trained personnel.'},
+      {type:'govt',title:'CAPF / CISF Officer',sector:'Government · MHA',track:'command',desc:'CISF, CRPF, BSF, SSB, ITBP — ideal for military police background with law enforcement skills.'},
+      {type:'govt',title:'State Police Sub-Inspector',sector:'Government · State Police',track:'command',desc:'Direct lateral entry for ex-defence in many states. SI / ASI via state police boards.'},
+      {type:'psu',title:'NDRF Rescue Team',sector:'Public Sector · MHA',track:'rescue',desc:'National Disaster Response Force values crisis management and command experience.'},
+      {type:'private',title:'Corporate Security Head',sector:'Private · BFSI / IT Parks',track:'securityLead',desc:'Banks, IT parks, malls hire ex-Army security as security managers. ₹4–8 LPA.'},
+      {type:'private',title:'Bodyguard / VIP Protection',sector:'Private · HNI / Celebrities',track:'protection',desc:'High-net-worth individuals and celebrities hire trained Army Security personnel. ₹6–15 LPA.'},
+      {type:'private',title:'G4S / SIS / Securitas Supervisor',sector:'Private · Security Agencies',track:'security',desc:'Leading private security agencies offer leadership roles. Immediate hiring. ₹3–5 LPA.'},
+      {type:'private',title:'Loss Prevention Manager',sector:'Private · Retail',track:'security',desc:'Reliance Retail, DMart, Walmart India hire loss prevention officers for store security.'},
+      {type:'private',title:'Airport / Metro Security',sector:'Private · Transport Security',track:'screening',desc:'CISF-contracted private firms and airport security agencies hire trained personnel.'},
     ],
     exams:[
       {name:'UPSC CAPF AC',body:'UPSC',post:'Assistant Commandant',status:'eligible'},
@@ -363,14 +363,14 @@ const roleData = {
     military:['Heavy Weapons Systems','Targeting & Fire Control','Ballistics Calculation','Team Coordination','Safety Compliance','Sensor Operations','RADAR Systems','Combat Planning'],
     civilian:['Weapons Systems Analyst','Defence Contractor','Project Coordinator','Safety & Compliance Officer','Technical Trainer','Operations Manager','RADAR Technician','QA Inspector'],
     careers:[
-      {type:'govt',title:'DRDO Weapons Researcher',sector:'Government · DRDO',match:89,desc:'DRDO labs hire Army Artillery veterans for weapons development and testing support.'},
-      {type:'govt',title:'Ordnance Factory Employee',sector:'Government · OFB',match:87,desc:'Ordnance Factory Board hires weapons-trained personnel for production and QA roles.'},
-      {type:'psu',title:'HAL / BEL Technical Staff',sector:'Public Sector · Defence PSU',match:85,desc:'Hindustan Aeronautics Limited and Bharat Electronics Limited value weapons systems expertise.'},
-      {type:'private',title:'Defence Contractor – Tata / L&T',sector:'Private · Defence',match:88,desc:'Tata Advanced Systems, L&T Defence, BrahMos Aerospace hire experienced Artillery veterans.'},
-      {type:'private',title:'Safety & Compliance Officer',sector:'Private · Mining / Explosives',match:84,desc:'Explosives and mining companies value ballistics and safety compliance expertise. ₹5–9 LPA.'},
-      {type:'private',title:'Technical Trainer – Defence Academy',sector:'Private · Training Institutes',match:82,desc:'Private defence academies and security training centres hire experienced trainers. ₹4–7 LPA.'},
-      {type:'private',title:'RADAR / Sensor Technician',sector:'Private · Aviation / Defence',match:81,desc:'Aviation and defence electronics firms hire for RADAR maintenance and operation support.'},
-      {type:'private',title:'Project Coordinator – Manufacturing',sector:'Private · Manufacturing',match:78,desc:'Manufacturing firms value the precision, coordination, and compliance mindset of Artillery veterans.'},
+      {type:'govt',title:'DRDO Weapons Researcher',sector:'Government · DRDO',track:'electronics',desc:'DRDO labs hire Army Artillery veterans for weapons development and testing support.'},
+      {type:'govt',title:'Ordnance Factory Employee',sector:'Government · OFB',track:'equipment',desc:'Ordnance Factory Board hires weapons-trained personnel for production and QA roles.'},
+      {type:'psu',title:'HAL / BEL Technical Staff',sector:'Public Sector · Defence PSU',track:'electronics',desc:'Hindustan Aeronautics Limited and Bharat Electronics Limited value weapons systems expertise.'},
+      {type:'private',title:'Defence Contractor – Tata / L&T',sector:'Private · Defence',track:'project',desc:'Tata Advanced Systems, L&T Defence, BrahMos Aerospace hire experienced Artillery veterans.'},
+      {type:'private',title:'Safety & Compliance Officer',sector:'Private · Mining / Explosives',track:'safety',desc:'Explosives and mining companies value ballistics and safety compliance expertise. ₹5–9 LPA.'},
+      {type:'private',title:'Technical Trainer – Defence Academy',sector:'Private · Training Institutes',track:'training',desc:'Private defence academies and security training centres hire experienced trainers. ₹4–7 LPA.'},
+      {type:'private',title:'RADAR / Sensor Technician',sector:'Private · Aviation / Defence',track:'electronics',desc:'Aviation and defence electronics firms hire for RADAR maintenance and operation support.'},
+      {type:'private',title:'Project Coordinator – Manufacturing',sector:'Private · Manufacturing',track:'project',desc:'Manufacturing firms value the precision, coordination, and compliance mindset of Artillery veterans.'},
     ],
     exams:[
       {name:'DRDO Technical Assistant',body:'DRDO',post:'Technical Assistant B',status:'eligible'},
@@ -397,14 +397,14 @@ const roleData = {
     military:['Seamanship','Navigation','Deck Operations','Rigging','Watch Keeping','Maritime Safety','Anchor Handling','Cargo Operations'],
     civilian:['Merchant Navy Sailor','Deck Hand','Port Operations Staff','Maritime Safety Officer','Harbour Pilot Assistant','Shipping Agent','Tug Boat Crew','Offshore Platform Worker'],
     careers:[
-      {type:'psu',title:'Cochin / Mumbai Port Trust Staff',sector:'Public Sector · Port Trust',match:91,desc:'Major Port Trusts (Mumbai, JNPT, Cochin, Chennai) hire trained seamen for port operations.'},
-      {type:'govt',title:'Indian Coast Guard',sector:'Government · Defence',match:93,desc:'Coast Guard directly absorbs trained Navy personnel for maritime patrol and rescue roles.'},
-      {type:'private',title:'Merchant Navy – Shipping Corp',sector:'Private · Shipping',match:90,desc:'Shipping Corporation of India, Maersk, MSC hire trained sailors for merchant vessels. ₹6–15 LPA+'},
-      {type:'private',title:'Offshore Platform Crew',sector:'Private · Oil & Gas',match:87,desc:'ONGC, Reliance, and international offshore companies hire trained deckhands. ₹8–18 LPA.'},
-      {type:'private',title:'Marine Safety Officer',sector:'Private · Shipping / Ports',match:85,desc:'IMO-certified safety officers are in high demand across shipping and port industries worldwide.'},
-      {type:'private',title:'Harbour Tugboat Crew',sector:'Private · Port Services',match:82,desc:'Port service companies hire experienced seamen for tug, barge, and harbour support operations.'},
-      {type:'private',title:'Yacht / Cruise Ship Crew',sector:'Private · Tourism / Luxury',match:78,desc:'Luxury cruise lines and yacht charter companies hire trained sailors with seamanship skills.'},
-      {type:'private',title:'Hydrographic Survey Technician',sector:'Private · Maritime Survey',match:76,desc:'Marine survey companies hire for bathymetric and hydrographic survey vessel operations.'},
+      {type:'psu',title:'Cochin / Mumbai Port Trust Staff',sector:'Public Sector · Port Trust',track:'seafarer',desc:'Major Port Trusts (Mumbai, JNPT, Cochin, Chennai) hire trained seamen for port operations.'},
+      {type:'govt',title:'Indian Coast Guard',sector:'Government · Defence',track:'navigation',desc:'Coast Guard directly absorbs trained Navy personnel for maritime patrol and rescue roles.'},
+      {type:'private',title:'Merchant Navy – Shipping Corp',sector:'Private · Shipping',track:'navigation',desc:'Shipping Corporation of India, Maersk, MSC hire trained sailors for merchant vessels. ₹6–15 LPA+'},
+      {type:'private',title:'Offshore Platform Crew',sector:'Private · Oil & Gas',track:'seafarer',desc:'ONGC, Reliance, and international offshore companies hire trained deckhands. ₹8–18 LPA.'},
+      {type:'private',title:'Marine Safety Officer',sector:'Private · Shipping / Ports',track:'safety',desc:'IMO-certified safety officers are in high demand across shipping and port industries worldwide.'},
+      {type:'private',title:'Harbour Tugboat Crew',sector:'Private · Port Services',track:'seafarer',desc:'Port service companies hire experienced seamen for tug, barge, and harbour support operations.'},
+      {type:'private',title:'Yacht / Cruise Ship Crew',sector:'Private · Tourism / Luxury',track:'seafarer',desc:'Luxury cruise lines and yacht charter companies hire trained sailors with seamanship skills.'},
+      {type:'private',title:'Hydrographic Survey Technician',sector:'Private · Maritime Survey',track:'survey',desc:'Marine survey companies hire for bathymetric and hydrographic survey vessel operations.'},
     ],
     exams:[
       {name:'Indian Coast Guard Navik (GD)',body:'Coast Guard',post:'Navik General Duty',status:'eligible'},
@@ -429,14 +429,14 @@ const roleData = {
     military:['Marine Engineering','Mechanical Systems','Electrical Maintenance','Engine Room Operations','Hydraulics','Technical Troubleshooting','Propulsion Systems','Damage Control'],
     civilian:['Marine Engineer','Mechanical Maintenance Engineer','Electrical Engineer','Engine Room Officer','Offshore Mechanical Technician','Power Plant Operator','Industrial Maintenance Tech','Service Engineer'],
     careers:[
-      {type:'govt',title:'GRSE / MDL Naval Shipyard',sector:'Government · Defence PSU',match:92,desc:'Garden Reach Shipbuilders (GRSE) and Mazagon Dock (MDL) hire trained Marine Engineers for shipbuilding.'},
-      {type:'psu',title:'ONGC / GAIL Offshore Technician',sector:'Public Sector · Oil & Gas',match:89,desc:'ONGC, GAIL, HPCL hire marine mechanical technicians for offshore platform operations.'},
-      {type:'private',title:'Offshore Platform Engineer',sector:'Private · Oil & Gas / Marine',match:93,desc:'Reliance, Vedanta, and international offshore operators hire qualified marine engineers. ₹10–20 LPA.'},
-      {type:'private',title:'Marine Service Engineer',sector:'Private · Shipping',match:87,desc:'Wartsila, MAN Energy, Cummins Marine hire for onboard and dockside engine service. ₹6–12 LPA.'},
-      {type:'private',title:'Power Plant Operator',sector:'Private · Energy',match:84,desc:'Thermal power plants and gas turbine stations hire trained mechanical and electrical staff. ₹5–9 LPA.'},
-      {type:'private',title:'Industrial Maintenance Tech',sector:'Private · Manufacturing',match:82,desc:'Siemens, ABB, Thermax hire for plant maintenance and breakdown repair. ₹4–8 LPA.'},
-      {type:'private',title:'Drydock Repair Technician',sector:'Private · Shipyards',match:85,desc:'Private shipyards (Pipavav, ABG Shipyard) hire experienced marine technicians for repair work.'},
-      {type:'private',title:'HVAC / Refrigeration Engineer',sector:'Private · Facilities / Marine',match:79,desc:'Marine HVAC expertise translates directly to commercial and industrial refrigeration roles.'},
+      {type:'govt',title:'GRSE / MDL Naval Shipyard',sector:'Government · Defence PSU',track:'marine',desc:'Garden Reach Shipbuilders (GRSE) and Mazagon Dock (MDL) hire trained Marine Engineers for shipbuilding.'},
+      {type:'psu',title:'ONGC / GAIL Offshore Technician',sector:'Public Sector · Oil & Gas',track:'marine',desc:'ONGC, GAIL, HPCL hire marine mechanical technicians for offshore platform operations.'},
+      {type:'private',title:'Offshore Platform Engineer',sector:'Private · Oil & Gas / Marine',track:'marine',desc:'Reliance, Vedanta, and international offshore operators hire qualified marine engineers. ₹10–20 LPA.'},
+      {type:'private',title:'Marine Service Engineer',sector:'Private · Shipping',track:'marine',desc:'Wartsila, MAN Energy, Cummins Marine hire for onboard and dockside engine service. ₹6–12 LPA.'},
+      {type:'private',title:'Power Plant Operator',sector:'Private · Energy',track:'equipment',desc:'Thermal power plants and gas turbine stations hire trained mechanical and electrical staff. ₹5–9 LPA.'},
+      {type:'private',title:'Industrial Maintenance Tech',sector:'Private · Manufacturing',track:'maintenance',desc:'Siemens, ABB, Thermax hire for plant maintenance and breakdown repair. ₹4–8 LPA.'},
+      {type:'private',title:'Drydock Repair Technician',sector:'Private · Shipyards',track:'marine',desc:'Private shipyards (Pipavav, ABG Shipyard) hire experienced marine technicians for repair work.'},
+      {type:'private',title:'HVAC / Refrigeration Engineer',sector:'Private · Facilities / Marine',track:'maintenance',desc:'Marine HVAC expertise translates directly to commercial and industrial refrigeration roles.'},
     ],
     exams:[
       {name:'DRDO Junior Research Fellow',body:'DRDO',post:'JRF / Technical Staff',status:'partial'},
@@ -461,14 +461,14 @@ const roleData = {
     military:['Maritime Communications','Radio Operations','Satellite Systems','Electronic Warfare','Naval Codes & Cipher','IT Systems','RADAR Operation','Electronic Intelligence'],
     civilian:['Telecom Engineer','Network Administrator','Satellite Communications Tech','Cybersecurity Analyst','IT Support Engineer','RADAR Systems Technician','Signal Processing Analyst','Electronic Warfare Consultant'],
     careers:[
-      {type:'govt',title:'ISRO Ground Station Operator',sector:'Government · ISRO',match:91,desc:'ISRO ground stations and INSAT control facilities hire Naval Signals personnel for satellite comms.'},
-      {type:'psu',title:'BSNL / MTNL Telecom Officer',sector:'Public Sector · Telecom',match:88,desc:'BSNL and MTNL hire experienced signals personnel for network operations and maintenance.'},
-      {type:'private',title:'Cybersecurity Analyst',sector:'Private · IT / Defence',match:93,desc:'KPMG, Deloitte, IBM Security, TCS hire Naval Signals veterans for advanced cyber roles. ₹7–15 LPA.'},
-      {type:'private',title:'Satellite Communications Engineer',sector:'Private · Telecom / Space',match:90,desc:'Intelsat, SES, ISRO-partner firms hire for satellite uplink/downlink and ground segment ops.'},
-      {type:'private',title:'RADAR Systems Technician',sector:'Private · Aviation / Defence',match:87,desc:'BEL, Bharat Electronics, and airport agencies hire RADAR-trained technicians. ₹5–10 LPA.'},
-      {type:'private',title:'Maritime IT Specialist',sector:'Private · Shipping / Ports',match:84,desc:'Port IT systems, vessel management software companies hire maritime IT specialists.'},
-      {type:'private',title:'Network Engineer – Jio / Airtel',sector:'Private · Telecom',match:86,desc:'Top telecom companies hire for field NE and NOC analyst roles. ₹5–10 LPA.'},
-      {type:'private',title:'Electronic Warfare Consultant',sector:'Private · Defence Consulting',match:82,desc:'Defence consulting firms and private security agencies value EW experience for advisory roles.'},
+      {type:'govt',title:'ISRO Ground Station Operator',sector:'Government · ISRO',track:'satellite',desc:'ISRO ground stations and INSAT control facilities hire Naval Signals personnel for satellite comms.'},
+      {type:'psu',title:'BSNL / MTNL Telecom Officer',sector:'Public Sector · Telecom',track:'telecom',desc:'BSNL and MTNL hire experienced signals personnel for network operations and maintenance.'},
+      {type:'private',title:'Cybersecurity Analyst',sector:'Private · IT / Defence',track:'cyber',desc:'KPMG, Deloitte, IBM Security, TCS hire Naval Signals veterans for advanced cyber roles. ₹7–15 LPA.'},
+      {type:'private',title:'Satellite Communications Engineer',sector:'Private · Telecom / Space',track:'satellite',desc:'Intelsat, SES, ISRO-partner firms hire for satellite uplink/downlink and ground segment ops.'},
+      {type:'private',title:'RADAR Systems Technician',sector:'Private · Aviation / Defence',track:'electronics',desc:'BEL, Bharat Electronics, and airport agencies hire RADAR-trained technicians. ₹5–10 LPA.'},
+      {type:'private',title:'Maritime IT Specialist',sector:'Private · Shipping / Ports',track:'marineIT',desc:'Port IT systems, vessel management software companies hire maritime IT specialists.'},
+      {type:'private',title:'Network Engineer – Jio / Airtel',sector:'Private · Telecom',track:'routing',desc:'Top telecom companies hire for field NE and NOC analyst roles. ₹5–10 LPA.'},
+      {type:'private',title:'Electronic Warfare Consultant',sector:'Private · Defence Consulting',track:'satellite',desc:'Defence consulting firms and private security agencies value EW experience for advisory roles.'},
     ],
     exams:[
       {name:'ISRO Technical Assistant',body:'ISRO',post:'Technical Assistant',status:'eligible'},
@@ -493,14 +493,14 @@ const roleData = {
     military:['Emergency Response','First Aid & Triage','Maritime Medicine','Patient Transport','Medical Records Management','Triage Protocols','Diving Medicine Assist','Mass Casualty Response'],
     civilian:['Paramedic / EMT','Naval Hospital Staff','Healthcare Coordinator','Ambulance Technician','Diving Medical Technician','Medical Records Officer','Public Health Worker','Hospital Admin'],
     careers:[
-      {type:'govt',title:'Navy Hospital / INHS Staff',sector:'Government · Navy Medical',match:93,desc:'Indian Naval Hospital Ships and shore establishments hire experienced Naval Medical Assistants.'},
-      {type:'psu',title:'ESIC / CGHS Medical Staff',sector:'Public Sector · Health',match:87,desc:'Employee State Insurance hospitals and CGHS hire maritime-trained medical support staff.'},
-      {type:'private',title:'Apollo / Fortis Emergency Care',sector:'Private · Hospitals',match:91,desc:'Corporate hospitals in coastal cities especially value maritime emergency medicine. ₹3–6 LPA.'},
-      {type:'private',title:'Offshore Medical Technician',sector:'Private · Oil & Gas',match:89,desc:'ONGC, Reliance offshore platforms and drilling rigs require certified medics. ₹8–14 LPA.'},
-      {type:'private',title:'GVK EMRI / Ziqitza EMT',sector:'Private · Emergency Services',match:86,desc:'108 ambulance operators hire trained paramedics with triage and mass casualty experience.'},
-      {type:'private',title:'Cruise Ship Medical Staff',sector:'Private · Maritime / Tourism',match:84,desc:'International cruise lines hire medics for onboard medical facilities. Tax-free packages. ₹6–12 LPA.'},
-      {type:'private',title:'Hyperbaric / Dive Medicine Tech',sector:'Private · Diving / Marine',match:82,desc:'Diving companies and hyperbaric chambers hire Navy Medical staff for diving medicine support.'},
-      {type:'private',title:'Corporate HSE Medical Officer',sector:'Private · Ports / Shipping',match:80,desc:'Large port operators and shipping companies hire medical officers for health & safety compliance.'},
+      {type:'govt',title:'Navy Hospital / INHS Staff',sector:'Government · Navy Medical',track:'care',desc:'Indian Naval Hospital Ships and shore establishments hire experienced Naval Medical Assistants.'},
+      {type:'psu',title:'ESIC / CGHS Medical Staff',sector:'Public Sector · Health',track:'care',desc:'Employee State Insurance hospitals and CGHS hire maritime-trained medical support staff.'},
+      {type:'private',title:'Apollo / Fortis Emergency Care',sector:'Private · Hospitals',track:'emergency',desc:'Corporate hospitals in coastal cities especially value maritime emergency medicine. ₹3–6 LPA.'},
+      {type:'private',title:'Offshore Medical Technician',sector:'Private · Oil & Gas',track:'care',desc:'ONGC, Reliance offshore platforms and drilling rigs require certified medics. ₹8–14 LPA.'},
+      {type:'private',title:'GVK EMRI / Ziqitza EMT',sector:'Private · Emergency Services',track:'emergency',desc:'108 ambulance operators hire trained paramedics with triage and mass casualty experience.'},
+      {type:'private',title:'Cruise Ship Medical Staff',sector:'Private · Maritime / Tourism',track:'care',desc:'International cruise lines hire medics for onboard medical facilities. Tax-free packages. ₹6–12 LPA.'},
+      {type:'private',title:'Hyperbaric / Dive Medicine Tech',sector:'Private · Diving / Marine',track:'care',desc:'Diving companies and hyperbaric chambers hire Navy Medical staff for diving medicine support.'},
+      {type:'private',title:'Corporate HSE Medical Officer',sector:'Private · Ports / Shipping',track:'safety',desc:'Large port operators and shipping companies hire medical officers for health & safety compliance.'},
     ],
     exams:[
       {name:'ESIC MTS / Para-Medical Staff',body:'ESIC',post:'Para-Medical Staff',status:'eligible'},
@@ -525,14 +525,14 @@ const roleData = {
     military:['Naval Supply Chain','Stores Management','Inventory Control','Requisition Handling','Documentation','Port Logistics','Naval Budget Administration','Procurement'],
     civilian:['Supply Chain Manager','Port Operations Manager','Procurement Officer','Warehouse Manager','Naval Logistics Consultant','Import-Export Executive','Shipping Documentation Officer','Freight Coordinator'],
     careers:[
-      {type:'psu',title:'JNPT / Mumbai Port Operations',sector:'Public Sector · Port Trust',match:92,desc:'Major port trusts hire naval logistics staff for cargo handling and port operations management.'},
-      {type:'govt',title:'DG Shipping / MoPSW Officer',sector:'Government · Shipping Ministry',match:85,desc:'Directorate General of Shipping and Maritime regulatory bodies hire naval logistics veterans.'},
-      {type:'private',title:'Maersk / MSC Freight Operations',sector:'Private · Global Shipping',match:93,desc:'Maersk, MSC, CMA CGM hire for port agent and freight operations roles. ₹6–12 LPA.'},
-      {type:'private',title:'Amazon / Flipkart Import-Export',sector:'Private · E-Commerce',match:88,desc:'E-commerce companies with international supply chains value naval logistics expertise.'},
-      {type:'private',title:'Freight Forwarding Executive',sector:'Private · Logistics',match:87,desc:'Agility Logistics, Kuehne+Nagel, DB Schenker hire for ocean freight coordination. ₹5–10 LPA.'},
-      {type:'private',title:'Customs Documentation Officer',sector:'Private · Trade / Logistics',match:84,desc:'Import/export firms and customs brokers hire for documentation and regulatory compliance.'},
-      {type:'private',title:'Warehouse Manager – Port Zone',sector:'Private · FMCG / Warehousing',match:81,desc:'Warehouses near port zones (JNPT, Mundra) hire experienced supply chain managers.'},
-      {type:'private',title:'Ship Chandling & Procurement',sector:'Private · Marine Services',match:79,desc:'Ship chandling companies supplying vessels hire for procurement and supply coordination.'},
+      {type:'psu',title:'JNPT / Mumbai Port Operations',sector:'Public Sector · Port Trust',track:'freight',desc:'Major port trusts hire naval logistics staff for cargo handling and port operations management.'},
+      {type:'govt',title:'DG Shipping / MoPSW Officer',sector:'Government · Shipping Ministry',track:'admin',desc:'Directorate General of Shipping and Maritime regulatory bodies hire naval logistics veterans.'},
+      {type:'private',title:'Maersk / MSC Freight Operations',sector:'Private · Global Shipping',track:'freight',desc:'Maersk, MSC, CMA CGM hire for port agent and freight operations roles. ₹6–12 LPA.'},
+      {type:'private',title:'Amazon / Flipkart Import-Export',sector:'Private · E-Commerce',track:'freight',desc:'E-commerce companies with international supply chains value naval logistics expertise.'},
+      {type:'private',title:'Freight Forwarding Executive',sector:'Private · Logistics',track:'freight',desc:'Agility Logistics, Kuehne+Nagel, DB Schenker hire for ocean freight coordination. ₹5–10 LPA.'},
+      {type:'private',title:'Customs Documentation Officer',sector:'Private · Trade / Logistics',track:'admin',desc:'Import/export firms and customs brokers hire for documentation and regulatory compliance.'},
+      {type:'private',title:'Warehouse Manager – Port Zone',sector:'Private · FMCG / Warehousing',track:'warehouse',desc:'Warehouses near port zones (JNPT, Mundra) hire experienced supply chain managers.'},
+      {type:'private',title:'Ship Chandling & Procurement',sector:'Private · Marine Services',track:'purchasing',desc:'Ship chandling companies supplying vessels hire for procurement and supply coordination.'},
     ],
     exams:[
       {name:'Port Trust (MoPSW) Staff',body:'MoPSW',post:'Operations / Admin Staff',status:'eligible'},
@@ -557,14 +557,14 @@ const roleData = {
     military:['Maritime Security','Law Enforcement at Sea','Investigation','Port Security','Access Control','Weapons Handling','Anti-Piracy Operations','Search & Seizure'],
     civilian:['Maritime Security Officer','Port Security Manager','Anti-Piracy Consultant','Coast Guard Auxiliary','Shipping Security Escort','Corporate Maritime Security','Offshore Security Specialist','Maritime Intelligence Analyst'],
     careers:[
-      {type:'govt',title:'Indian Coast Guard',sector:'Government · Defence',match:95,desc:'Coast Guard directly absorbs Navy Security personnel for maritime patrol and law enforcement.'},
-      {type:'govt',title:'Customs / DRI Intelligence',sector:'Government · Finance Min',match:88,desc:'Directorate of Revenue Intelligence and Customs hire maritime law enforcement veterans.'},
-      {type:'psu',title:'Port Security Force',sector:'Public Sector · Port Authority',match:90,desc:'CISF Port Units and Port Trust Security hire trained naval security personnel.'},
-      {type:'private',title:'Anti-Piracy Security Officer',sector:'Private · Shipping',match:92,desc:'International shipping companies hire armed maritime security escorts for high-risk voyages. ₹10–25 LPA.'},
-      {type:'private',title:'Offshore Security Specialist',sector:'Private · Oil & Gas',match:87,desc:'ONGC, Reliance, and international offshore operators hire for platform and vessel security.'},
-      {type:'private',title:'Corporate Maritime Security Head',sector:'Private · Shipping / Ports',match:84,desc:'Shipping conglomerates hire security managers with maritime law enforcement background.'},
-      {type:'private',title:'Maritime Intelligence Analyst',sector:'Private · Security Consulting',match:82,desc:'Risk consulting firms (Control Risks, Dryad Global) hire maritime intelligence analysts.'},
-      {type:'private',title:'Port / Dock Security Supervisor',sector:'Private · Port Services',match:80,desc:'Private container terminals (DP World, APM Terminals) hire security supervisors for gate control.'},
+      {type:'govt',title:'Indian Coast Guard',sector:'Government · Defence',track:'navigation',desc:'Coast Guard directly absorbs Navy Security personnel for maritime patrol and law enforcement.'},
+      {type:'govt',title:'Customs / DRI Intelligence',sector:'Government · Finance Min',track:'investigation',desc:'Directorate of Revenue Intelligence and Customs hire maritime law enforcement veterans.'},
+      {type:'psu',title:'Port Security Force',sector:'Public Sector · Port Authority',track:'maritime',desc:'CISF Port Units and Port Trust Security hire trained naval security personnel.'},
+      {type:'private',title:'Anti-Piracy Security Officer',sector:'Private · Shipping',track:'maritime',desc:'International shipping companies hire armed maritime security escorts for high-risk voyages. ₹10–25 LPA.'},
+      {type:'private',title:'Offshore Security Specialist',sector:'Private · Oil & Gas',track:'maritime',desc:'ONGC, Reliance, and international offshore operators hire for platform and vessel security.'},
+      {type:'private',title:'Corporate Maritime Security Head',sector:'Private · Shipping / Ports',track:'maritime',desc:'Shipping conglomerates hire security managers with maritime law enforcement background.'},
+      {type:'private',title:'Maritime Intelligence Analyst',sector:'Private · Security Consulting',track:'risk',desc:'Risk consulting firms (Control Risks, Dryad Global) hire maritime intelligence analysts.'},
+      {type:'private',title:'Port / Dock Security Supervisor',sector:'Private · Port Services',track:'maritime',desc:'Private container terminals (DP World, APM Terminals) hire security supervisors for gate control.'},
     ],
     exams:[
       {name:'Coast Guard Navik / Yantrik',body:'Coast Guard',post:'Navik / Yantrik',status:'eligible'},
@@ -589,14 +589,14 @@ const roleData = {
     military:['Aircraft Maintenance','Aviation Safety','Ground Support Operations','Pre-flight Checks','Technical Inspection','Air Operations','FOD Prevention','Aircraft Marshalling'],
     civilian:['Aircraft Maintenance Engineer','Aviation Safety Officer','Ground Crew Supervisor','DGCA Licensed AME','MRO Technician','Airport Operations Officer','Avionics Technician','Air Traffic Support'],
     careers:[
-      {type:'govt',title:'HAL Aircraft Maintenance',sector:'Government · HAL',match:92,desc:'Hindustan Aeronautics Limited hires experienced aviation maintenance staff for aircraft overhaul.'},
-      {type:'govt',title:'AAI Airport Operations',sector:'Government · AAI',match:88,desc:'Airports Authority of India hires aviation support staff for airfield operations and safety.'},
-      {type:'psu',title:'Air India Engineering',sector:'Public Sector · Air India',match:87,desc:'Air India MRO division hires qualified aircraft maintenance technicians. DGCA AME preferred.'},
-      {type:'private',title:'IndiGo / SpiceJet AME / Technician',sector:'Private · Airlines',match:93,desc:'IndiGo, SpiceJet, Air Arabia hire DGCA-licensed AME and aircraft technicians. ₹6–14 LPA.'},
-      {type:'private',title:'Aviation MRO Engineer',sector:'Private · MRO',match:90,desc:'GMR Aviation MRO, Air Works, Lufthansa Technik India hire Navy Aviation veterans. ₹5–12 LPA.'},
-      {type:'private',title:'Avionics Technician',sector:'Private · Defence / Aviation',match:88,desc:'Tata Advanced Systems, Bharat Electronics hire avionics technicians for defence platforms.'},
-      {type:'private',title:'Drone Maintenance Technician',sector:'Private · UAV / AgriTech',sector:'Private · Drone Industry',match:84,desc:'Fast-growing drone sector (ideaForge, Garuda) hires aviation maintenance staff for UAV fleets.'},
-      {type:'private',title:'Airport Ground Services',sector:'Private · Ground Handling',match:82,desc:'Air India SATS, Celebi, Bird Group hire ground support staff at major Indian airports.'},
+      {type:'govt',title:'HAL Aircraft Maintenance',sector:'Government · HAL',track:'aircraft',desc:'Hindustan Aeronautics Limited hires experienced aviation maintenance staff for aircraft overhaul.'},
+      {type:'govt',title:'AAI Airport Operations',sector:'Government · AAI',track:'ground',desc:'Airports Authority of India hires aviation support staff for airfield operations and safety.'},
+      {type:'psu',title:'Air India Engineering',sector:'Public Sector · Air India',track:'aircraft',desc:'Air India MRO division hires qualified aircraft maintenance technicians. DGCA AME preferred.'},
+      {type:'private',title:'IndiGo / SpiceJet AME / Technician',sector:'Private · Airlines',track:'aircraft',desc:'IndiGo, SpiceJet, Air Arabia hire DGCA-licensed AME and aircraft technicians. ₹6–14 LPA.'},
+      {type:'private',title:'Aviation MRO Engineer',sector:'Private · MRO',track:'aircraft',desc:'GMR Aviation MRO, Air Works, Lufthansa Technik India hire Navy Aviation veterans. ₹5–12 LPA.'},
+      {type:'private',title:'Avionics Technician',sector:'Private · Defence / Aviation',track:'avionics',desc:'Tata Advanced Systems, Bharat Electronics hire avionics technicians for defence platforms.'},
+      {type:'private',title:'Drone Maintenance Technician',sector:'Private · UAV / AgriTech',sector:'Private · Drone Industry',track:'electronics',desc:'Fast-growing drone sector (ideaForge, Garuda) hires aviation maintenance staff for UAV fleets.'},
+      {type:'private',title:'Airport Ground Services',sector:'Private · Ground Handling',track:'ground',desc:'Air India SATS, Celebi, Bird Group hire ground support staff at major Indian airports.'},
     ],
     exams:[
       {name:'HAL Technician Apprentice',body:'HAL',post:'Apprentice Technician',status:'eligible'},
@@ -621,14 +621,14 @@ const roleData = {
     military:['Submarine Systems','Pressure Management','Navigation','Sonar Operations','Emergency Procedures','Teamwork under Extreme Pressure','Electrical Systems','Damage Control'],
     civilian:['Underwater Systems Engineer','Subsea Technician','Marine Systems Analyst','Offshore Safety Engineer','Hydrographic Survey Tech','Saturation Diver','Submarine Cable Technician','Defence R&D Engineer'],
     careers:[
-      {type:'govt',title:'DRDO Underwater Systems',sector:'Government · DRDO',match:92,desc:'DRDO Naval Systems labs hire submarine veterans for underwater weapon and sonar development.'},
-      {type:'psu',title:'ONGC Offshore / Subsea',sector:'Public Sector · Oil & Gas',match:89,desc:'ONGC subsea division and offshore platforms value submarine-trained pressure management skills.'},
-      {type:'private',title:'Subsea / ROV Technician',sector:'Private · Oil & Gas / Marine',match:93,desc:'Oceaneering, TechnipFMC, Fugro hire submarine personnel as ROV and subsea technicians. ₹12–25 LPA.'},
-      {type:'private',title:'Saturation Diver',sector:'Private · Offshore',match:90,desc:'Commercial saturation diving companies value pressure management experience. High-paying global roles.'},
-      {type:'private',title:'Submarine Cable Tech',sector:'Private · Telecom / Marine',match:87,desc:'Alcatel Submarine Networks, SubCom hire for cable laying vessel operations and maintenance.'},
-      {type:'private',title:'Marine Survey Hydrographer',sector:'Private · Survey',match:84,desc:'Fugro, Teledyne, DOF hire for hydrographic and bathymetric survey operations globally.'},
-      {type:'private',title:'Defence Systems Consultant',sector:'Private · Defence Tech',match:83,desc:'Private defence contractors value submarine systems expertise for R&D and testing support.'},
-      {type:'private',title:'Emergency Response Specialist',sector:'Private · Industrial Safety',match:80,desc:'High-pressure industrial environments value submarine-trained emergency management expertise.'},
+      {type:'govt',title:'DRDO Underwater Systems',sector:'Government · DRDO',track:'electronics',desc:'DRDO Naval Systems labs hire submarine veterans for underwater weapon and sonar development.'},
+      {type:'psu',title:'ONGC Offshore / Subsea',sector:'Public Sector · Oil & Gas',track:'marine',desc:'ONGC subsea division and offshore platforms value submarine-trained pressure management skills.'},
+      {type:'private',title:'Subsea / ROV Technician',sector:'Private · Oil & Gas / Marine',track:'marine',desc:'Oceaneering, TechnipFMC, Fugro hire submarine personnel as ROV and subsea technicians. ₹12–25 LPA.'},
+      {type:'private',title:'Saturation Diver',sector:'Private · Offshore',track:'seafarer',desc:'Commercial saturation diving companies value pressure management experience. High-paying global roles.'},
+      {type:'private',title:'Submarine Cable Tech',sector:'Private · Telecom / Marine',track:'telecom',desc:'Alcatel Submarine Networks, SubCom hire for cable laying vessel operations and maintenance.'},
+      {type:'private',title:'Marine Survey Hydrographer',sector:'Private · Survey',track:'survey',desc:'Fugro, Teledyne, DOF hire for hydrographic and bathymetric survey operations globally.'},
+      {type:'private',title:'Defence Systems Consultant',sector:'Private · Defence Tech',track:'project',desc:'Private defence contractors value submarine systems expertise for R&D and testing support.'},
+      {type:'private',title:'Emergency Response Specialist',sector:'Private · Industrial Safety',track:'rescue',desc:'High-pressure industrial environments value submarine-trained emergency management expertise.'},
     ],
     exams:[
       {name:'DRDO Junior Research Fellow',body:'DRDO',post:'JRF / Technical Staff',status:'eligible'},
@@ -655,14 +655,14 @@ const roleData = {
     military:['Aircraft Maintenance','Airframe Repair','Engine Overhaul','Technical Inspection','Avionics','Safety Standards','NDT Inspection','Aircraft Systems'],
     civilian:['DGCA-Licensed AME','Aircraft Maintenance Engineer','Avionics Technician','MRO Technician','Aviation Safety Officer','Quality Inspector','Defence Systems Tech','Drone Technician'],
     careers:[
-      {type:'govt',title:'HAL Aircraft Maintenance',sector:'Government · HAL',match:94,desc:'HAL hires IAF Technical veterans for aircraft overhaul and production support. Direct skills match.'},
-      {type:'govt',title:'AAI / DGCA Technical Officer',sector:'Government · AAI / DGCA',match:88,desc:'Airports Authority and DGCA hire licensed AMEs for airworthiness inspection and oversight.'},
-      {type:'psu',title:'Air India Engineering / MRO',sector:'Public Sector · Air India',match:90,desc:'Air India MRO and engineering services hire IAF Technical graduates. DGCA type rating required.'},
-      {type:'private',title:'IndiGo / Go First AME',sector:'Private · Airlines',match:95,desc:'IndiGo, SpiceJet, Go First hire DGCA-licensed AME. Among highest-demand roles. ₹7–16 LPA.'},
-      {type:'private',title:'Lufthansa Technik / Air Works MRO',sector:'Private · MRO',match:92,desc:'International MRO companies in India hire IAF Technical staff for aircraft overhaul. ₹6–14 LPA.'},
-      {type:'private',title:'Avionics / Defence Systems Engineer',sector:'Private · Defence Tech',match:89,desc:'Tata Advanced Systems, BEL, L&T Defence hire for avionics and integrated systems work.'},
-      {type:'private',title:'Drone / UAV Maintenance Lead',sector:'Private · Drone Industry',match:85,desc:'Rapidly growing drone companies hire IAF Technical personnel for UAV fleet management. ₹5–10 LPA.'},
-      {type:'private',title:'Ground Support Equipment Technician',sector:'Private · Ground Handling',match:82,desc:'Airport ground handling companies hire IAF Technical staff for GSE maintenance.'},
+      {type:'govt',title:'HAL Aircraft Maintenance',sector:'Government · HAL',track:'aircraft',desc:'HAL hires IAF Technical veterans for aircraft overhaul and production support. Direct skills match.'},
+      {type:'govt',title:'AAI / DGCA Technical Officer',sector:'Government · AAI / DGCA',track:'aircraft',desc:'Airports Authority and DGCA hire licensed AMEs for airworthiness inspection and oversight.'},
+      {type:'psu',title:'Air India Engineering / MRO',sector:'Public Sector · Air India',track:'aircraft',desc:'Air India MRO and engineering services hire IAF Technical graduates. DGCA type rating required.'},
+      {type:'private',title:'IndiGo / Go First AME',sector:'Private · Airlines',track:'aircraft',desc:'IndiGo, SpiceJet, Go First hire DGCA-licensed AME. Among highest-demand roles. ₹7–16 LPA.'},
+      {type:'private',title:'Lufthansa Technik / Air Works MRO',sector:'Private · MRO',track:'aircraft',desc:'International MRO companies in India hire IAF Technical staff for aircraft overhaul. ₹6–14 LPA.'},
+      {type:'private',title:'Avionics / Defence Systems Engineer',sector:'Private · Defence Tech',track:'avionics',desc:'Tata Advanced Systems, BEL, L&T Defence hire for avionics and integrated systems work.'},
+      {type:'private',title:'Drone / UAV Maintenance Lead',sector:'Private · Drone Industry',track:'aircraft',desc:'Rapidly growing drone companies hire IAF Technical personnel for UAV fleet management. ₹5–10 LPA.'},
+      {type:'private',title:'Ground Support Equipment Technician',sector:'Private · Ground Handling',track:'maintenance',desc:'Airport ground handling companies hire IAF Technical staff for GSE maintenance.'},
     ],
     exams:[
       {name:'DGCA AME License (B1/B2)',body:'DGCA',post:'Aircraft Maintenance Engineer',status:'eligible'},
@@ -687,14 +687,14 @@ const roleData = {
     military:['Air Force Logistics','Accounts Management','Supply Chain','Documentation','Stores Management','Procurement','Budget Administration','Asset Tracking'],
     civilian:['Supply Chain Manager','Accounts Officer','Procurement Manager','Warehouse Manager','Finance Analyst','Logistics Coordinator','Inventory Analyst','ERP Specialist'],
     careers:[
-      {type:'psu',title:'Air India Cargo / Logistics',sector:'Public Sector · Air India',match:89,desc:'Air India cargo operations and logistics departments hire IAF Logistics staff.'},
-      {type:'govt',title:'DGCA / AAI Administrative Staff',sector:'Government · AAI / DGCA',match:85,desc:'Airports Authority administrative and logistics roles align well with IAF Logistics background.'},
-      {type:'private',title:'Blue Dart / FedEx Air Cargo Mgr',sector:'Private · Air Cargo',match:93,desc:'Blue Dart, FedEx, DHL Express hire experienced air cargo and logistics managers. ₹6–12 LPA.'},
-      {type:'private',title:'Airport Retail / Airside Ops',sector:'Private · Airport Retail',match:85,desc:'DUFRY, Flemingo, and airport concession managers hire for airside operations and accounts.'},
-      {type:'private',title:'ERP / SAP Consultant (Logistics)',sector:'Private · IT / Consulting',match:84,desc:'SAP logistics module consultants are in high demand. IAF logistics experience + SAP = excellent profile.'},
-      {type:'private',title:'Procurement Manager – Aviation',sector:'Private · Airlines / MRO',match:87,desc:'Airlines and MRO companies hire procurement managers for aircraft spares and consumables. ₹6–11 LPA.'},
-      {type:'private',title:'E-Commerce Logistics Manager',sector:'Private · E-Commerce',match:88,desc:'Amazon Air, Flipkart, Delhivery hire logistics managers with strong documentation skills.'},
-      {type:'private',title:'Finance & Accounts Executive',sector:'Private · Across Industries',match:80,desc:'IAF accounts management background translates to corporate finance and accounting roles. ₹4–8 LPA.'},
+      {type:'psu',title:'Air India Cargo / Logistics',sector:'Public Sector · Air India',track:'freight',desc:'Air India cargo operations and logistics departments hire IAF Logistics staff.'},
+      {type:'govt',title:'DGCA / AAI Administrative Staff',sector:'Government · AAI / DGCA',track:'admin',desc:'Airports Authority administrative and logistics roles align well with IAF Logistics background.'},
+      {type:'private',title:'Blue Dart / FedEx Air Cargo Mgr',sector:'Private · Air Cargo',track:'freight',desc:'Blue Dart, FedEx, DHL Express hire experienced air cargo and logistics managers. ₹6–12 LPA.'},
+      {type:'private',title:'Airport Retail / Airside Ops',sector:'Private · Airport Retail',track:'ground',desc:'DUFRY, Flemingo, and airport concession managers hire for airside operations and accounts.'},
+      {type:'private',title:'ERP / SAP Consultant (Logistics)',sector:'Private · IT / Consulting',track:'erp',desc:'SAP logistics module consultants are in high demand. IAF logistics experience + SAP = excellent profile.'},
+      {type:'private',title:'Procurement Manager – Aviation',sector:'Private · Airlines / MRO',track:'sourcing',desc:'Airlines and MRO companies hire procurement managers for aircraft spares and consumables. ₹6–11 LPA.'},
+      {type:'private',title:'E-Commerce Logistics Manager',sector:'Private · E-Commerce',track:'operations',desc:'Amazon Air, Flipkart, Delhivery hire logistics managers with strong documentation skills.'},
+      {type:'private',title:'Finance & Accounts Executive',sector:'Private · Across Industries',track:'finance',desc:'IAF accounts management background translates to corporate finance and accounting roles. ₹4–8 LPA.'},
     ],
     exams:[
       {name:'FCI Management Trainee',body:'FCI',post:'MT (Accounts / Logistics)',status:'eligible'},
@@ -719,14 +719,14 @@ const roleData = {
     military:['Airfield Communications','RADAR Operations','Electronic Warfare','Network Setup','IT Systems','Signal Analysis','IFF Systems','Satcom Operations'],
     civilian:['RADAR Technician','Avionics Systems Engineer','Cybersecurity Analyst','Telecom Engineer','Air Traffic Control Support','Electronic Warfare Consultant','Satcom Engineer','Network Security Engineer'],
     careers:[
-      {type:'govt',title:'AAI RADAR / CNS Officer',sector:'Government · AAI',match:94,desc:'Airports Authority of India Communication Navigation Surveillance (CNS) wing. Prime posting for IAF Signals.'},
-      {type:'govt',title:'ISRO Satellite Communications',sector:'Government · ISRO',match:90,desc:'ISRO ground stations and satellite control facilities hire IAF Signals for satcom operations.'},
-      {type:'psu',title:'BEL RADAR Systems',sector:'Public Sector · BEL',match:92,desc:'Bharat Electronics Limited hires for RADAR production, testing, and field support roles.'},
-      {type:'private',title:'Air Traffic Control Systems Eng',sector:'Private · Aviation Tech',match:89,desc:'Thales, Indra, Frequentis — ATC technology firms hire IAF Signals veterans for systems integration.'},
-      {type:'private',title:'Cybersecurity Analyst',sector:'Private · IT / Defence',match:88,desc:'IBM Security, TCS Cyber, KPMG Digital hire IAF electronic warfare veterans. ₹7–15 LPA.'},
-      {type:'private',title:'Satellite / Satcom Engineer',sector:'Private · Telecom / Space',match:86,desc:'Hughes India, Tata Communications, Intelsat hire for VSAT and satcom network operations.'},
-      {type:'private',title:'Drone / UAV Communications Lead',sector:'Private · Drone Industry',match:84,desc:'Drone companies need IAF Signals personnel for datalink, telemetry, and communications setup.'},
-      {type:'private',title:'Network Security Engineer',sector:'Private · IT / Telecom',match:87,desc:'Cisco, Fortinet, Palo Alto partners hire signal-trained engineers for network security roles.'},
+      {type:'govt',title:'AAI RADAR / CNS Officer',sector:'Government · AAI',track:'electronics',desc:'Airports Authority of India Communication Navigation Surveillance (CNS) wing. Prime posting for IAF Signals.'},
+      {type:'govt',title:'ISRO Satellite Communications',sector:'Government · ISRO',track:'satellite',desc:'ISRO ground stations and satellite control facilities hire IAF Signals for satcom operations.'},
+      {type:'psu',title:'BEL RADAR Systems',sector:'Public Sector · BEL',track:'electronics',desc:'Bharat Electronics Limited hires for RADAR production, testing, and field support roles.'},
+      {type:'private',title:'Air Traffic Control Systems Eng',sector:'Private · Aviation Tech',track:'telecom',desc:'Thales, Indra, Frequentis — ATC technology firms hire IAF Signals veterans for systems integration.'},
+      {type:'private',title:'Cybersecurity Analyst',sector:'Private · IT / Defence',track:'cyber',desc:'IBM Security, TCS Cyber, KPMG Digital hire IAF electronic warfare veterans. ₹7–15 LPA.'},
+      {type:'private',title:'Satellite / Satcom Engineer',sector:'Private · Telecom / Space',track:'satellite',desc:'Hughes India, Tata Communications, Intelsat hire for VSAT and satcom network operations.'},
+      {type:'private',title:'Drone / UAV Communications Lead',sector:'Private · Drone Industry',track:'telecom',desc:'Drone companies need IAF Signals personnel for datalink, telemetry, and communications setup.'},
+      {type:'private',title:'Network Security Engineer',sector:'Private · IT / Telecom',track:'cyber',desc:'Cisco, Fortinet, Palo Alto partners hire signal-trained engineers for network security roles.'},
     ],
     exams:[
       {name:'AAI Junior Executive (CNS)',body:'AAI',post:'Junior Executive – CNS',status:'eligible'},
@@ -751,14 +751,14 @@ const roleData = {
     military:['Emergency Response','First Aid & Triage','Aviation Medicine','Patient Care','Medical Records','Health Monitoring','Flight Crew Medical Support','Mass Casualty Response'],
     civilian:['Aviation Medical Examiner Assistant','EMT / Paramedic','Hospital Healthcare Support','Occupational Health Officer','Flight Crew Medical Support','Corporate HSE Medical Officer','NGO Relief Coordinator','Pharmaceutical Rep'],
     careers:[
-      {type:'govt',title:'DGCA Medical Wing Support',sector:'Government · DGCA',match:88,desc:'DGCA medical certification wing and aviation medicine board hire IAF Medical Assistants.'},
-      {type:'govt',title:'AIIMS / CGHS Hospital Staff',sector:'Government · Health Min',match:85,desc:'Central government health facilities hire IAF medical staff for healthcare support roles.'},
-      {type:'psu',title:'ESIC Medical Staff',sector:'Public Sector · ESIC',match:87,desc:'ESIC hospitals hire medical support staff with structured military medical background.'},
-      {type:'private',title:'Airlines Occupational Health Officer',sector:'Private · Airlines',match:91,desc:'IndiGo, Air India, SpiceJet hire occupational health officers for flight crew medical management.'},
-      {type:'private',title:'Apollo / Fortis Emergency Care',sector:'Private · Hospitals',match:89,desc:'Corporate hospitals hire IAF Medical Assistants as EMT and emergency care staff. ₹3–6 LPA.'},
-      {type:'private',title:'Offshore Medical Technician',sector:'Private · Oil & Gas',match:86,desc:'Aviation-trained medics are preferred for helipad and offshore rig medical support. ₹8–14 LPA.'},
-      {type:'private',title:'Corporate HSE Medical Officer',sector:'Private · Manufacturing / IT',match:83,desc:'Large factories and IT parks hire health officers. Post-COVID demand very high. ₹4–7 LPA.'},
-      {type:'private',title:'Pharma Medical Representative',sector:'Private · Pharma',match:79,desc:'Sun Pharma, Cipla, Lupin hire medically trained MR candidates for doctor outreach. ₹3–7 LPA.'},
+      {type:'govt',title:'DGCA Medical Wing Support',sector:'Government · DGCA',track:'care',desc:'DGCA medical certification wing and aviation medicine board hire IAF Medical Assistants.'},
+      {type:'govt',title:'AIIMS / CGHS Hospital Staff',sector:'Government · Health Min',track:'care',desc:'Central government health facilities hire IAF medical staff for healthcare support roles.'},
+      {type:'psu',title:'ESIC Medical Staff',sector:'Public Sector · ESIC',track:'care',desc:'ESIC hospitals hire medical support staff with structured military medical background.'},
+      {type:'private',title:'Airlines Occupational Health Officer',sector:'Private · Airlines',track:'safety',desc:'IndiGo, Air India, SpiceJet hire occupational health officers for flight crew medical management.'},
+      {type:'private',title:'Apollo / Fortis Emergency Care',sector:'Private · Hospitals',track:'emergency',desc:'Corporate hospitals hire IAF Medical Assistants as EMT and emergency care staff. ₹3–6 LPA.'},
+      {type:'private',title:'Offshore Medical Technician',sector:'Private · Oil & Gas',track:'care',desc:'Aviation-trained medics are preferred for helipad and offshore rig medical support. ₹8–14 LPA.'},
+      {type:'private',title:'Corporate HSE Medical Officer',sector:'Private · Manufacturing / IT',track:'safety',desc:'Large factories and IT parks hire health officers. Post-COVID demand very high. ₹4–7 LPA.'},
+      {type:'private',title:'Pharma Medical Representative',sector:'Private · Pharma',track:'sales',desc:'Sun Pharma, Cipla, Lupin hire medically trained MR candidates for doctor outreach. ₹3–7 LPA.'},
     ],
     exams:[
       {name:'ESIC MTS / Para-Medical',body:'ESIC',post:'Para-Medical Staff',status:'eligible'},
@@ -783,14 +783,14 @@ const roleData = {
     military:['Airbase Security','Access Control','Armed Guard Duty','Quick Reaction Team','Law Enforcement','Security Protocols','Anti-Drone Defence','Fire & Emergency Response'],
     civilian:['Airport Security Manager','CISF Airbase Constable','Corporate Security Head','BCAS Security Screener','Fire Safety Officer','Event Security Manager','VIP Protection Officer','Emergency Response Team Lead'],
     careers:[
-      {type:'govt',title:'CISF Airbase / Airport Security',sector:'Government · CISF',match:95,desc:'CISF Airport Security Units directly recruit IAF Security Airmen. Best-matched pathway. Immediate hiring.'},
-      {type:'govt',title:'State Police / CAPF',sector:'Government · State / CAPF',match:88,desc:'CRPF, BSF, State Police accept IAF Security veterans with lateral entry benefits in many states.'},
-      {type:'psu',title:'BCAS Security Screener',sector:'Public Sector · BCAS / AAI',match:90,desc:'Bureau of Civil Aviation Security and AAI hire trained airport security screeners.'},
-      {type:'private',title:'Airport Security Supervisor',sector:'Private · Ground Handling',match:92,desc:'Celebi, Air India SATS, AISATS hire experienced security supervisors for airport ground ops. ₹4–7 LPA.'},
-      {type:'private',title:'Corporate Security Head',sector:'Private · IT / BFSI / Hospitality',match:87,desc:'MNCs, banks, and 5-star hotels hire IAF Security veterans as security managers. ₹5–10 LPA.'},
-      {type:'private',title:'VIP / Executive Protection',sector:'Private · HNI / Corporate',match:85,desc:'High-net-worth individuals and CEOs hire disciplined IAF security personnel. ₹8–16 LPA.'},
-      {type:'private',title:'Fire & Safety Officer',sector:'Private · Manufacturing / Infra',match:83,desc:'IAF airbase fire & emergency training is valued by industrial safety teams. ₹4–8 LPA.'},
-      {type:'private',title:'Anti-Drone Security Specialist',sector:'Private · Critical Infrastructure',match:80,desc:'Emerging anti-drone security segment at airports, data centers, and events. Growing demand.'},
+      {type:'govt',title:'CISF Airbase / Airport Security',sector:'Government · CISF',track:'security',desc:'CISF Airport Security Units directly recruit IAF Security Airmen. Best-matched pathway. Immediate hiring.'},
+      {type:'govt',title:'State Police / CAPF',sector:'Government · State / CAPF',track:'patrol',desc:'CRPF, BSF, State Police accept IAF Security veterans with lateral entry benefits in many states.'},
+      {type:'psu',title:'BCAS Security Screener',sector:'Public Sector · BCAS / AAI',track:'security',desc:'Bureau of Civil Aviation Security and AAI hire trained airport security screeners.'},
+      {type:'private',title:'Airport Security Supervisor',sector:'Private · Ground Handling',track:'screening',desc:'Celebi, Air India SATS, AISATS hire experienced security supervisors for airport ground ops. ₹4–7 LPA.'},
+      {type:'private',title:'Corporate Security Head',sector:'Private · IT / BFSI / Hospitality',track:'securityLead',desc:'MNCs, banks, and 5-star hotels hire IAF Security veterans as security managers. ₹5–10 LPA.'},
+      {type:'private',title:'VIP / Executive Protection',sector:'Private · HNI / Corporate',track:'protection',desc:'High-net-worth individuals and CEOs hire disciplined IAF security personnel. ₹8–16 LPA.'},
+      {type:'private',title:'Fire & Safety Officer',sector:'Private · Manufacturing / Infra',track:'safety',desc:'IAF airbase fire & emergency training is valued by industrial safety teams. ₹4–8 LPA.'},
+      {type:'private',title:'Anti-Drone Security Specialist',sector:'Private · Critical Infrastructure',track:'security',desc:'Emerging anti-drone security segment at airports, data centers, and events. Growing demand.'},
     ],
     exams:[
       {name:'CISF Constable (Tradesmen)',body:'CISF',post:'Constable Tradesmen',status:'eligible'},
@@ -815,14 +815,14 @@ const roleData = {
     military:['Weapons Maintenance','Armament Safety','Bomb Disposal Assist','Munitions Handling','Technical Compliance','Inventory Control','Pyrotechnics','Weapons Loading'],
     civilian:['Armament Safety Inspector','EOD Technician','Explosives Safety Officer','Defence Contractor Technical Staff','Weapons Systems QA','Industrial Safety Officer','Pyrotechnics Handler','DRDO Research Support'],
     careers:[
-      {type:'govt',title:'DRDO Weapons Systems',sector:'Government · DRDO',match:93,desc:'DRDO armament and weapons system labs hire IAF Weapons Airmen for development and testing.'},
-      {type:'govt',title:'Ordnance Factory Technical Staff',sector:'Government · OFB',match:90,desc:'Ordnance Factory Board hires weapons-trained staff for production, QA, and safety compliance.'},
-      {type:'psu',title:'BEL / HAL Armament Systems',sector:'Public Sector · Defence PSU',match:88,desc:'BEL and HAL armament divisions hire IAF Weapons staff for systems integration and maintenance.'},
-      {type:'private',title:'Defence Contractor – L&T / Tata',sector:'Private · Defence',match:89,desc:'L&T Defence, Tata Advanced Systems hire IAF Weapons veterans for armament projects. ₹6–12 LPA.'},
-      {type:'private',title:'EOD / Bomb Disposal Consultant',sector:'Private · Security / Mining',match:87,desc:'Mine clearance and explosives handling companies hire trained EOD technicians. ₹7–14 LPA.'},
-      {type:'private',title:'Explosives & Mining Safety Officer',sector:'Private · Mining / Infra',match:85,desc:'Coal India, Vedanta, JSW hire for explosives safety compliance at mine sites. ₹5–9 LPA.'},
-      {type:'private',title:'Pyrotechnics & Special Effects',sector:'Private · Events / Film',match:78,desc:'Film industry, stadium events, and entertainment companies hire licensed pyrotechnics handlers.'},
-      {type:'private',title:'Industrial Safety Inspector',sector:'Private · Manufacturing',match:82,desc:'Chemical, pharma, and manufacturing firms value explosives safety compliance training.'},
+      {type:'govt',title:'DRDO Weapons Systems',sector:'Government · DRDO',track:'electronics',desc:'DRDO armament and weapons system labs hire IAF Weapons Airmen for development and testing.'},
+      {type:'govt',title:'Ordnance Factory Technical Staff',sector:'Government · OFB',track:'equipment',desc:'Ordnance Factory Board hires weapons-trained staff for production, QA, and safety compliance.'},
+      {type:'psu',title:'BEL / HAL Armament Systems',sector:'Public Sector · Defence PSU',track:'electronics',desc:'BEL and HAL armament divisions hire IAF Weapons staff for systems integration and maintenance.'},
+      {type:'private',title:'Defence Contractor – L&T / Tata',sector:'Private · Defence',track:'project',desc:'L&T Defence, Tata Advanced Systems hire IAF Weapons veterans for armament projects. ₹6–12 LPA.'},
+      {type:'private',title:'EOD / Bomb Disposal Consultant',sector:'Private · Security / Mining',track:'safety',desc:'Mine clearance and explosives handling companies hire trained EOD technicians. ₹7–14 LPA.'},
+      {type:'private',title:'Explosives & Mining Safety Officer',sector:'Private · Mining / Infra',track:'safety',desc:'Coal India, Vedanta, JSW hire for explosives safety compliance at mine sites. ₹5–9 LPA.'},
+      {type:'private',title:'Pyrotechnics & Special Effects',sector:'Private · Events / Film',track:'safety',desc:'Film industry, stadium events, and entertainment companies hire licensed pyrotechnics handlers.'},
+      {type:'private',title:'Industrial Safety Inspector',sector:'Private · Manufacturing',track:'safety',desc:'Chemical, pharma, and manufacturing firms value explosives safety compliance training.'},
     ],
     exams:[
       {name:'DRDO Technical Assistant B',body:'DRDO',post:'Technical Assistant B',status:'eligible'},
@@ -847,14 +847,14 @@ const roleData = {
     military:['ATC Communications','Flight Coordination','Traffic Management','Emergency Procedures','Radio Operations','Situational Awareness','IFR / VFR Procedures','Flight Progress Strips'],
     civilian:['Air Traffic Controller','ATCO Trainee','Flight Data Officer','Aerodrome Operations Officer','Flight Operations Coordinator','Aviation Safety Officer','Airline Operations Control','ATC Systems Engineer'],
     careers:[
-      {type:'govt',title:'AAI Air Traffic Controller (ATCO)',sector:'Government · AAI',match:97,desc:'Airports Authority of India directly recruits IAF ATC Support as trainee ATCOs. Best possible match. ₹8–15 LPA.'},
-      {type:'govt',title:'Indian Air Force Civilian ATC',sector:'Government · Defence',match:92,desc:'Civilian ATC support roles at IAF air bases for ex-servicemen with ATC background.'},
-      {type:'psu',title:'Pawan Hans / Air India Ops',sector:'Public Sector · Aviation',match:88,desc:'Pawan Hans helicopter operations and Air India Operations Control hire ATC-trained staff.'},
-      {type:'private',title:'Private Airstrip / Heli-Ops ATC',sector:'Private · Corporate Aviation',match:90,desc:'Corporate aviation companies, private airports (Hindon, Juhu) hire for ATC and flight ops coordination.'},
-      {type:'private',title:'Airline Operations Control Officer',sector:'Private · Airlines',match:88,desc:'IndiGo, SpiceJet, Air India hire Operations Control Center staff with ATC background. ₹6–12 LPA.'},
-      {type:'private',title:'Drone Traffic Management',sector:'Private · UTM / Drone',match:85,desc:'Emerging UAV/UTM companies (Asteria, Skye Air) hire ATC-trained staff for drone airspace management.'},
-      {type:'private',title:'ATC Training Instructor',sector:'Private · Aviation Academy',match:83,desc:'NFTI, CAE, and aviation training academies hire experienced ATC trainers. ₹6–10 LPA.'},
-      {type:'private',title:'Flight Dispatcher (FDIO)',sector:'Private · Airlines',match:82,desc:'Flight operations dispatch officer — works alongside ATCOs and pilots for flight release. ₹5–9 LPA.'},
+      {type:'govt',title:'AAI Air Traffic Controller (ATCO)',sector:'Government · AAI',track:'flight',desc:'Airports Authority of India directly recruits IAF ATC Support as trainee ATCOs. Best possible match. ₹8–15 LPA.'},
+      {type:'govt',title:'Indian Air Force Civilian ATC',sector:'Government · Defence',track:'flight',desc:'Civilian ATC support roles at IAF air bases for ex-servicemen with ATC background.'},
+      {type:'psu',title:'Pawan Hans / Air India Ops',sector:'Public Sector · Aviation',track:'flight',desc:'Pawan Hans helicopter operations and Air India Operations Control hire ATC-trained staff.'},
+      {type:'private',title:'Private Airstrip / Heli-Ops ATC',sector:'Private · Corporate Aviation',track:'flight',desc:'Corporate aviation companies, private airports (Hindon, Juhu) hire for ATC and flight ops coordination.'},
+      {type:'private',title:'Airline Operations Control Officer',sector:'Private · Airlines',track:'flight',desc:'IndiGo, SpiceJet, Air India hire Operations Control Center staff with ATC background. ₹6–12 LPA.'},
+      {type:'private',title:'Drone Traffic Management',sector:'Private · UTM / Drone',track:'flight',desc:'Emerging UAV/UTM companies (Asteria, Skye Air) hire ATC-trained staff for drone airspace management.'},
+      {type:'private',title:'ATC Training Instructor',sector:'Private · Aviation Academy',track:'training',desc:'NFTI, CAE, and aviation training academies hire experienced ATC trainers. ₹6–10 LPA.'},
+      {type:'private',title:'Flight Dispatcher (FDIO)',sector:'Private · Airlines',track:'flight',desc:'Flight operations dispatch officer — works alongside ATCOs and pilots for flight release. ₹5–9 LPA.'},
     ],
     exams:[
       {name:'AAI ATC Officer (Junior Executive)',body:'AAI',post:'Junior Executive (ATC)',status:'eligible'},
@@ -879,14 +879,14 @@ const roleData = {
     military:['Weather Observation','Meteorological Data Collection','Forecasting Basics','Instrument Calibration','Aviation Weather Briefing','TAF/METAR Reports','Synoptic Analysis','Report Writing'],
     civilian:['Meteorological Observer','Weather Data Analyst','Aviation Weather Forecaster','Agricultural Meteorologist','Climate Data Researcher','Weather Station Operator','Disaster Management Analyst','Environment Monitoring Officer'],
     careers:[
-      {type:'govt',title:'IMD Meteorological Observer',sector:'Government · IMD',match:95,desc:'India Meteorological Department directly recruits IAF Meteorology observers. Near-perfect skills match.'},
-      {type:'govt',title:'AAI / DGCA Aviation Met Officer',sector:'Government · AAI / IMD',match:90,desc:'Aviation meteorological units at airports (IMD-AAI stations) hire qualified met observers.'},
-      {type:'psu',title:'ONGC / GAIL Offshore Met',sector:'Public Sector · Oil & Gas',match:84,desc:'Offshore platforms hire meteorological observers for weather and sea state forecasting support.'},
-      {type:'private',title:'The Weather Company / Skymet',sector:'Private · Commercial Met',match:89,desc:'Skymet, DTN, Weather Company hire met-trained analysts for commercial forecasting. ₹4–8 LPA.'},
-      {type:'private',title:'AgriTech Weather Analyst',sector:'Private · AgriTech',match:86,desc:'Agrostar, Ninjacart, DeHaat hire weather analysts for crop advisory and farm risk management.'},
-      {type:'private',title:'Renewable Energy Met Analyst',sector:'Private · Solar / Wind Energy',match:88,desc:'Solar and wind energy companies need met analysts for resource assessment and yield prediction. ₹5–10 LPA.'},
-      {type:'private',title:'Disaster Risk Analyst',sector:'Private · NGO / Insurance',match:83,desc:'Insurance companies and NGOs hire met-trained analysts for climate risk and disaster modelling.'},
-      {type:'private',title:'Aviation Weather Briefer',sector:'Private · Airlines / FBO',match:85,desc:'Private FBO operators, charter airlines, and heli-ops companies hire aviation weather briefers.'},
+      {type:'govt',title:'IMD Meteorological Observer',sector:'Government · IMD',track:'weather',desc:'India Meteorological Department directly recruits IAF Meteorology observers. Near-perfect skills match.'},
+      {type:'govt',title:'AAI / DGCA Aviation Met Officer',sector:'Government · AAI / IMD',track:'weather',desc:'Aviation meteorological units at airports (IMD-AAI stations) hire qualified met observers.'},
+      {type:'psu',title:'ONGC / GAIL Offshore Met',sector:'Public Sector · Oil & Gas',track:'weather',desc:'Offshore platforms hire meteorological observers for weather and sea state forecasting support.'},
+      {type:'private',title:'The Weather Company / Skymet',sector:'Private · Commercial Met',track:'climate',desc:'Skymet, DTN, Weather Company hire met-trained analysts for commercial forecasting. ₹4–8 LPA.'},
+      {type:'private',title:'AgriTech Weather Analyst',sector:'Private · AgriTech',track:'climate',desc:'Agrostar, Ninjacart, DeHaat hire weather analysts for crop advisory and farm risk management.'},
+      {type:'private',title:'Renewable Energy Met Analyst',sector:'Private · Solar / Wind Energy',track:'climate',desc:'Solar and wind energy companies need met analysts for resource assessment and yield prediction. ₹5–10 LPA.'},
+      {type:'private',title:'Disaster Risk Analyst',sector:'Private · NGO / Insurance',track:'climate',desc:'Insurance companies and NGOs hire met-trained analysts for climate risk and disaster modelling.'},
+      {type:'private',title:'Aviation Weather Briefer',sector:'Private · Airlines / FBO',track:'weather',desc:'Private FBO operators, charter airlines, and heli-ops companies hire aviation weather briefers.'},
     ],
     exams:[
       {name:'IMD Observer / Scientist',body:'IMD / MoES',post:'Met Observer / Scientist',status:'eligible'},
@@ -978,12 +978,18 @@ let currentProfile = {name:'',role:'',state:'',edu:'',years:'',sid:'',phone:'',d
 let currentRole = 'Infantry';
 let isCandidate = false;
 let isRecruiter = false;
-let uploadedDocName = '';
+let selectedDocument = null;
+function escapeText(value) {
+  const el = document.createElement('span');
+  el.textContent = String(value);
+  return el.innerHTML;
+}
 let selectedLoginRole = 'candidate';
 
 // ======= LOGIN =======
 // ── Auth Tab Switcher ─────────────────────────────────────────────────────────
 function switchAuthTab(role, tab) {
+  document.getElementById('auth-title').textContent = tab==='login'?'Welcome back':'Create your account';
   if(role === 'candidate') {
     const isLogin = tab === 'login';
     document.getElementById('cform-login').style.display    = isLogin ? 'block' : 'none';
@@ -1028,7 +1034,7 @@ async function doQuickRegister(role) {
   const errors = [];
   if(!name)                      errors.push('Full name is required');
   if(!email || !email.includes('@')) errors.push('Valid email is required');
-  if(!pass || pass.length < 6)   errors.push('Password must be at least 6 characters');
+  if(!pass || pass.length < 8)   errors.push('Password must be at least 8 characters');
   if(pass !== pass2)             errors.push('Passwords do not match');
   if(role === 'recruiter') {
     if(!company)     errors.push('Company name is required');
@@ -1075,6 +1081,12 @@ async function doQuickRegister(role) {
 
 function selectLoginRole(role) {
   selectedLoginRole = role;
+  const employer = role === 'recruiter';
+  document.getElementById('welcome-title').innerHTML = employer ? 'Meet talent<br><em>shaped by service.</em>' : 'Your next chapter<br><em>after service.</em>';
+  document.getElementById('welcome-copy').textContent = employer ?
+    'Find Agniveers by experience, skills and location. Review their profiles and send offers.' :
+    'See how your military experience translates into civilian skills and explore careers that use them.';
+  switchAuthTab(role,'login');
   document.getElementById('rcard-candidate').classList.toggle('selected', role==='candidate');
   document.getElementById('rcard-recruiter').classList.toggle('selected', role==='recruiter');
   document.getElementById('panel-candidate').style.display = role==='candidate' ? 'block' : 'none';
@@ -1082,7 +1094,7 @@ function selectLoginRole(role) {
 }
 
 // ======= API CONFIG =======
-const API_BASE = 'http://localhost:5000';
+const API_BASE = location.port === '5500' || location.port === '3000' || location.protocol === 'file:' ? 'http://localhost:5000' : '';
 let authToken = null;
 let authRefreshToken = null;
 
@@ -1090,7 +1102,10 @@ async function apiCall(path, method='GET', body=null, auth=true) {
   const headers = { 'Content-Type': 'application/json' };
   if(auth && authToken) headers['Authorization'] = 'Bearer ' + authToken;
   const opts = { method, headers };
-  if(body) opts.body = JSON.stringify(body);
+  if (body instanceof FormData) {
+    delete headers['Content-Type'];
+    opts.body = body;
+  } else if(body) opts.body = JSON.stringify(body);
   try {
     const res = await fetch(API_BASE + path, opts);
     const data = await res.json();
@@ -1103,8 +1118,15 @@ async function apiCall(path, method='GET', body=null, auth=true) {
 }
 
 function goToRegister() {
-  document.getElementById('screen-login').classList.remove('active');
-  showScreen('register');
+  if (authToken && isCandidate) {
+    if (!currentProfile.role) return showScreen('register');
+    showScreen('dashboard');
+    return showDashSection('portfolio');
+  }
+  if (authToken) return showToast('Candidate account required','Sign out first.');
+  showScreen('login');
+  selectLoginRole('candidate');
+  switchAuthTab('candidate','register');
 }
 
 async function doLogin() {
@@ -1128,17 +1150,22 @@ async function doLogin() {
       const profileData = await apiCall('/api/candidates/me');
       const p = profileData.profile || {};
       currentProfile = {
-        name: user.name, email: user.email,
+        name: user.name, email: user.email, skills: profileData.skills,
         role: p.trade_role || 'Infantry',
         state: p.state || '', edu: p.education || '',
         years: (p.years_service || 4) + ' years',
         sid: p.defence_id || '', phone: p.phone || '',
-        docName: p.doc_name || '', branch: p.branch || 'Army',
+        verified: !!p.is_verified, docName: p.doc_name || '', branch: p.branch || 'Army',
         roleDataKey: p.role_data_key || 'Infantry',
         userId: user.id
       };
       currentRole = p.role_data_key || 'Infantry';
       isCandidate = true;
+      if (!p.trade_role) {
+        document.getElementById('f-name').value = user.name;
+        currentProfile.role = '';
+        return showScreen('register');
+      }
     } else {
       isRecruiter = true;
     }
@@ -1177,50 +1204,32 @@ async function confirmLogout() {
   try {
     if(authRefreshToken) await apiCall('/api/auth/logout', 'POST', { refreshToken: authRefreshToken }, false);
   } catch(e) {}
-  // Reset all state
-  authToken = null;
-  authRefreshToken = null;
-  currentProfile = {name:'',role:'',state:'',edu:'',years:'',sid:'',phone:'',docName:''};
-  currentRole = 'Infantry';
-  isCandidate = false;
-  isRecruiter = false;
-  uploadedDocName = '';
-  selectedLoginRole = 'candidate';
-  // Reset nav
-  document.getElementById('nav-user-info').style.display = 'none';
-  document.getElementById('nav-user-info').textContent = '';
-  document.getElementById('btn-logout').style.display = 'none';
-  document.getElementById('nav-badge').textContent = 'DEMO';
-  document.getElementById('nav-badge').style.background = 'var(--rose)';
-  document.getElementById('ntab-recruiter').classList.remove('locked');
-  // Reset login form
-  document.getElementById('login-email').value = '';
-  document.getElementById('login-pass').value = '';
-  document.getElementById('login-error').style.display = 'none';
-  selectLoginRole('candidate');
-  // Close modal, return to login screen
-  document.getElementById('logout-modal').classList.remove('open');
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('screen-login').classList.add('active');
-  showToast('Logged Out', 'You have been successfully logged out.');
+  location.reload();
 }
 
 // ======= NAVIGATION =======
 function showScreen(id) {
+  if (id === 'recruiter' && !isRecruiter) return tryRecruiterAccess();
+  if (['home','register','dashboard'].includes(id) && !isCandidate) return goToRegister();
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('screen-'+id).classList.add('active');
   const tabMap = {home:'ntab-home',register:'ntab-register',dashboard:'ntab-dashboard',recruiter:'ntab-recruiter'};
   if(tabMap[id]) document.getElementById(tabMap[id]).classList.add('active');
   window.scrollTo(0,0);
+  if(id==='register') {
+    document.getElementById('f-email').value = currentProfile.email;
+    document.getElementById('f-name').value = currentProfile.name;
+  }
   if(id==='dashboard') renderDashboard();
+  if (isCandidate && currentProfile.role) document.getElementById('ntab-register').textContent='Portfolio';
   if(id==='recruiter') renderRecruiter();
 }
 
 function tryRecruiterAccess() {
   if(!isCandidate && !isRecruiter) {
-    document.getElementById('recruiter-login-modal').classList.add('open');
+    showScreen('login');
+    selectLoginRole('recruiter');
     return;
   }
   if(isCandidate && !isRecruiter) {
@@ -1245,7 +1254,7 @@ async function doRecruiterLogin() {
     authToken = data.accessToken;
     authRefreshToken = data.refreshToken;
     isRecruiter = true;
-    document.getElementById('recruiter-login-modal').classList.remove('open');
+
     afterLogin('recruiter', data.user.name);
     showToast('Welcome!', 'Logged in as ' + data.user.name);
   } catch(err) {
@@ -1254,40 +1263,67 @@ async function doRecruiterLogin() {
   }
 }
 
-function closeRecruiterLoginOnOverlay(e) {
-  if(e.target === document.getElementById('recruiter-login-modal'))
-    document.getElementById('recruiter-login-modal').classList.remove('open');
-}
-
 function setActive(el) {
   document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.remove('active'));
   el.classList.add('active');
 }
 
 function showDashSection(name) {
+  const tab = document.querySelector(`.sidebar-item[onclick*="'${name}'"]`);
+  if (tab) setActive(tab);
   document.querySelectorAll('.content-section').forEach(s=>s.classList.remove('active'));
   document.getElementById('sec-'+name).classList.add('active');
+  if (name==='resume') openResume();
 }
 
 // ======= CAREER FILTER =======
+let careerType = 'all';
+const finder = document.getElementById('career-query');
+const shortlist = document.getElementById('shortlist');
+const updateCareers = () => filterCareers(careerType,document.querySelector('.career-filter-btn.active'));
+finder.oninput = updateCareers;
+shortlist.onclick = () => {
+  shortlist.setAttribute('aria-pressed',shortlist.getAttribute('aria-pressed')!=='true');
+  updateCareers();
+};
 function filterCareers(type, btn) {
+  careerType = type;
+  const key = 'skillbridge:saved:'+currentProfile.userId;
+  const saved = new Set(JSON.parse(localStorage.getItem(key)||'[]'));
+  shortlist.textContent = 'Saved ('+saved.size+')';
+  const term = finder.value.trim().toLowerCase();
   document.querySelectorAll('.career-filter-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  const data = roleData[currentRole] || roleData.Infantry;
-  const filtered = type==='all' ? data.careers : data.careers.filter(c=>c.type===type);
+  const ranked = rankProfile(currentProfile.skills,currentProfile.edu);
+  const own = new Set((roleData[currentRole]?.careers||[]).map(c=>c.title));
+  const filtered = ranked.filter(c=>(own.has(c.title)||c.matched.length||term||saved.has(c.title)) && (type==='all'||c.type===type) &&
+    (shortlist.getAttribute('aria-pressed')!=='true'||saved.has(c.title)) &&
+    [c.title,c.sector,...c.matched,...c.gaps].join(' ').toLowerCase().includes(term));
   const cg = document.getElementById('career-grid');
   if(!filtered.length) {
-    cg.innerHTML = `<div style="grid-column:1/-1;padding:32px;text-align:center;color:var(--text);font-size:15px">No ${type} sector opportunities listed for this role.</div>`;
+    cg.innerHTML = `<div style="grid-column:1/-1;padding:32px;text-align:center;color:var(--text);font-size:15px">No matching careers. Change your search, sector or saved filter.</div>`;
     return;
   }
   cg.innerHTML = filtered.map(c=>`
     <div class="career-card ${c.type}">
       <div class="sector">${c.sector}</div>
       <h4>${c.title}</h4>
-      <div class="match">${c.desc}</div>
-      <div class="match-bar"><div class="match-bar-fill" style="width:${c.match}%"></div></div>
-      <div class="match-pct">${c.match}% Skills Match</div>
+      <div class="match-pct">${c.score === null ? 'Add skills to score' : c.score+'% match'} · ${c.matched.length}/4 skills</div>
+      <div class="match-bar"><div class="match-bar-fill" style="width:${c.score||0}%"></div></div>
+      <div class="fit-list"><b>Matched</b> ${c.matched.join(' · ')||'None recorded'}</div>
+      <div class="fit-list gap"><b>Skill gaps</b> ${c.gaps.join(' · ')||'All four covered'}</div>
+      <div class="fit-list"><b>Education · ${c.aligned?'+20':'0 pts'}</b> ${c.target} target · ${c.aligned?'Aligned':'Check requirements'}</div>
+      <details><summary>Next step & role details</summary><p>${CareerFit.nextStep(c)}</p><p>${c.desc}</p></details>
+      <button class="save-role" aria-pressed="${saved.has(c.title)}">${saved.has(c.title)?'✓ Saved':'＋ Save career'}</button>
     </div>`).join('');
+  cg.querySelectorAll('.save-role').forEach((button,index)=>{
+    button.onclick = () => {
+      const title = filtered[index].title;
+      if (saved.has(title)) saved.delete(title); else saved.add(title);
+      localStorage.setItem(key,JSON.stringify([...saved]));
+      updateCareers();
+    };
+  });
 }
 
 // ======= PHONE VALIDATION =======
@@ -1350,6 +1386,11 @@ function handleDocUpload(input) {
   if(input.files && input.files[0]) processUploadedFile(input.files[0]);
 }
 function processUploadedFile(file) {
+  selectedDocument = null;
+  document.getElementById('upload-box').classList.remove('uploaded');
+  document.getElementById('upload-preview').style.display='none';
+  document.getElementById('upload-main-text').textContent='Select a document';
+  updateProgress();
   const maxSize = 5 * 1024 * 1024;
   const allowed = ['application/pdf','image/jpeg','image/png'];
   if(!allowed.includes(file.type)) { showToast('Invalid File Type ❌','Only PDF, JPG, and PNG files are accepted.'); return; }
@@ -1358,14 +1399,14 @@ function processUploadedFile(file) {
   const sizeMB = (file.size/1024/1024).toFixed(2);
   const displaySize = file.size > 1024*1024 ? sizeMB+' MB' : sizeKB+' KB';
   const icon = file.type==='application/pdf'?'📋':'🖼️';
-  uploadedDocName = file.name;
+  selectedDocument = file;
   const box = document.getElementById('upload-box');
   box.classList.add('uploaded');
-  document.getElementById('upload-main-text').textContent = 'Document uploaded ✓';
+  document.getElementById('upload-main-text').textContent = 'Document selected';
   document.getElementById('upload-sub-text').textContent = 'Click to replace';
   const preview = document.getElementById('upload-preview');
   preview.style.display = 'block';
-  preview.innerHTML = `<div class="upload-preview-file"><div class="file-icon">${icon}</div><div class="file-info"><div class="file-name">${file.name}</div><div class="file-size">${displaySize} · ${file.type.split('/')[1].toUpperCase()}</div></div><div class="file-status">✓</div></div>`;
+  preview.innerHTML = `<div class="upload-preview-file"><div class="file-icon">${icon}</div><div class="file-info"><div class="file-name">${escapeText(file.name)}</div><div class="file-size">${displaySize} · ${file.type.split('/')[1].toUpperCase()}</div></div><div class="file-status">Selected</div></div>`;
   updateProgress();
 }
 
@@ -1407,7 +1448,7 @@ function roleSelected() {
   if(!role) return;
   const chips = allSkillChips[role] || [];
   const grid = document.getElementById('skills-chips');
-  grid.innerHTML = chips.map(s=>`<div class="skill-chip selected" onclick="this.classList.toggle('selected')">${s}</div>`).join('');
+  grid.innerHTML = chips.map(s=>`<button type="button" class="skill-chip" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.classList.toggle('selected'))">${s}</button>`).join('');
   document.getElementById('skills-section').style.display = 'block';
   updateProgress();
 }
@@ -1416,7 +1457,7 @@ function updateProgress() {
   const fields = ['f-name','f-email','f-phone','f-dob','f-sid','f-state','f-edu','f-role','f-years'];
   let filled = fields.filter(id=>document.getElementById(id).value).length;
   if(document.getElementById('f-branch').value) filled++;
-  if(uploadedDocName) filled++;
+  if(selectedDocument) filled++;
   document.getElementById('reg-progress').style.width = (filled/(fields.length+2)*100)+'%';
 }
 
@@ -1444,7 +1485,7 @@ async function submitRegistration() {
   if(!branch) errors.push('Please select your Service Branch');
   if(!role) errors.push('Defence Trade / Role is required');
   if(!years) errors.push('Years of Service is required');
-  if(!uploadedDocName) errors.push('Please upload your qualification document');
+  if(!selectedDocument) errors.push('Please upload your qualification document');
   if(errors.length > 0) {
     errEl.innerHTML = '⚠ Please fix the following:<br>• ' + errors.join('<br>• ');
     errEl.style.display = 'block';
@@ -1453,16 +1494,16 @@ async function submitRegistration() {
     return;
   }
   errEl.style.display = 'none';
-  const password = 'agniveer_' + phone.slice(-4);
+  if (!authToken || !isCandidate) return goToRegister();
+  const submit = document.querySelector('#screen-register button[onclick="submitRegistration()"]');
+  if (submit.disabled) return;
+  submit.disabled = true;
   try {
-    // If user came from quick register, they already have an account + token
-    // If they came directly to register screen without quick register, create account first
-    if(!authToken) {
-      const password = 'agniveer_' + phone.slice(-4);
-      const regData = await apiCall('/api/auth/register', 'POST', { name, email, password, role: 'candidate' }, false);
-      authToken = regData.accessToken;
-      authRefreshToken = regData.refreshToken;
-    }
+    const form = new FormData();
+    form.append('document', selectedDocument);
+    submit.textContent='Uploading…';
+    const uploaded = await apiCall('/api/candidates/me/document','POST',form);
+    document.getElementById('upload-main-text').textContent = 'Uploaded · Pending review';
     // 2. Update profile with service details
     const roleDataKey = getRoleDataKey(role);
     await apiCall('/api/candidates/me', 'PUT', {
@@ -1475,10 +1516,10 @@ async function submitRegistration() {
     // 3. Save selected skills
     const selectedSkillEls = document.querySelectorAll('.skill-chip.selected');
     const skills = Array.from(selectedSkillEls).map(el => ({ skill_name: el.textContent.trim(), skill_type: 'military' }));
-    if(skills.length) await apiCall('/api/candidates/me/skills', 'POST', { skills });
+    await apiCall('/api/candidates/me/skills', 'POST', { skills });
     // 4. Set local state
     const rKey = roleDataKey;
-    currentProfile = {name, email, phone, dob, sid, state, edu, branch, role, years: years+' years', docName: uploadedDocName, roleDataKey: rKey};
+    currentProfile = {userId:currentProfile.userId,skills,name, email, phone, dob, sid, state, edu, branch, role, years, docName: uploaded.originalname, roleDataKey: rKey};
     currentRole = rKey;
     isCandidate = true;
     document.getElementById('screen-login').classList.remove('active');
@@ -1493,6 +1534,9 @@ async function submitRegistration() {
   } catch(err) {
     errEl.textContent = '❌ ' + err.message;
     errEl.style.display = 'block';
+  } finally {
+    submit.textContent='Save my profile →';
+    submit.disabled = false;
   }
 }
 
@@ -1512,21 +1556,18 @@ function renderDashboard() {
   document.getElementById('dash-meta').textContent = branchLabel+' · '+(p.state||'UP');
   const ml = document.getElementById('mil-skills-list');
   const cl = document.getElementById('civ-skills-list');
-  ml.innerHTML = data.military.map(s=>`<div class="skill-row"><div class="skill-dot"></div>${s}</div>`).join('');
-  cl.innerHTML = data.civilian.map(s=>`<div class="skill-row"><div class="skill-dot"></div>${s}</div>`).join('');
-  // Careers — reset filter to 'all' and render
-  document.querySelectorAll('.career-filter-btn').forEach(b=>b.classList.remove('active'));
-  const firstFilterBtn = document.querySelector('.career-filter-btn');
-  if(firstFilterBtn) firstFilterBtn.classList.add('active');
-  const cg = document.getElementById('career-grid');
-  cg.innerHTML = data.careers.map(c=>`
-    <div class="career-card ${c.type}">
-      <div class="sector">${c.sector}</div>
-      <h4>${c.title}</h4>
-      <div class="match">${c.desc}</div>
-      <div class="match-bar"><div class="match-bar-fill" style="width:${c.match}%"></div></div>
-      <div class="match-pct">${c.match}% Skills Match</div>
-    </div>`).join('');
+  const names = (p.skills||[]).map(item=>item.skill_name);
+  const recognised = [...CareerFit.competencies(names)];
+  const rows = list => list.map(name=>`<div class="skill-row"><div class="skill-dot"></div>${escapeText(name)}</div>`).join('');
+  ml.innerHTML = rows(names) || 'No saved skills yet.';
+  cl.innerHTML = rows(recognised) || 'Add a skill from the suggestions to start matching.';
+  document.getElementById('fit-summary').textContent = (p.edu||'Education missing')+' · '+names.length+' saved skills';
+  document.getElementById('fit-note').textContent = recognised.length
+    ? recognised.length+' recognised competencies. Gaps mean skills missing from your profile.'
+    : 'Add a recognised skill to calculate matches.';
+  document.getElementById('download-doc').hidden = !p.docName;
+  document.getElementById('doc-status').textContent = p.verified ? 'Verified' : p.docName ? 'Pending review' : 'No document uploaded';
+  filterCareers('all',document.querySelector('.career-filter-btn'));
   const tb = document.getElementById('exam-table-body');
   tb.innerHTML = data.exams.map(e=>`
     <tr>
@@ -1549,16 +1590,16 @@ function renderDashboard() {
     </div>`).join('');
   document.getElementById('p-name').textContent = p.name || 'Raj Singh';
   document.getElementById('p-role').textContent = (p.role||r) + (p.branch?' · '+p.branch:'');
-  document.getElementById('p-skills').innerHTML = data.civilian.slice(0,4).map(s=>`<div class="portfolio-item">${s}</div>`).join('');
+  document.getElementById('p-skills').innerHTML = names.map(s=>`<div class="portfolio-item">${escapeText(s)}</div>`).join('');
   document.getElementById('p-details').innerHTML = [
     'Service Branch: '+(p.branch||'Army'),
-    'Service ID: '+(p.sid||'AGN-2023-07812'),
+    'Service ID: '+(p.sid||'Not provided'),
     p.dob ? 'Date of Birth: '+new Date(p.dob).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : '',
     'Years of Service: '+(p.years||'4 years'),
-    'State: '+(p.state||'Uttar Pradesh'),
-    'Education: '+(p.edu||'Intermediate'),
+    'State: '+(p.state||'Not provided'),
+    'Education: '+(p.edu||'Not provided'),
     p.docName ? '📄 '+p.docName : ''
-  ].filter(Boolean).map(d=>`<div class="portfolio-item">${d}</div>`).join('');
+  ].filter(Boolean).map(d=>`<div class="portfolio-item">${escapeText(d)}</div>`).join('');
   const certg = document.getElementById('cert-grid');
   certg.innerHTML = data.certs.map(c=>`
     <div class="career-card private">
@@ -1572,24 +1613,6 @@ function renderDashboard() {
 }
 
 // ======= RECRUITER =======
-const baseCandidates = [
-  {name:'Suresh Kumar',role:'Infantry',state:'Punjab',years:'4 years',sid:'AGN-2022-00341',edu:'Class 12 (Intermediate)',skills:['Leadership','Operations','Crisis Response'],emoji:'🪖',docName:'class12_marksheet.pdf'},
-  {name:'Manpreet Singh',role:'Signals',state:'Delhi',years:'3 years',sid:'AGN-2022-00198',edu:'Graduate (B.A / B.Sc)',skills:['Networking','Telecom','IT Support'],emoji:'📡',docName:'bsc_degree_certificate.pdf'},
-  {name:'Vijay Sharma',role:'Logistics',state:'Rajasthan',years:'4 years',sid:'AGN-2021-00512',edu:'Class 12 (Intermediate)',skills:['Supply Chain','Warehouse','Fleet Mgmt'],emoji:'📦',docName:'intermediate_board_certificate.pdf'},
-  {name:'Ankit Rao',role:'Infantry',state:'Uttar Pradesh',years:'2 years',sid:'AGN-2023-00774',edu:'Class 10 (Matriculation)',skills:['Security','Leadership','Physical Training'],emoji:'🪖',docName:'class10_marksheet.pdf'},
-  {name:'Ravi Teja',role:'Medical',state:'Andhra Pradesh',years:'4 years',sid:'AGN-2021-00093',edu:'Graduate (B.A / B.Sc)',skills:['Emergency Response','First Aid','Triage'],emoji:'🏥',docName:'bsc_nursing_degree.pdf'},
-];
-
-async function getCandidateList() {
-  try {
-    const data = await apiCall('/api/recruiters/candidates');
-    return data.candidates || [];
-  } catch(err) {
-    console.warn('Could not load candidates from API:', err.message);
-    return baseCandidates;
-  }
-}
-
 async function renderRecruiter(listOrNull) {
   const cl = document.getElementById('candidate-list');
   cl.innerHTML = '<div style="color:var(--text);padding:40px;text-align:center">Loading candidates...</div>';
@@ -1597,7 +1620,12 @@ async function renderRecruiter(listOrNull) {
   if(listOrNull && Array.isArray(listOrNull)) {
     items = listOrNull;
   } else {
-    items = await getCandidateList();
+    try {
+      items = (await apiCall('/api/recruiters/candidates')).candidates;
+    } catch (error) {
+      cl.textContent = error.message + ' Use Search Candidates to retry.';
+      return;
+    }
   }
   if(!items.length) {
     cl.innerHTML = '<div style="color:var(--text);padding:40px;text-align:center">No candidates found.</div>';
@@ -1606,21 +1634,24 @@ async function renderRecruiter(listOrNull) {
   cl.innerHTML = items.map(c => {
     const skillArr = c.skills || [];
     const emoji = c.branch==='Navy'?'⚓':c.branch==='AirForce'?'✈️':'🪖';
-    const isNew = c.is_verified && c.userId === (currentProfile.userId);
+
     return `
     <div class="candidate-card">
       <div class="candidate-avatar">${emoji}</div>
       <div class="candidate-info">
-        <div class="candidate-name">${c.name}</div>
-        <div class="candidate-meta">${c.trade_role||c.role||'Candidate'} · ${c.years_service||c.years||4} yrs · ${c.state||''}</div>
-        <div class="candidate-skills">${skillArr.slice(0,3).map(s=>`<span class="candidate-skill">${s}</span>`).join('')}</div>
+        <div class="candidate-name">${escapeText(c.name)}</div>
+        <div class="candidate-meta">${escapeText(c.trade_role||'Candidate')} · ${c.years_service||c.years||4} yrs · ${escapeText(c.state||'')}</div>
+        <div class="candidate-skills">${skillArr.slice(0,3).map(s=>`<span class="candidate-skill">${escapeText(s)}</span>`).join('')}</div>
       </div>
       <div class="candidate-actions">
         <button class="btn-small btn-small-outline" onclick='openCandidateProfileById(${c.id})'>View Profile</button>
-        <button class="btn-small btn-small-primary" onclick="sendOfferById(${c.id},'${(c.name||'').replace(/'/g,'')}')">Hire</button>
+        <button class="btn-small btn-small-primary">Hire</button>
       </div>
     </div>`;
   }).join('');
+  cl.querySelectorAll('.btn-small-primary').forEach((button,index) => {
+    button.onclick = () => sendOfferById(items[index].id,items[index].name);
+  });
 }
 
 async function searchCandidatesAPI() {
@@ -1629,17 +1660,15 @@ async function searchCandidatesAPI() {
   try {
     let url = '/api/recruiters/candidates?';
     if(search) url += 'search=' + encodeURIComponent(search) + '&';
-    if(state) url += 'search=' + encodeURIComponent(state);
+    if(state) url += 'state=' + encodeURIComponent(state) + '&';
+    const skill = document.getElementById('r-skill').value;
+    if(skill) url += 'skill=' + encodeURIComponent(skill);
     const data = await apiCall(url);
     renderRecruiter(data.candidates || []);
     showToast('Search Done', 'Found ' + (data.candidates||[]).length + ' candidates');
   } catch(err) {
     showToast('Search Error', err.message);
   }
-}
-
-function sendOffer(name) {
-  showToast('Offer Sent! 🎉','Job offer sent to '+name+'. Awaiting their response.');
 }
 
 async function sendOfferById(candidateId, name) {
@@ -1658,79 +1687,39 @@ async function openCandidateProfileById(candidateId) {
     const p = data.profile || {};
     const skills = data.skills || [];
     const roleKey = p.role_data_key || 'Infantry';
-    const apiData = roleData[roleKey] || roleData.Infantry;
+    const fits = rankProfile(skills,p.education).filter(c=>c.matched.length);
     const emoji = p.branch==='Navy'?'⚓':p.branch==='AirForce'?'✈️':'🪖';
     document.getElementById('m-avatar').textContent = emoji;
     document.getElementById('m-name').textContent = c.name;
     document.getElementById('m-role').textContent = p.trade_role || roleKey;
-    document.getElementById('m-skills').innerHTML = skills.slice(0,5).map(s=>`<div class="modal-item">${s.skill_name}</div>`).join('') || apiData.civilian.slice(0,4).map(s=>`<div class="modal-item">${s}</div>`).join('');
+    document.getElementById('m-skills').innerHTML = skills.slice(0,5).map(s=>`<div class="modal-item">${escapeText(s.skill_name)}</div>`).join('') || 'No skills recorded';
     document.getElementById('m-details').innerHTML = [
-      'Service ID: '+(p.defence_id||'N/A'),
+      'Verification: '+(p.is_verified ? 'Verified' : 'Unverified'),
       'Years: '+(p.years_service||4),
       'State: '+(p.state||'N/A'),
       'Education: '+(p.education||'N/A'),
       'Branch: '+(p.branch||'Army')
-    ].map(d=>`<div class="modal-item">${d}</div>`).join('');
-    document.getElementById('m-careers').innerHTML = apiData.careers.slice(0,2).map(career=>`
+    ].map(d=>`<div class="modal-item">${escapeText(d)}</div>`).join('');
+    document.getElementById('m-careers').innerHTML = fits.slice(0,2).map(career=>`
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px">
         <div style="flex:1">
           <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--white)">${career.title}</div>
           <div style="font-size:13px;color:var(--text)">${career.sector}</div>
         </div>
-        <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--gold)">${career.match}%</div>
+        <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--gold)">${career.score}%</div>
       </div>`).join('');
+    if (!fits.length) document.getElementById('m-careers').textContent='No matching skills recorded.';
     document.getElementById('m-hire-btn').onclick = ()=>{ sendOfferById(candidateId, c.name); closeModal(); };
+    document.getElementById('toast').classList.remove('show');
     document.getElementById('profile-modal').classList.add('open');
   } catch(err) {
     showToast('Error', err.message);
   }
 }
 
-function openCandidateProfile(c) {
-  const data = roleData[c.role] || roleData.Infantry;
-  document.getElementById('m-avatar').textContent = c.emoji;
-  document.getElementById('m-name').textContent = c.name;
-  document.getElementById('m-role').textContent = c.role;
-  document.getElementById('m-skills').innerHTML = (data.civilian||c.skills).slice(0,5).map(s=>`<div class="modal-item">${s}</div>`).join('');
-  const docLine = c.docName
-    ? `<div class="modal-item" style="color:#64c878">📄 ${c.docName} <span style="font-size:11px;font-family:'DM Mono',monospace;color:#64c878;margin-left:4px">VERIFIED</span></div>`
-    : `<div class="modal-item" style="color:var(--rose)">📄 No document uploaded</div>`;
-  document.getElementById('m-details').innerHTML = [
-    'Service ID: '+(c.sid||'AGN-XXXXXXX'),
-    'Years of Service: '+c.years,
-    'State: '+c.state,
-    'Education: '+(c.edu||'Intermediate')
-  ].map(d=>`<div class="modal-item">${d}</div>`).join('') + docLine;
-  document.getElementById('m-careers').innerHTML = (data.careers||[]).slice(0,2).map(career=>`
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px">
-      <div style="flex:1">
-        <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--white)">${career.title}</div>
-        <div style="font-size:13px;color:var(--text)">${career.sector}</div>
-      </div>
-      <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--gold)">${career.match}%</div>
-    </div>`).join('');
-  document.getElementById('m-hire-btn').onclick = ()=>{ sendOffer(c.name); closeModal(); }
-  document.getElementById('m-details').innerHTML = [
-    'Service ID: '+(c.sid||'AGN-XXXXXXX'),
-    'Years of Service: '+c.years,
-    'State: '+c.state,
-    'Education: '+(c.edu||'Intermediate')
-  ].map(d=>`<div class="modal-item">${d}</div>`).join('');
-  document.getElementById('m-careers').innerHTML = (data.careers||[]).slice(0,2).map(career=>`
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px">
-      <div style="flex:1">
-        <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--white)">${career.title}</div>
-        <div style="font-size:13px;color:var(--text)">${career.sector}</div>
-      </div>
-      <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--gold)">${career.match}%</div>
-    </div>`).join('');
-  document.getElementById('m-hire-btn').onclick = ()=>{ sendOffer(c.name); closeModal(); };
-  document.getElementById('profile-modal').classList.add('open');
-}
-
 function closeModal() { document.getElementById('profile-modal').classList.remove('open'); }
 function closeModalOnOverlay(e) { if(e.target===document.getElementById('profile-modal')) closeModal(); }
-function closeRecruiterLoginOnOverlay(e) { if(e.target===this) this.classList.remove('open'); }
+
 
 function searchCandidates() { searchCandidatesAPI(); }
 
@@ -1771,11 +1760,6 @@ async function submitForgotEmail() {
     fpEmail = email;
     document.getElementById('fp-email-display').textContent = email;
     showFPStep(2);
-    // Show OTP in console for demo (in production it would be emailed)
-    if(data.dev_otp) {
-      console.log('%c OTP for testing: ' + data.dev_otp, 'background:#f5c842;color:#000;font-size:16px;padding:4px 8px;border-radius:4px');
-      showToast('Dev Mode 🔑', 'OTP: ' + data.dev_otp + ' (check console)');
-    }
   } catch(err) {
     errEl.textContent = err.message;
     errEl.style.display = 'block';
@@ -1806,7 +1790,7 @@ async function submitNewPassword() {
   const pass2 = document.getElementById('fp-newpass2').value;
   const errEl = document.getElementById('fp-pass-error');
   errEl.style.display = 'none';
-  if(!pass || pass.length < 6) { errEl.textContent = 'Password must be at least 6 characters.'; errEl.style.display = 'block'; return; }
+  if(!pass || pass.length < 8) { errEl.textContent = 'Password must be at least 8 characters.'; errEl.style.display = 'block'; return; }
   if(pass !== pass2)            { errEl.textContent = 'Passwords do not match.'; errEl.style.display = 'block'; return; }
   try {
     await apiCall('/api/auth/reset-password', 'POST', { email: fpEmail, otp: fpOTP, newPassword: pass }, false);
@@ -1816,3 +1800,145 @@ async function submitNewPassword() {
     errEl.style.display = 'block';
   }
 }
+
+let toastTimer;
+function showToast(title,message) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-msg').textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'),4000);
+}
+
+async function downloadDocument() {
+  try {
+    const response = await fetch(API_BASE+'/api/candidates/me/document',{headers:{Authorization:'Bearer '+authToken}});
+    if (!response.ok) throw new Error('Document unavailable. Please sign in again or replace the file.');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(await response.blob());
+    const ext = {'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png'}[response.headers.get('content-type')];
+    link.download = 'qualification.'+(ext||'bin');
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  } catch(error) { showToast('Download failed',error.message); }
+}
+
+document.querySelectorAll('.login-role-card,.branch-card,.upload-box,.sidebar-item,.feature-card').forEach(control=>{
+  control.tabIndex = 0;
+  control.setAttribute('role','button');
+  control.onkeydown = event => {
+    if (event.key==='Enter'||event.key===' ') { event.preventDefault(); control.click(); }
+  };
+});
+document.querySelectorAll('.recruiter-filters select').forEach(select=>select.onchange=searchCandidatesAPI);
+
+document.getElementById('replace-doc').onchange = async event => {
+  const input = event.target;
+  const file = input.files[0];
+  if (!file) return;
+  const data = new FormData();
+  data.append('document',file);
+  input.disabled = true;
+  try {
+    const result = await apiCall('/api/candidates/me/document','POST',data);
+    currentProfile.docName = result.originalname;
+    currentProfile.verified = false;
+    renderDashboard();
+    showToast('Document saved','Your new document is pending review.');
+  } catch(error) {
+    showToast('Upload failed',error.message);
+  } finally {
+    input.value = '';
+    input.disabled = false;
+  }
+};
+
+// Use one entry per title across service branches, including saved careers.
+const careerCatalog = [...new Map(Object.values(roleData).flatMap(role=>
+  role.careers.map(c=>[c.title,c]))).values()];
+const rankProfile = (skills,education) => CareerFit.rank(careerCatalog,skills||[],education);
+const fitEditor = document.getElementById('fit-editor');
+const fitEdu = document.getElementById('fit-edu');
+const fitSkill = document.getElementById('fit-skill');
+const fitPreview = document.getElementById('fit-preview');
+const suggestions = new Set([...Object.values(CareerFit.targets).flatMap(t=>t.slice(1)),
+  ...Object.values(allSkillChips).flat()]);
+for (const name of [...suggestions].sort()) {
+  document.getElementById('skill-options').append(new Option(name,name));
+}
+let draftSkills = [];
+function editFit() {
+  draftSkills = [...(currentProfile.skills||[])];
+  fitEdu.replaceChildren(...Array.from(document.getElementById('f-edu').options,option=>option.cloneNode(true)));
+  if (currentProfile.edu && !Array.from(fitEdu.options).some(o=>o.value===currentProfile.edu))
+    fitEdu.add(new Option(currentProfile.edu,currentProfile.edu));
+  fitEdu.value = currentProfile.edu || '';
+  fitSkill.value = '';
+  drawDraft();
+  fitEditor.showModal();
+}
+function drawDraft() {
+  const chips = document.getElementById('fit-chips');
+  chips.replaceChildren();
+  draftSkills.forEach(({skill_name},i)=>{
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.textContent = skill_name+' ×';
+    chip.setAttribute('aria-label','Remove '+skill_name);
+    chip.onclick = () => {draftSkills.splice(i,1);drawDraft();};
+    chips.append(chip);
+  });
+  const top = rankProfile(draftSkills,fitEdu.value)[0];
+  const unscored = draftSkills.filter(s=>!CareerFit.competencies([s]).size);
+  fitPreview.textContent = (top.score===null ? 'Choose a suggested skill to see your first match.' :
+    'Preview · '+top.title+' · '+top.score+'%') +
+    (unscored.length ? ' Saved without scoring: '+unscored.map(s=>s.skill_name).join(', ')+'.' : '');
+}
+function addDraftSkill() {
+  const name = fitSkill.value.trim();
+  if (!name) return;
+  if (draftSkills.length>=50) {
+    fitPreview.textContent='You can save up to 50 skills.';
+    return;
+  }
+  if (!draftSkills.some(s=>s.skill_name.toLowerCase()===name.toLowerCase()))
+    draftSkills.push({skill_name:name,skill_type:'civilian'});
+  fitSkill.value='';
+  drawDraft();
+}
+fitEdu.onchange=drawDraft;
+document.getElementById('fit-add').onclick=addDraftSkill;
+fitSkill.onkeydown = e=>{
+  if (e.key==='Enter') {e.preventDefault();addDraftSkill();}
+};
+document.getElementById('fit-form').onsubmit = async e=>{
+  e.preventDefault();
+  addDraftSkill();
+  if (fitSkill.value.trim()) return;
+  if (!fitEdu.value) {fitPreview.textContent='Select your education.';return;}
+  const skills = [...draftSkills], education = fitEdu.value;
+  const form = e.currentTarget;
+  const controls = Array.from(form.elements);
+  controls.forEach(el=>el.disabled=true);
+  fitEditor.oncancel = event=>event.preventDefault();
+  try {
+    if (education!==currentProfile.edu) {
+      await apiCall('/api/candidates/me','PUT',{education});
+      currentProfile.edu=education;
+    }
+    await apiCall('/api/candidates/me/skills','POST',{skills});
+    currentProfile.skills=skills;
+    finder.value='';
+    shortlist.setAttribute('aria-pressed','false');
+    renderDashboard();
+    fitEditor.close();
+    showDashSection('careers');
+  } catch (error) {
+    fitPreview.textContent='Check your profile before retrying. '+error.message;
+    renderDashboard();
+  } finally {
+    controls.forEach(el=>el.disabled=false);
+    fitEditor.oncancel=null;
+  }
+};

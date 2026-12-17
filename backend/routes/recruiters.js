@@ -20,27 +20,34 @@ router.put('/me', (req, res) => {
     company_name = COALESCE(?, company_name),
     designation  = COALESCE(?, designation),
     phone        = COALESCE(?, phone)
-    WHERE user_id = ?`, [company_name, designation, phone, req.user.id]);
+    WHERE user_id = ?`, [company_name ?? null, designation ?? null, phone ?? null, req.user.id]);
   res.json({ message: 'Recruiter profile updated.' });
 });
 
 // GET /api/recruiters/candidates?branch=Army&search=Ravi&page=1
 router.get('/candidates', (req, res) => {
-  const { branch, search, page = 1 } = req.query;
+  const { branch, search, state, skill, page = 1 } = req.query;
+  if (![branch,search,state,skill].every(value=>value===undefined || typeof value==='string') ||
+      !/^[1-9][0-9]{0,5}$/.test(page)) return res.status(400).json({error:'Invalid filters.'});
   const limit  = 20;
   const offset = (parseInt(page) - 1) * limit;
 
   let sql = `
-    SELECT u.id, u.name, u.email, u.created_at,
+    SELECT u.id, u.name, u.created_at,
            cp.branch, cp.trade_role, cp.state, cp.years_service, cp.role_data_key, cp.is_verified
     FROM users u
     JOIN candidate_profiles cp ON cp.user_id = u.id
-    WHERE u.role = 'candidate'
+    WHERE u.role = 'candidate' AND cp.trade_role IS NOT NULL
   `;
   const params = [];
 
+  if (state) { sql += ' AND cp.state = ?'; params.push(state); }
+  if (skill) {
+    sql += ' AND EXISTS (SELECT 1 FROM skills s WHERE s.candidate_id=cp.id AND s.skill_name LIKE ?)';
+    params.push('%'+skill+'%');
+  }
   if (branch)  { sql += ' AND cp.branch = ?';           params.push(branch); }
-  if (search)  { sql += ' AND (u.name LIKE ? OR cp.trade_role LIKE ?)'; params.push(`%${search}%`, `%${search}%`); }
+  if (search)  { sql += ' AND (u.name LIKE ? OR cp.trade_role LIKE ? OR cp.role_data_key LIKE ?)'; params.push(`%${search}%`, `%${search}%`, `%${search}%`); }
 
   sql += ` LIMIT ? OFFSET ?`;
   params.push(limit, offset);
@@ -59,9 +66,9 @@ router.get('/candidates', (req, res) => {
 
 // GET /api/recruiters/candidates/:id
 router.get('/candidates/:id', (req, res) => {
-  const user    = get('SELECT id, name, email, created_at FROM users WHERE id = ? AND role = "candidate"', [req.params.id]);
+  const user    = get('SELECT id, name, created_at FROM users WHERE id = ? AND role = "candidate"', [req.params.id]);
   if (!user) return res.status(404).json({ error: 'Candidate not found.' });
-  const profile = get('SELECT * FROM candidate_profiles WHERE user_id = ?', [user.id]);
+  const profile = get('SELECT id,branch,trade_role,state,years_service,education,role_data_key,is_verified FROM candidate_profiles WHERE user_id = ?', [user.id]);
   const skills  = profile ? all('SELECT skill_name, skill_type FROM skills WHERE candidate_id = ?', [profile.id]) : [];
   res.json({ user, profile, skills });
 });
@@ -79,7 +86,7 @@ router.post('/offer/:candidateId', (req, res) => {
 // GET /api/recruiters/offers
 router.get('/offers', (req, res) => {
   const offers = all(`
-    SELECT ho.*, u.name as candidate_name, u.email as candidate_email
+    SELECT ho.*, u.name as candidate_name
     FROM hire_offers ho
     JOIN users u ON u.id = ho.candidate_id
     WHERE ho.recruiter_id = ?
@@ -104,7 +111,7 @@ router.post('/save/:candidateId', (req, res) => {
 // GET /api/recruiters/saved
 router.get('/saved', (req, res) => {
   const saved = all(`
-    SELECT u.id, u.name, u.email, cp.branch, cp.trade_role, cp.state
+    SELECT u.id, u.name, cp.branch, cp.trade_role, cp.state
     FROM saved_candidates sc
     JOIN users u ON u.id = sc.candidate_id
     JOIN candidate_profiles cp ON cp.user_id = u.id

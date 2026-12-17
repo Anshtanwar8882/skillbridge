@@ -1,0 +1,6 @@
+backend/.env
+backend/uploads/
+backend/db/*.bin
+backend/node_modules/
+resume/node_modules/
+resume/models/

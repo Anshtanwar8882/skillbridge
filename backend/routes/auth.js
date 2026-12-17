@@ -1,6 +1,7 @@
 // routes/auth.js
 const express  = require('express');
 const bcrypt   = require('bcryptjs');
+const {secret,tokenId} = require('../middleware/session');
 const jwt      = require('jsonwebtoken');
 const { body, validationResult } = require('express-validator');
 const { run, get } = require('../db/database');
@@ -8,10 +9,10 @@ const router   = express.Router();
 
 function generateTokens(user) {
   const payload = { id: user.id, email: user.email, role: user.role, name: user.name };
-  const accessToken  = jwt.sign(payload, process.env.JWT_SECRET || 'skillbridge_secret_key', { expiresIn: '7d' });
-  const refreshToken = jwt.sign({ id: user.id }, process.env.JWT_SECRET || 'skillbridge_secret_key', { expiresIn: '30d' });
+  const refreshToken = jwt.sign({id:user.id},secret,{expiresIn:'30d',jwtid:require('node:crypto').randomUUID()});
+  const accessToken = jwt.sign({...payload,sid:tokenId(refreshToken)},secret,{expiresIn:'7d'});
   const expiresAt    = new Date(Date.now() + 30*24*3600*1000).toISOString();
-  run('INSERT INTO refresh_tokens (user_id, token, expires_at) VALUES (?, ?, ?)', [user.id, refreshToken, expiresAt]);
+  run('INSERT INTO refresh_tokens (user_id, token, expires_at) VALUES (?, ?, ?)', [user.id, tokenId(refreshToken), expiresAt]);
   return { accessToken, refreshToken };
 }
 
@@ -19,11 +20,11 @@ function generateTokens(user) {
 router.post('/register', [
   body('name').trim().notEmpty().withMessage('Name is required'),
   body('email').isEmail().normalizeEmail(),
-  body('password').isLength({ min: 6 }).withMessage('Password must be 6+ characters'),
+  body('password').isString().bail().isLength({min:8}).isByteLength({max:72}).withMessage('Use 8+ characters and at most 72 bytes'),
   body('role').isIn(['candidate','recruiter'])
 ], (req, res) => {
   const errors = validationResult(req);
-  if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
+  if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array().map(({msg}) => ({msg})) });
 
   const { name, email, password, role } = req.body;
   if (get('SELECT id FROM users WHERE email = ?', [email])) {
@@ -44,10 +45,10 @@ router.post('/register', [
 // POST /api/auth/login
 router.post('/login', [
   body('email').isEmail().normalizeEmail(),
-  body('password').notEmpty()
+  body('password').isString().notEmpty()
 ], (req, res) => {
   const errors = validationResult(req);
-  if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
+  if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array().map(({msg}) => ({msg})) });
 
   const { email, password } = req.body;
   const user = get('SELECT * FROM users WHERE email = ?', [email]);
@@ -61,14 +62,14 @@ router.post('/login', [
 // POST /api/auth/refresh
 router.post('/refresh', (req, res) => {
   const { refreshToken } = req.body;
-  if (!refreshToken) return res.status(400).json({ error: 'Refresh token required.' });
-  const stored = get(`SELECT * FROM refresh_tokens WHERE token = ? AND expires_at > datetime('now')`, [refreshToken]);
+  if (typeof refreshToken !== 'string' || !refreshToken) return res.status(400).json({ error: 'Refresh token required.' });
+  const stored = get(`SELECT * FROM refresh_tokens WHERE token = ? AND expires_at > datetime('now')`, [tokenId(refreshToken)]);
   if (!stored) return res.status(401).json({ error: 'Invalid or expired refresh token.' });
   try {
-    const decoded = jwt.verify(refreshToken, process.env.JWT_SECRET || 'skillbridge_secret_key');
+    const decoded = jwt.verify(refreshToken, secret);
     const user    = get('SELECT * FROM users WHERE id = ?', [decoded.id]);
     if (!user) return res.status(401).json({ error: 'User not found.' });
-    run('DELETE FROM refresh_tokens WHERE token = ?', [refreshToken]);
+    run('DELETE FROM refresh_tokens WHERE token = ?', [tokenId(refreshToken)]);
     res.json({ ...generateTokens(user), user: { id: user.id, name: user.name, email: user.email, role: user.role } });
   } catch { res.status(401).json({ error: 'Invalid token.' }); }
 });
@@ -76,7 +77,7 @@ router.post('/refresh', (req, res) => {
 // POST /api/auth/logout
 router.post('/logout', (req, res) => {
   const { refreshToken } = req.body;
-  if (refreshToken) run('DELETE FROM refresh_tokens WHERE token = ?', [refreshToken]);
+  if (typeof refreshToken === 'string') run('DELETE FROM refresh_tokens WHERE token = ?', [tokenId(refreshToken)]);
   res.json({ message: 'Logged out.' });
 });
 
