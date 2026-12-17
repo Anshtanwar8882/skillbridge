@@ -614,3 +614,33 @@
     .hero-stats{ gap:30px; }
     .page-header{ padding:32px 20px 24px; }
   }
+
+/* Recruiter directory */
+.directory {max-width:1120px;margin:auto;padding:28px clamp(16px,4vw,48px) 64px}
+#directory-search {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto auto;align-items:end;gap:14px;background:var(--bg3);padding:22px;border:1px solid var(--border2);border-radius:16px}
+#directory-search label {font:600 14px Outfit,sans-serif;color:var(--white)}
+#directory-search input,#offer-message {display:block;width:100%;margin-top:8px;padding:12px;background:var(--bg);border:1px solid var(--border2);border-radius:8px;color:var(--white);font:16px Outfit,sans-serif}
+#directory-search button {height:46px}
+.directory-row:not([hidden]) {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0;color:var(--text)}
+.directory [aria-pressed=true] {color:var(--teal);background:var(--teal-dim);border-color:var(--teal)}
+.directory :focus-visible,#offer-message:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.directory button:disabled {opacity:.55;cursor:default}
+.directory .candidate-avatar {color:var(--teal);font:bold 21px Outfit,sans-serif;background:var(--teal-dim)}
+.directory .candidate-info,.modal-inner {min-width:0;overflow-wrap:anywhere}
+.directory .candidate-skills {flex-wrap:wrap}
+.empty-directory {padding:36px 20px;text-align:center;background:var(--surface);border-radius:14px}
+#offer-status {color:var(--teal);margin-top:8px}
+@media(max-width:850px){
+  #directory-search {grid-template-columns:1fr 1fr;padding:16px}
+  #directory-search label {grid-column:1/-1}
+  .directory .candidate-card {flex-wrap:wrap;padding:16px;gap:12px}
+  .directory .candidate-actions {width:100%}
+  .directory .candidate-actions button {flex:1;min-height:44px}
+  .directory .candidate-info {flex:1 1 60%}
+  .modal-grid {grid-template-columns:1fr}
+  nav {height:auto;flex-wrap:wrap;gap:8px;padding:10px 12px}
+  .nav-tabs {order:3;width:100%;overflow:auto}
+  .nav-tab {flex:1;padding:9px 5px;font-size:12px}
+  #nav-badge,#nav-user-info {display:none!important}
+  .toast {max-width:90vw;pointer-events:none}
+}

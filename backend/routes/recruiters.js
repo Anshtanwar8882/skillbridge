@@ -24,37 +24,10 @@ router.put('/me', (req, res) => {
   res.json({ message: 'Recruiter profile updated.' });
 });
 
-// GET /api/recruiters/candidates?branch=Army&search=Ravi&page=1
+const findCandidates = require('./findCandidates');
 router.get('/candidates', (req, res) => {
-  const { branch, search, page = 1 } = req.query;
-  const limit  = 20;
-  const offset = (parseInt(page) - 1) * limit;
-
-  let sql = `
-    SELECT u.id, u.name, u.email, u.created_at,
-           cp.branch, cp.trade_role, cp.state, cp.years_service, cp.role_data_key, cp.is_verified
-    FROM users u
-    JOIN candidate_profiles cp ON cp.user_id = u.id
-    WHERE u.role = 'candidate'
-  `;
-  const params = [];
-
-  if (branch)  { sql += ' AND cp.branch = ?';           params.push(branch); }
-  if (search)  { sql += ' AND (u.name LIKE ? OR cp.trade_role LIKE ?)'; params.push(`%${search}%`, `%${search}%`); }
-
-  sql += ` LIMIT ? OFFSET ?`;
-  params.push(limit, offset);
-
-  const candidates = all(sql, params);
-
-  // Attach skills to each candidate
-  const result = candidates.map(c => {
-    const profile = get('SELECT id FROM candidate_profiles WHERE user_id = ?', [c.id]);
-    const skills  = profile ? all('SELECT skill_name FROM skills WHERE candidate_id = ?', [profile.id]) : [];
-    return { ...c, skills: skills.map(s => s.skill_name) };
-  });
-
-  res.json({ candidates: result, page: parseInt(page), count: result.length });
+  const result = findCandidates({ get, all }, req.user.id, req.query);
+  res.status(result.error ? 400 : 200).json(result);
 });
 
 // GET /api/recruiters/candidates/:id
